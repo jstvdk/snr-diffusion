@@ -1,0 +1,56 @@
+priority,green_name,name,tier,tier_detail,screening_status,fl16y_source,fl16y_extended_template,ra_deg,dec_deg,green_ra_deg,green_dec_deg,green_size_arcmin,other_fl16y_overlapping,notes
+1,G189.1+3.0,IC 443,H,H1,needs TeV,FL16Y J0617.2+2234e,IC 443,94.31,22.58,94.25,22.5667,45,,
+1,G34.7-0.4,W 44,H,H1,measured,FL16Y J1855.9+0121e,W 44,283.99,1.355,284.0,1.3667,35x27,,
+2,G0.0+0.0,Sgr A East,U,C,needs TeV,FL16Y J1745.6-2900,,266.4108,-29.0045,266.4333,-29.0,3.5x2.5,,
+2,G1.4-0.1,G1.4-0.1,U,C,faint,FL16Y J1749.2-2748,,267.3008,-27.8132,267.4125,-27.7667,10,,injection class: break hinted
+2,G109.1-1.0,CTB 109,H,H2,no break,FL16Y J2301.9+5855e,CTB 109,345.494,58.92,345.3958,58.8833,28,,injection class: weakly limited
+2,G111.7-2.1,Cas A,H,H2,needs TeV,FL16Y J2323.4+5849,,350.8614,58.8193,350.8583,58.8,5,,
+2,G120.1+1.4,Tycho,H,H2,no break,FL16Y J0025.3+6409,,6.3387,64.1569,6.325,64.15,8,,injection class: weakly limited
+2,G132.7+1.3,HB 3,H,H2,faint,FL16Y J0221.4+6241e,HB 3,35.36,62.69,34.4167,62.75,80,,injection class: break hinted
+2,G16.7+0.1,G16.7+0.1,U,C,no break,FL16Y J1821.0-1419,,275.2721,-14.3279,275.2333,-14.3333,4,,injection class: undetectable
+2,G166.0+4.3,G166.0+4.3,U,H3,faint,FL16Y J0526.3+4257,,81.5958,42.9558,81.625,42.9333,55x35,,injection class: undetectable
+2,G205.5+0.5,Monoceros,U,C,needs TeV,FL16Y J0639.4+0655e,Monoceros,99.86,6.93,99.75,6.5,220,,
+2,G21.8-0.6,Kes 69,H,H2,no Fermi source,,,,,278.1875,-10.1333,20,,no FL16Y counterpart in our census: TS map at the Green position
+2,G23.3-0.3,W 41,H,H2,no break,FL16Y J1834.5-0846e,W 41,278.64,-8.78,278.6875,-8.8,27,,injection class: weakly limited
+2,G24.7+0.6,G24.7+0.6,U,H3,needs TeV,FL16Y J1834.1-0706e,G24.7+0.6,278.531,-7.11,278.5417,-7.0833,30x15,,
+2,G260.4-3.4,Puppis A,U,H3,measured,FL16Y J0822.1-4253e,Puppis A,125.544,-42.889,125.5417,-43.0,60x50,,
+2,G27.4+0.0,4C-04.71,H,H2,no break,FL16Y J1840.8-0453e,Kes 73,280.21,-4.89,280.3292,-4.9333,4,,injection class: strong break excluded
+2,G304.6+0.1,Kes 17,H,H2,no break,FL16Y J1305.7-6241,,196.4387,-62.6968,196.4958,-62.7,8,,injection class: strong break excluded
+2,G31.9+0.0,3C 391,H,H2,needs TeV,FL16Y J1849.4-0056,,282.358,-0.9448,282.3542,-0.9167,7x5,,
+2,G32.8-0.1,Kes 78,H,H2,no break,FL16Y J1852.4+0037e,Kes 79,283.1,0.63,282.8542,-0.1333,22x15,FL16Y J1850.5-0025,FL16Y source shared with G33.6+0.1; injection class: strong break excluded
+2,G33.6+0.1,Kes 79,H,H2,no break,FL16Y J1852.4+0037e,Kes 79,283.1,0.63,283.2,0.6833,10,,FL16Y source shared with G32.8-0.1; injection class: strong break excluded
+2,G332.4-0.4,RCW 103,H,H2,no break,FL16Y J1616.2-5054e,HESS J1616-508,244.06,-50.91,244.3875,-51.0333,10,,injection class: weakly limited
+2,G337.0-0.1,CTB 33,H,H2,no break,FL16Y J1636.3-4731e,G337.0-0.1,249.079,-47.523,248.9875,-47.6,1.5,,injection class: break excluded
+2,G337.8-0.1,Kes 41,H,H2,faint,FL16Y J1639.0-4654,,249.7738,-46.9106,249.7542,-46.9833,9x6,,injection class: break hinted
+2,G346.6-0.2,G346.6-0.2,H,H2,no Fermi source,,,,,257.5792,-40.1833,8,,no FL16Y counterpart in our census: TS map at the Green position
+2,G347.3-0.5,RX J1713.7-3946,H,H2,needs TeV,FL16Y J1713.5-3945e,RX J1713.7-3946,258.39,-39.76,258.4583,-39.75,65x55,,
+2,G348.5+0.1,CTB 37A,U,C,measured,FL16Y J1714.4-3830,,258.6187,-38.5099,258.525,-38.5333,15,,"FL16Y source shared with G348.5-0.0; own FL16Y source is a gamma-ray pulsar: do an off-pulse (phase-gated) SED, see brief section 5; TeV inconsistent with a single GeV break"
+2,G348.5-0.0,G348.5-0.0,U,C,measured,FL16Y J1714.4-3830,,258.6187,-38.5099,258.8583,-38.4667,10?,,"FL16Y source shared with G348.5+0.1; own FL16Y source is a gamma-ray pulsar: do an off-pulse (phase-gated) SED, see brief section 5"
+2,G349.7+0.2,G349.7+0.2,H,H2,needs TeV,FL16Y J1718.0-3726,,259.501,-37.4448,259.4958,-37.4333,2.5x2,,
+2,G357.7-0.1,Tornado,H,H2,no break,FL16Y J1740.3-3057,,265.0893,-30.963,265.1208,-30.9667,8x3?,,injection class: undetectable
+2,G359.1-0.5,G359.1-0.5,U,C,no break,FL16Y J1745.8-3028e,FGES J1745.8-3028,266.453,-30.475,266.375,-29.95,24,,injection class: break excluded
+2,G43.3-0.2,W 49B,H,H1,needs TeV,FL16Y J1911.0+0905,,287.755,9.0937,287.7833,9.1,4x3,,
+2,G49.2-0.7,W 51C,H,H1,needs TeV,FL16Y J1923.2+1408e,W 51C,290.818,14.145,290.9583,14.1,30,,
+2,G5.4-1.2,G5.4-1.2,U,C,measured,FL16Y J1801.2-2451,,270.3162,-24.8602,270.5417,-24.9,35,,"own FL16Y source is a gamma-ray pulsar: do an off-pulse (phase-gated) SED, see brief section 5"
+2,G6.4-0.1,W 28,H,H2,no break,FL16Y J1801.3-2326e,W 28,270.34,-23.44,270.125,-23.4333,48,,injection class: weakly limited
+2,G73.9+0.9,G73.9+0.9,U,H3,faint,FL16Y J2013.7+3614,,303.4379,36.239,303.5625,36.2,27,,injection class: break hinted
+2,G74.0-8.5,Cygnus Loop,U,H3,no break,FL16Y J2051.0+3049e,Cygnus Loop UV,312.75,30.83,312.75,30.6667,230x160,,injection class: break excluded
+2,G78.2+2.1,Gamma Cygni,U,C,needs TeV,FL16Y J2021.0+4031e,gamma Cygni,305.27,40.52,305.2083,40.4333,60,,
+2,G8.7-0.1,W 30,H,H2,no break,FL16Y J1805.6-2136e,W 30,271.4083,-21.6117,271.375,-21.4333,45,,injection class: undetectable
+2,G89.0+4.7,HB 21,H,H2,measured,FL16Y J2044.9+5029e,HB 21,311.241,50.489,311.25,50.5833,120x90,,
+2,G9.7-0.0,G9.7-0.0,H,H2,faint,FL16Y J1808.2-2028e,HESS J1808-204,272.05,-20.48,271.8417,-20.5833,15x11,,injection class: break hinted
+3,G0.3+0.0,,X,L,measured,FL16Y J1746.2-2851,,266.5727,-28.8624,266.5625,-28.6333,15x8,,
+3,G150.3+4.5,G150.3+4.5,X,N,needs TeV,FL16Y J0425.6+5522e,G150.3+4.5,66.425,55.371,66.75,55.4667,180x150,,
+3,G160.9+2.6,HB 9,X,N,no break,FL16Y J0500.3+4639e,HB 9,75.08,46.66,75.25,46.6667,140x120,,injection class: weakly limited
+3,G180.0-1.7,S 147,X,N,no break,FL16Y J0540.3+2756e,S 147,85.1,27.94,84.75,27.8333,180,,injection class: break excluded
+3,G266.2-1.2,Vela Jr,X,N,no break,FL16Y J0851.9-4620e,Vela Junior,132.987,-46.342,133.0,-46.3333,120,,injection class: break excluded
+3,G291.0-0.1,MSH 11-62,X,L,needs TeV,FL16Y J1109.4-6115e,FGES J1109.4-6115,167.362,-61.259,167.975,-60.6333,15x13,FL16Y J1112.1-6052,
+3,G292.0+1.8,G292.0+1.8,X,L,measured,FL16Y J1124.6-5915,,171.1647,-59.2653,171.15,-59.2667,12x8,,
+3,G298.6-0.0,,X,N,no break,FL16Y J1213.3-6240e,FGES J1213.3-6240,183.35,-62.677,183.4208,-62.6167,12x9,,injection class: break excluded
+3,G315.4-2.3,RCW 86,X,Y,no break,FL16Y J1443.0-6227e,RCW 86,220.76,-62.45,220.75,-62.5,42,,injection class: undetectable
+3,G326.3-1.8,MSH 15-56,X,L,needs TeV,FL16Y J1552.9-5607e,MSH 15-56 SNR,238.25,-56.13,238.25,-56.1667,38,,
+3,G327.6+14.6,SN 1006,X,Y,no break,FL16Y J1503.7-4147,,225.9412,-41.7976,225.7083,-41.9333,30,,injection class: undetectable
+3,G328.4+0.2,(MSH 15-57),X,N,needs TeV,FL16Y J1553.8-5325e,FGES J1553.8-5325,238.456,-53.426,238.875,-53.2833,5,,
+3,G348.7+0.3,CTB 37B,X,Y,no break,FL16Y J1714.0-3811,,258.521,-38.1928,258.4792,-38.1833,17?,,injection class: undetectable
+3,G353.6-0.7,HESS J1731-347,X,N,no break,FL16Y J1732.0-3445,,263.002,-34.7514,263.0,-34.7333,30,,injection class: undetectable
+3,G4.5+6.8,Kepler,X,Y,no break,FL16Y J1730.4-2130,,262.6123,-21.5079,262.675,-21.4833,3,,injection class: undetectable

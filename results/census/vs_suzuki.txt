@@ -1,0 +1,30 @@
+| Tier | All | In Suzuki | Not in Suzuki |
+|---|---|---|---|
+| A_snr_class | 37 | 29 | 8 |
+| B_spp | 92 | 5 | 87 |
+| C_positional | 51 | 2 | 49 |
+| D_psr_pwn | 7 | 0 | 7 |
+| E_other_class_only | 35 | 2 | 33 |
+| F_none | 88 | 0 | 88 |
+
+| Tier | Clean | Clean, not in Suzuki |
+|---|---|---|
+| A_snr_class | 25 | 6 |
+| B_spp | 24 | 22 |
+| C_positional | 7 | 7 |
+
+Clean, not in Suzuki, tiers A-C: 35; signif > 10: 11; signif > 10 and LP_SigCurv > 3: 5
+
+green        names                    tier          signif   curv   Epk ext  psr/pwn
+G328.4+0.2   (MSH 15-57)              C_positional    46.5    6.6 1049.1 e    
+G351.0-5.4                            C_positional    35.0    0.8   nan e    
+G0.3+0.0                              C_positional    27.5   12.7 1879.8      
+G279.0+1.1                            A_snr_class     20.5    4.1 41236.9 e    
+G296.5+10.0  PKS 1209-51/52           A_snr_class     18.5    0.8 49729.9 e    
+G17.8+16.7                            C_positional    15.1    0.6   nan e    
+G65.7+1.2    DA 495                   B_spp           13.9    4.6 581.5      
+G332.5-5.6                            B_spp           13.6    0.5   4.5 e    
+G189.6+3.3                            B_spp           11.4    1.9 1007.3      
+G127.1+0.5   R5                       B_spp           11.2    4.9 218.0      
+G357.7-0.1   MSH 17-39                A_snr_class     10.0    2.2 234.3      
+

@@ -1,0 +1,54 @@
+# Policy: git holds code, notes, provenance, small tables and key figures.
+# Heavy or third-party material is NOT uploaded; it is tracked by sha256
+# in provenance/data_registry.md and provenance/manifests/ instead.
+
+# --- Third-party data & downloads (data/raw/ is immutable, hashes in registry) ---
+data/raw/
+data/**/*.fit
+data/**/*.fits
+data/**/*.fits.gz
+
+# --- Large binaries / papers ---
+*.fit
+*.fits
+*.fits.gz
+*.tgz
+*.tar.gz
+*.zip
+*.pdf
+*.h5
+*.hdf5
+
+# --- Confidential: supervisor's unpublished material (local use only) ---
+supervisor_documents/
+
+# --- Overleaf paper: separate git repo with its own remote (git.overleaf.com) ---
+overleaf/
+
+# --- Regenerable / bulky outputs ---
+results/screening/chains/
+results/**/*chain*.npy
+results/**/*.h5
+
+# --- Python / caches ---
+__pycache__/
+*.pyc
+*.nbc
+*.nbi
+.ipynb_checkpoints/
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# --- LaTeX build ---
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# --- OS / editor / Claude local ---
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

@@ -1,0 +1,12 @@
+# IC 443 LHAASO component C0 (compact, = Fermi pi0 source) SED; transcribed 2026-12-11 by Claude from LHAASO Collaboration 2025 (arXiv:2510.26112), Supplemental Table S2
+# columns: E (TeV), E^2 dN/dE (TeV cm^-2 s^-1), stat and sys 1-sigma errors, ul=1 for upper limit. Two rows near 13-15 TeV are as printed (overlapping WCDA/KM2A bins, assumption)
+E_TeV,e2dnde,err_stat,err_sys,ul
+0.62,1.42e-12,0.45e-12,0.21e-12,0
+1.14,6.40e-13,1.57e-13,1.65e-13,0
+2.14,5.51e-13,0.96e-13,1.20e-13,0
+3.65,2.26e-13,0.53e-13,0.56e-13,0
+7.14,1.57e-13,0.37e-13,0.26e-13,0
+15.15,1.15e-13,0.30e-13,0.20e-13,0
+13.40,1.12e-13,0.91e-13,0.24e-13,0
+33.04,2.29e-14,1.64e-14,0.43e-14,0
+82.20,1.60e-14,,,1

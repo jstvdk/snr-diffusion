@@ -1,0 +1,40 @@
+<section id="confinement" class="alt" data-transition="fade">
+<p class="eyebrow">Chapter 2 · Raised by the shock</p>
+<h2>Particles build their own cage</h2>
+<div style="width:1664px;height:440px;flex:0 0 440px"></div>
+<div class="cards" style="margin-top:14px">
+<div class="card in" style="padding:24px"><h3>Self-generated waves</h3><p class="t">CRs streaming ahead of the shock excite magnetic waves; the waves scatter them back</p></div>
+<div class="card in" style="--i:1;padding:20px 24px;gap:6px"><h3>Precursor grows with E</h3><img src="/_blob/86048ee0143aa556ed8617cfc4acbe2b" alt="precursor length l = D(E)/u proportional to E/(B u)" style="width:250px;height:61px;object-fit:contain"><p class="t">1 TeV, 100 μG, 3000 km/s: ~70 AU</p></div>
+<div class="card in" style="--i:2;padding:24px"><h3>Shock slows → let go</h3><p class="t">profile ∝ exp(−x u/D): some always reach the boundary; leaking turns on steeply as D/u → boundary, top energies first</p></div>
+</div>
+<x-embed style="position:absolute;left:128px;top:290px;width:1664px;height:440px"><!doctype html><html><head><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+const W=1664,H=440,cv=document.getElementById('c'),x=cv.getContext('2d'),dp=window.devicePixelRatio||1;cv.width=W*dp;cv.height=H*dp;cv.style.width=W+'px';cv.style.height=H+'px';x.scale(dp,dp);
+const F='-apple-system,Segoe UI,Helvetica,Arial,sans-serif',T=17000,HOLD=2500,Y0=64,Y1=372,L=560,NP=16;
+const CL=[{n:'1 TeV',w:14,c:'#2A62A0',r:6},{n:"10 TeV",w:100,c:'#C98A1A',r:8},{n:'100 TeV',w:200,c:'#C9571F',r:10}];
+const ex=()=>-Math.log(Math.random()+1e-9);let ps=[];
+function reset(){ps=[];CL.forEach((c,k)=>{for(let i=0;i<NP;i++)ps.push({k,e:ex(),ph:Math.random()*6.283,per:950+Math.random()*300,y:Y0+20+Math.random()*(Y1-Y0-40),vy:(Math.random()-.5)*0.6,free:false,fx:0,vx:0,cx:0})})}
+reset();let t0=performance.now(),lastNow=t0,cyc=0;
+const u=s=>1-0.72*s, xs=s=>230+380*(1-Math.pow(1-s,1.6));
+function f(now){const dt=Math.min(now-lastNow,60);lastNow=now;const tt=now-t0,c=Math.floor(tt/(T+HOLD));if(c!==cyc){cyc=c;reset()}
+const el=tt%(T+HOLD),s=Math.min(el/T,1);
+x.clearRect(0,0,W,H);const S=xs(s),B=S+L;
+x.fillStyle='rgba(42,98,160,0.12)';x.fillRect(0,Y0,S,Y1-Y0);
+const held=CL.map((c,k)=>ps.filter(p=>p.k===k&&!p.free).length/NP);
+for(let j=0;j<6;j++){const y0=Y0+30+j*50;x.beginPath();for(let xx=S;xx<=Math.min(W,S+L+80);xx+=4){let a=0;CL.forEach((c,k)=>{a+=held[k]*(k===2?9:k===1?7:6)*Math.exp(-(xx-S)/(c.w/u(s)))});const yy=y0+a*Math.sin((xx+now*0.18)/12+j*1.7);xx===S?x.moveTo(xx,yy):x.lineTo(xx,yy)}x.strokeStyle='rgba(22,32,47,0.35)';x.lineWidth=2;x.stroke()}
+x.strokeStyle='#2A62A0';x.lineWidth=7;x.beginPath();x.moveTo(S,Y0-14);x.lineTo(S,Y1+14);x.stroke();
+x.setLineDash([12,10]);x.strokeStyle='#A9461A';x.lineWidth=3;x.beginPath();x.moveTo(B,Y0-14);x.lineTo(B,Y1+14);x.stroke();x.setLineDash([]);
+x.font='600 26px '+F;x.textAlign='center';x.fillStyle='#2A62A0';x.fillText('shock',S,Y0-26);x.fillStyle='#A9461A';x.fillText('escape boundary',B,Y0-26);
+x.fillStyle='#16202F';x.font='24px '+F;x.textAlign='left';x.fillText('downstream',14,Y0-26);
+for(const p of ps){const c=CL[p.k];
+if(p.free){p.fx+=p.vx*dt/16;p.cx=p.fx;if(p.cx>W+20)continue}
+else{if(s<1){p.ph+=6.283*dt/p.per;if(p.ph>6.283){p.ph-=6.283;p.e=ex()}}
+const w=c.w/u(s);p.cx=S+w*p.e*(1-Math.cos(p.ph))/2-6;
+if(p.cx>=B){p.free=true;p.fx=B;p.vx=5+Math.random()*4}}
+p.y+=p.vy;if(p.y<Y0+10||p.y>Y1-10)p.vy*=-1;x.fillStyle=c.c;x.beginPath();x.arc(p.cx,p.y,c.r,0,7);x.fill()}
+const lx=W-400;CL.forEach((c,k)=>{const y=Y0+20+k*36;x.fillStyle=c.c;x.beginPath();x.arc(lx,y-8,c.r,0,7);x.fill();x.fillStyle='#16202F';x.font='24px '+F;x.textAlign='left';x.fillText(c.n+'  held '+Math.round(held[k]*NP)+'/'+NP,lx+22,y)});
+const msg=s<0.15?'streaming CRs excite waves ahead of the shock; the waves scatter them back':s<0.3?'higher energy → wider precursor (D/u ∝ E)':held[2]>0.55?'a few go too far each time: escape is gradual, not a switch':held[1]>0.8?'shock slows → precursors widen → 100 TeV mostly gone':'now 10 TeV leaks out; 1 TeV is still held';
+x.font='600 28px '+F;x.fillStyle='#16202F';x.textAlign='left';x.fillText(msg,14,H-16);
+x.font='24px '+F;x.fillStyle='#4A5568';x.textAlign='right';x.fillText('u = '+Math.round(u(s)*100)+'% of initial',W-14,H-16);
+requestAnimationFrame(f)}requestAnimationFrame(f);
+</script></body></html></x-embed>
+</section>

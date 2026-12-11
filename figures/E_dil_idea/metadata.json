@@ -1,0 +1,82 @@
+{
+ "page_title": "The Diluted Tail",
+ "artifact_url": "https://claude.ai/artifact/Pgnv9Ho1JJ91BV46cPLfkT",
+ "artifact_access": "private until shared from the page's Share menu",
+ "page_source": "notes/E_dil_idea/index.html",
+ "page_date": "2026-11-30",
+ "archived": "2026-12-01",
+ "project": "snr_diffusion",
+ "note": "Copies of the figures used on the page; the originals stay where 'copied_from' says. Regenerate with 'command'.",
+ "figures": [
+  {
+   "file": "E_dil_vs_age.png",
+   "section": "First results (T-001)",
+   "title": "E_dil vs SNR age, scenarios A and B",
+   "caption": "Proton energy vs SNR age for the 23 SNRs of DS-007. Black squares: E_max (filled = table E_br read as a proton energy; open = derived from D_br with D_sh,0 = 10^25.8). Left panel: scenario A (D_out = D_sh, table m); blue point = E_dil for delta = 0.5, thin bar = age/distance range, light band = delta 0.7 (low) to 0.3 (high). Right panel: scenario B with D_out,0 = 1e26 (orange, shifted left) and 1e27 (green, shifted right); points equal to E_max mean dilution starts at the break. Shading: Fermi-LAT (blue) and TeV (green) reach in proton energy; dotted = half a decade below each upper edge.",
+   "script": "scripts/plot_E_dil.py",
+   "command": "python -I scripts/plot_E_dil.py results/E_dil/E_dil_table.csv results/E_dil/E_dil_vs_age.png",
+   "inputs": [
+    "results/E_dil/E_dil_table.csv"
+   ],
+   "upstream": "scripts/compute_E_dil.py (T-001)",
+   "created": "2026-11-28",
+   "status": "toy feasibility estimate, not a result about D (decision D-015, PROPOSED)",
+   "sha256": "49a25f97983687c5e184b95cd6aed344809ddab9dd78ef2d89760fbfaa7de5e2",
+   "copied_from": "results/E_dil/E_dil_vs_age.png",
+   "input_sha256_16": {
+    "results/E_dil/E_dil_table.csv": "3eb9700d21798b53"
+   }
+  },
+  {
+   "file": "E_dil_ladder.png",
+   "section": "not on the page (companion figure, added 2026-12-01)",
+   "title": "E_max and E_dil per SNR, one row per remnant",
+   "caption": "Same numbers as E_dil_vs_age.png, redrawn with one row per SNR sorted by age. Square: E_max. Blue: scenario-A E_dil (delta = 0.5) joined to E_max, light band delta 0.7-0.3. Orange/green: scenario-B E_dil for D_out,0 = 1e26/1e27 (open = at the break). Right column: age, TeV-spectrum status, PSR/PWN confusion.",
+   "script": "scripts/plot_E_dil_ladder.py",
+   "command": "python -I scripts/plot_E_dil_ladder.py results/E_dil/E_dil_table.csv results/E_dil/E_dil_ladder.png",
+   "inputs": [
+    "results/E_dil/E_dil_table.csv"
+   ],
+   "upstream": "scripts/compute_E_dil.py (T-001)",
+   "created": "2026-12-01",
+   "status": "toy feasibility estimate, not a result about D",
+   "sha256": "450cf6d4373577729ff65b2624438ff19ad2dc493aba703f2c0932d37f7f5faf",
+   "copied_from": "results/E_dil/E_dil_ladder.png",
+   "input_sha256_16": {
+    "results/E_dil/E_dil_table.csv": "3eb9700d21798b53"
+   }
+  },
+  {
+   "file": "fig3_E_t_plane.png",
+   "section": "Background figures",
+   "title": "Toy model energy-time plane",
+   "caption": "Toy model, energy-time plane: confined (blue), escaped but inside (orange), diluted (green). Scenario A on the left, B (D_out = 100 D_sh) on the right. Illustrative parameters, not a fit.",
+   "script": "scripts/plot_escape_explainer.py",
+   "command": "python -I scripts/plot_escape_explainer.py notes/figs_escape",
+   "inputs": [
+    "scripts/toy_escape_model.py (imported)"
+   ],
+   "upstream": "notes/2026-11-27_escape_dilution_explainer.md",
+   "created": "2026-11-27",
+   "status": "illustrative toy model",
+   "sha256": "e81dfe0306d311a9a2745f6bc3e5410062cd022f5d444855d5fcc77d84f7ebd1",
+   "copied_from": "notes/figs_escape/fig3_E_t_plane.png",
+   "input_sha256_16": {}
+  },
+  {
+   "file": "spectrum_regimes_sketch.png",
+   "section": "Background figures",
+   "title": "Schematic of the three spectral regions",
+   "caption": "Schematic proton spectrum: confined (< E_br), transition (escape history), diluted tail (extra 3 delta/2). Parameters s = 2.2, delta = 0.5, m = 0.5; the transition steepening of 0.4 is arbitrary. Not a fit.",
+   "script": "scripts/sketch_spectrum_regimes.py",
+   "command": "python -I scripts/sketch_spectrum_regimes.py notes/spectrum_regimes_sketch.png",
+   "inputs": [],
+   "upstream": "notes/2026-11-27_celli_note_reply.md",
+   "created": "2026-11-27",
+   "status": "schematic, not a fit",
+   "sha256": "cef03447551e230473202e13573ae5caf2698fac862379ad67773c276e051ad3",
+   "copied_from": "notes/spectrum_regimes_sketch.png",
+   "input_sha256_16": {}
+  }
+ ]
+}

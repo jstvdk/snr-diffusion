@@ -1,0 +1,575 @@
+<title>Scenario 1: the distant cloud</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+/* Layout: one reading column (~44rem) with a wider "lab" band for the linked animations. */
+:root {
+  --bg: #f4f5f9; --surface: #ffffff; --fg: #151a2c; --muted: #5a6078; --rule: #d8dbe6; --soft: #eceef5;
+  --snr: #c2410c; --emax: #6d28d9; --trav: #0f766e; --cloud: #2c7a4b; --sea: #8a90a6;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1120; --surface: #161a2c; --fg: #e6e8f1; --muted: #9aa0b9; --rule: #2a3049; --soft: #1d2236;
+    --snr: #ff8f5a; --emax: #b89dff; --trav: #4fd1c5; --cloud: #6fcf97; --sea: #7c829b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1120; --surface: #161a2c; --fg: #e6e8f1; --muted: #9aa0b9; --rule: #2a3049; --soft: #1d2236;
+  --snr: #ff8f5a; --emax: #b89dff; --trav: #4fd1c5; --cloud: #6fcf97; --sea: #7c829b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 64rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 3rem; }
+.col { max-width: 44rem; display: grid; gap: 1rem; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.05; }
+h2 { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--fg); max-width: 40rem; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.c-snr { color: var(--snr); } .c-emax { color: var(--emax); } .c-trav { color: var(--trav); } .c-cloud { color: var(--cloud); }
+
+/* scenario strip */
+.strip { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.strip span { font: 500 0.8rem/1 var(--mono); padding: 0.45rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
+.strip span.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+.note { border-left: 3px solid var(--emax); padding: 0.2rem 0 0.2rem 1rem; display: grid; gap: 0.4rem; }
+.note strong { font-family: var(--display); }
+
+/* lab */
+.lab { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem; min-width: 0; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.panel { display: grid; gap: 0.4rem; min-width: 0; }
+.panel .cap { font-size: 0.85rem; color: var(--muted); }
+.panel h3 { font-size: 0.95rem; }
+canvas { width: 100%; display: block; aspect-ratio: 16 / 11; background: var(--soft); border-radius: 8px; }
+canvas.wide { aspect-ratio: 16 / 6.2; }
+.controls { display: grid; grid-template-columns: auto 1fr auto; gap: 0.8rem 1rem; align-items: center; }
+.controls label { font: 500 0.8rem/1.2 var(--mono); color: var(--muted); }
+.controls output { font: 500 0.85rem/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 6.5rem; text-align: right; }
+input[type=range] { width: 100%; accent-color: var(--snr); }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+button, select { font: 500 0.85rem/1 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.75rem; cursor: pointer; }
+button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); min-width: 5.5rem; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--snr); outline-offset: 2px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem; }
+.readout div { background: var(--soft); border-radius: 8px; padding: 0.55rem 0.7rem; display: grid; gap: 0.2rem; }
+.readout dt { font: 500 0.7rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.readout dd { margin: 0; font: 500 1rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.regime { font-family: var(--display); font-weight: 700; font-size: 1.05rem; padding: 0.7rem 0.9rem; border-radius: 8px; background: var(--soft); }
+.regime small { display: block; font: 400 0.9rem/1.45 var(--body); color: var(--muted); margin-top: 0.2rem; }
+
+/* observations */
+.obs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.obs div { display: grid; gap: 0.4rem; align-content: start; padding-top: 0.8rem; border-top: 2px solid var(--fg); min-width: 0; }
+.obs b { font-family: var(--display); }
+
+figure { margin: 0; display: grid; gap: 0.5rem; }
+figure svg { width: 100%; height: auto; max-width: 100%; color: var(--fg); }
+figcaption { font-size: 0.88rem; color: var(--muted); }
+.scroll { overflow-x: auto; }
+
+/* derivation */
+.steps { display: grid; gap: 2rem; counter-reset: step; }
+.step { display: grid; gap: 0.7rem; min-width: 0; }
+.step h3 { display: flex; gap: 0.6rem; align-items: baseline; }
+.step h3::before { counter-increment: step; content: counter(step); font: 500 0.85rem/1 var(--mono); color: var(--bg); background: var(--fg); border-radius: 999px; width: 1.6rem; height: 1.6rem; display: inline-grid; place-items: center; flex: none; }
+.task { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 1rem; display: grid; gap: 0.4rem; }
+.task > b { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--snr); }
+details { border-top: 1px dashed var(--rule); padding-top: 0.5rem; }
+summary { cursor: pointer; font: 500 0.82rem/1.4 var(--mono); color: var(--muted); }
+details[open] summary { color: var(--fg); }
+details > div { padding: 0.6rem 0 0.2rem; display: grid; gap: 0.5rem; }
+.math { overflow-x: auto; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+footer { font-size: 0.85rem; color: var(--muted); display: grid; gap: 0.4rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+@media (max-width: 760px) {
+  .panels, .obs { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: 1fr auto; }
+  .controls label { grid-column: 1 / -1; }
+}
+</style>
+
+<div class="wrap">
+
+<header class="col" style="gap:1.1rem">
+  <div class="strip" aria-label="Break scenarios">
+    <span>S0 still confined</span><span class="on">S1 distant cloud</span><span>S2 cavity wall</span><span>S3 surrounding gas</span><span>S4 ion–neutral damping</span>
+  </div>
+  <p class="eyebrow">Break scenarios · Gabici, Aharonian &amp; Casanova 2009</p>
+  <h1>Scenario 1: the distant cloud</h1>
+  <p class="lede">The remnant is a point. A molecular cloud sits tens of parsecs away. Each proton energy leaves the shock at its own moment, spreads as a growing sphere, and shows up at the cloud as a bump on top of the Galactic sea. With time the bump slides to lower energies.</p>
+  <div class="note">
+    <strong>One correction to the talk (slide 23)</strong>
+    <p>On the slide the bump's position "measures D·t/d²". That is true only when the protons take longer to <em>travel</em> to the cloud than they waited to be <em>released</em>. With Gabici's own Galactic D, release is the slower step, and the bump mostly follows E<sub>max</sub>(t), which is an assumption and not a measurement. Play with the lab below and watch the regime label change.</p>
+  </div>
+</header>
+
+<!-- ================= LAB ================= -->
+<section class="col" style="max-width:none; gap:1.2rem" aria-labelledby="lab-h">
+  <div class="col">
+    <p class="eyebrow">Part 1 · the physics</p>
+    <h2 id="lab-h">Watch the cloud light up</h2>
+    <p>The three panels share one clock. Press play, or drag the age. All numbers come from Gabici's model (their Eqs. 6–11): E<sub>max</sub> = 5 PeV at 200 yr falling as t<sup>−2.48</sup>, an E<sup>−2</sup> escaped spectrum carrying 30% of 10<sup>51</sup> erg, and D = 10<sup>28</sup>(E/10 GeV)<sup>0.5</sup> cm²/s times the suppression factor you choose.</p>
+  </div>
+
+  <div class="lab">
+    <div class="controls">
+      <label for="age">Age</label>
+      <input id="age" type="range" min="2.301" max="5" step="0.001" value="3.903">
+      <output id="ageOut" for="age">8000 yr</output>
+      <label for="dist">Remnant–cloud distance d</label>
+      <input id="dist" type="range" min="15" max="150" step="5" value="100">
+      <output id="distOut" for="dist">100 pc</output>
+    </div>
+    <div class="row">
+      <button id="play" class="primary" type="button">Play</button>
+      <span class="muted mono" style="font-size:.8rem">jump to Gabici's ages:</span>
+      <button type="button" data-t="500">500 yr</button>
+      <button type="button" data-t="2000">2 kyr</button>
+      <button type="button" data-t="8000">8 kyr</button>
+      <button type="button" data-t="32000">32 kyr</button>
+    </div>
+    <div class="row">
+      <label class="mono muted" for="supp" style="font-size:.8rem">D / D<sub>Gal</sub></label>
+      <select id="supp">
+        <option value="1" selected>1 (Gabici)</option>
+        <option value="0.3">0.3</option>
+        <option value="0.1">0.1</option>
+        <option value="0.03">0.03</option>
+        <option value="0.01">0.01</option>
+      </select>
+      <label class="mono muted" for="dd" style="font-size:.8rem">δ<sub>D</sub></label>
+      <select id="dd">
+        <option value="0.3333">1/3</option>
+        <option value="0.5" selected>0.5 (Gabici)</option>
+        <option value="0.6">0.6</option>
+      </select>
+      <label class="mono muted" style="font-size:.8rem"><input id="ghost" type="checkbox" checked> show Gabici's four ages</label>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>A · Where the protons are</h3>
+        <canvas id="map" aria-label="Map: remnant on the left, cloud at distance d, expanding spheres of escaped protons of each energy"></canvas>
+        <p class="cap">Each ring is one energy after release, radius R<sub>d</sub> = √(4DΔt). The fill fades as the same protons spread over more volume. Grey labels are energies still held by the shock. The small circle around the star is the real shock radius.</p>
+      </div>
+      <div class="panel">
+        <h3>B · What the cloud sees</h3>
+        <canvas id="spec" aria-label="Proton spectrum at the cloud, E squared f versus energy, with the Galactic sea"></canvas>
+        <p class="cap"><span class="c-snr">Orange</span>: sea plus escaped protons. Grey dashed: the Galactic sea alone. <span class="c-emax">Violet</span>: today's E<sub>max</sub>; nothing below it has left. <span class="c-trav">Teal</span>: the energy that would arrive just now if release were instant. γ-rays sit about 10× lower in energy.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>C · Two clocks: when does each energy reach the cloud?</h3>
+      <canvas id="clock" class="wide" aria-label="Arrival time versus energy: release time plus travel time, compared with the current age"></canvas>
+      <p class="cap">Arrival time = <span class="c-emax">release time χ(E)</span> + <span class="c-trav">travel time d²/6D(E)</span> (solid line). The bump is at the energy whose arrival time equals the current age (the horizontal line). The larger of the two clocks decides what the bump measures.</p>
+    </div>
+
+    <dl class="readout">
+      <div><dt>Shock radius</dt><dd id="rRsh">–</dd></div>
+      <div><dt>E<sub>max</sub>(t)</dt><dd id="rEmax" class="c-emax">–</dd></div>
+      <div><dt>Bump energy</dt><dd id="rEpk" class="c-snr">–</dd></div>
+      <div><dt>Bump / sea</dt><dd id="rRatio">–</dd></div>
+      <div><dt>Release : travel</dt><dd id="rSplit">–</dd></div>
+    </dl>
+    <p id="regime" class="regime">–</p>
+  </div>
+</section>
+
+<section class="col" aria-labelledby="obs-h">
+  <h2 id="obs-h">What you just saw</h2>
+  <div class="obs">
+    <div><b>A cliff on the left</b><p>Below the bump nothing has arrived. Some energies are still held by the shock (below E<sub>max</sub>), others have left but are still on the way.</p></div>
+    <div><b>A peak of fixed height</b><p>Move the age: the bump slides, but its top stays at the same height. Move d: the height changes by d<sup>−3</sup>. You will derive this in step 4.</p></div>
+    <div><b>A tail on the right</b><p>Energies that arrived earlier keep spreading past the cloud, so they thin out. Their slope is steeper than the escaped spectrum by 3δ<sub>D</sub>/2.</p></div>
+  </div>
+
+  <figure>
+    <div class="scroll">
+    <svg viewBox="0 0 680 170" role="img" aria-label="Timeline of one energy: held at the shock until the release time chi of E, then travelling for d squared over 6D, arriving when the sum equals the age.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+      <line x1="40" y1="70" x2="640" y2="70" stroke="currentColor" stroke-width="1" opacity=".35"/>
+      <circle cx="40" cy="70" r="6" fill="currentColor"/>
+      <text x="40" y="45" text-anchor="middle" font-size="12" fill="currentColor" font-family="IBM Plex Mono, monospace">explosion</text>
+      <rect x="40" y="62" width="300" height="16" rx="3" fill="var(--emax)" opacity=".85"/>
+      <text x="190" y="100" text-anchor="middle" font-size="12" fill="var(--emax)" font-family="IBM Plex Mono, monospace">held at the shock: χ(E)</text>
+      <circle cx="340" cy="70" r="6" fill="var(--emax)"/>
+      <text x="340" y="45" text-anchor="middle" font-size="12" fill="currentColor" font-family="IBM Plex Mono, monospace">released (E = E_max)</text>
+      <rect x="340" y="62" width="220" height="16" rx="3" fill="var(--trav)" opacity=".85"/>
+      <text x="450" y="100" text-anchor="middle" font-size="12" fill="var(--trav)" font-family="IBM Plex Mono, monospace">travels: d²/6D(E)</text>
+      <circle cx="560" cy="70" r="7" fill="var(--cloud)"/>
+      <text x="560" y="45" text-anchor="middle" font-size="12" fill="currentColor" font-family="IBM Plex Mono, monospace">peaks at the cloud</text>
+      <line x1="40" y1="135" x2="556" y2="135" stroke="currentColor" stroke-width="1.2" marker-end="url(#ar)"/>
+      <text x="300" y="155" text-anchor="middle" font-size="12" fill="currentColor" font-family="IBM Plex Mono, monospace">age t = χ(E) + d²/6D(E)  →  solve for E = bump energy</text>
+    </svg>
+    </div>
+    <figcaption>The life of one energy. Both clocks run faster for higher energies, so higher energies arrive first. Panel C draws this bar for every energy at once.</figcaption>
+  </figure>
+</section>
+
+<!-- ================= DERIVATION ================= -->
+<section class="col" aria-labelledby="der-h">
+  <p class="eyebrow">Part 2 · the derivation</p>
+  <h2 id="der-h">Derive it yourself</h2>
+  <p>Seven short steps. Each one has a task. Try it on paper first, then open the hint, and only then the answer. Notation for this page: <b>δ</b> is how fast E<sub>max</sub> falls (≈ 2.48); <b>δ<sub>D</sub></b> is the energy index of D (Gabici call it s, which clashes with the spectral index).</p>
+
+  <div class="steps">
+
+    <div class="step">
+      <h3>When does energy E leave?</h3>
+      <p>The shock holds everything below E<sub>max</sub>(t) and lets go of what sits exactly at it. E<sub>max</sub> falls as a power law from its peak at the start of the Sedov phase:</p>
+      <div class="math">\[ E_{\max}(t) = E_{\rm MAX}\left(\frac{t}{t_{\rm Sed}}\right)^{-\delta},\qquad E_{\rm MAX}=5\ {\rm PeV},\ t_{\rm Sed}=200\ {\rm yr}. \]</div>
+      <div class="task"><b>Task</b><p>Call the release time χ(E). Set E<sub>max</sub>(χ) = E and solve for χ. Then compute χ for 1 TeV and 10 GeV with δ = 2.48.</p></div>
+      <details><summary>Hint</summary><div><p>Divide by E<sub>MAX</sub>, then raise both sides to the power −1/δ to undo the exponent.</p></div></details>
+      <details><summary>Answer</summary><div>
+        <div class="math">\[ \chi(E) = t_{\rm Sed}\left(\frac{E}{E_{\rm MAX}}\right)^{-1/\delta} \quad\text{(Gabici Eq. 8)} \]</div>
+        <p>1 TeV: χ ≈ 200 yr × (2×10⁻⁴)<sup>−0.403</sup> ≈ 6.2 kyr. 10 GeV: χ ≈ 40 kyr. High energies leave first. Check: E = E<sub>MAX</sub> gives χ = t<sub>Sed</sub>.</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>How does a burst spread?</h3>
+      <p>Take N protons of one energy released together at one point, at time χ. Outside the remnant they obey the diffusion equation ∂f/∂t = D∇²f. The solution is a Gaussian sphere:</p>
+      <div class="math">\[ f(r,t) = \frac{N}{\pi^{3/2}R_d^3}\,e^{-r^2/R_d^2},\qquad R_d = \sqrt{4D(E)\,(t-\chi(E))}\quad\text{(Gabici Eq. 7)} \]</div>
+      <div class="task"><b>Task</b><p>Check that the number of protons is conserved: integrate f over all space, ∫ 4πr² f dr, and show you get N.</p></div>
+      <details><summary>Hint</summary><div><p>Substitute x = r/R<sub>d</sub>. You need ∫₀^∞ x² e<sup>−x²</sup> dx = √π / 4.</p></div></details>
+      <details><summary>Answer</summary><div><p>4π · N/(π<sup>3/2</sup>R<sub>d</sub>³) · R<sub>d</sub>³ · √π/4 = N. The R<sub>d</sub>³ in the denominator is the volume the protons now fill. That is the dilution you saw in panel A.</p></div></details>
+    </div>
+
+    <div class="step">
+      <h3>How many leave at each energy?</h3>
+      <p>Gabici take the escaped spectrum to be E<sup>−2</sup>, carrying a fraction η of the explosion energy between E<sub>MIN</sub> = 1 GeV and E<sub>MAX</sub>:</p>
+      <div class="math">\[ N(E) = \frac{\eta E_{\rm SN}}{\ln(E_{\rm MAX}/E_{\rm MIN})}\,E^{-2} \]</div>
+      <div class="task"><b>Task</b><p>Show that the total energy ∫ E N(E) dE equals ηE<sub>SN</sub>. Why is the logarithm there?</p></div>
+      <details><summary>Answer</summary><div><p>∫ E · E<sup>−2</sup> dE = ln(E<sub>MAX</sub>/E<sub>MIN</sub>), which cancels the denominator. For E<sup>−2</sup> each decade in energy carries the same energy, so the total grows with the number of decades: the logarithm. <em>Why</em> the escaped spectrum is E<sup>−2</sup> at all is the β/α argument, saved for Scenario 2.</p></div></details>
+    </div>
+
+    <div class="step">
+      <h3>The height of the bump</h3>
+      <p>Put steps 2 and 3 together at the cloud, r = d. In the units of panel B (energy per unit ln E per volume):</p>
+      <div class="math">\[ E^2 f(E) = A\;\frac{e^{-d^2/R_d^2}}{R_d^3},\qquad A = \frac{\eta E_{\rm SN}}{\pi^{3/2}\ln(E_{\rm MAX}/E_{\rm MIN})}. \]</div>
+      <p>The only energy dependence left is through R<sub>d</sub>(E). So treat x = R<sub>d</sub> as the variable.</p>
+      <div class="task"><b>Task</b><p>(a) Find the x that maximises g(x) = x<sup>−3</sup>e<sup>−d²/x²</sup>. (b) What is the peak value? (c) Which parameters does it depend on, and which not? (d) Compare d = 50 pc and 100 pc.</p></div>
+      <details><summary>Hint</summary><div><p>Maximise ln g = −3 ln x − d²/x². Set its derivative to zero.</p></div></details>
+      <details><summary>Answer</summary><div>
+        <p>(a) −3/x + 2d²/x³ = 0, so x² = (2/3)d², i.e. R<sub>d</sub> ≈ 0.82 d: the bump is the energy whose sphere has <em>just</em> reached the cloud.</p>
+        <div class="math">\[ \bigl(E^2 f\bigr)_{\rm peak} = A\left(\tfrac32\right)^{3/2} e^{-3/2}\,\frac{1}{d^3} \approx 0.41\,\frac{A}{d^3} \]</div>
+        <p>(c) It depends only on ηE<sub>SN</sub> and d. Not on the age, not on D, not on δ or δ<sub>D</sub>. (d) Doubling d lowers it 8×: 0.24 → 0.03 eV/cm³, exactly Gabici's Fig. 1.</p>
+        <p>Consequence: a bump far above the sea needs a nearby cloud or a big η. That gives a ceiling on d from the brightness alone.</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>The two sides of the bump</h3>
+      <div class="task"><b>Task</b><p>(a) At energies well above the bump, R<sub>d</sub> ≫ d. Show E²f ∝ E<sup>−3δ<sub>D</sub>/2</sup>, assuming t − χ ≈ t. What is the proton slope s for δ<sub>D</sub> = 0.5? (b) What makes the left side so steep?</p></div>
+      <details><summary>Answer</summary><div>
+        <p>(a) The exponential → 1, so E²f ≈ A/R<sub>d</sub>³, and R<sub>d</sub> ∝ D<sup>1/2</sup> ∝ E<sup>δ<sub>D</sub>/2</sup>. So E²f ∝ E<sup>−3δ<sub>D</sub>/2</sup>, i.e. N ∝ E<sup>−(2+3δ<sub>D</sub>/2)</sup> = E<sup>−2.75</sup> for δ<sub>D</sub> = 0.5. That this equals the Galactic slope is a coincidence.</p>
+        <p>(b) Two cliffs: the exponential e<sup>−d²/R<sub>d</sub>²</sup> for energies still on the way, and a hard edge at E<sub>max</sub>(t) for energies not released yet. So it is a bump on the sea, not a broken power law. In γ-rays the pion kernel rounds it into something that looks like a break.</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>Where is the bump? Two regimes</h3>
+      <p>From step 4 the bump sits where R<sub>d</sub>² = (2/3)d². Write it out:</p>
+      <div class="math">\[ 4D(E)\,\bigl(t-\chi(E)\bigr) = \tfrac23 d^2 \quad\Longleftrightarrow\quad t = \chi(E) + \frac{d^2}{6D(E)}. \]</div>
+      <p>This is panel C: age = release clock + travel clock.</p>
+      <div class="task"><b>Task</b><p>(a) <b>Travel-limited</b>: χ(E) ≪ t. Solve for the bump energy with D = D₀(E/E₀)<sup>δ<sub>D</sub></sup>. (b) <b>Release-limited</b>: d²/6D ≪ t. Where is the bump now? (c) For d = 100 pc, t = 8 kyr, D₀ = 10²⁸ cm²/s, δ<sub>D</sub> = 0.5, compute both. Then check with the lab (8 kyr button).</p></div>
+      <details><summary>Hint</summary><div><p>(a) is the same algebra as step 1: isolate (E/E₀)<sup>δ<sub>D</sub></sup>, then take the 1/δ<sub>D</sub> power. For (c), 1 pc = 3.09×10¹⁸ cm and 1 yr = 3.16×10⁷ s.</p></div></details>
+      <details><summary>Answer</summary><div>
+        <div class="math">\[ \text{(a)}\quad E_{\rm pk} = E_0\left(\frac{d^2}{6D_0\,t}\right)^{1/\delta_D}, \qquad D(E_{\rm pk}) = \frac{d^2}{6t}. \]</div>
+        <p>(b) The protons cross d almost at once after release, so the bump sits just above E<sub>max</sub>(t) ∝ t<sup>−δ</sup>. D drops out.</p>
+        <p>(c) Travel alone: ≈ 0.4 TeV. Release alone: E<sub>max</sub>(8 kyr) ≈ 0.5 TeV. Both clocks matter, and the exact solution is ≈ 2 TeV, where χ ≈ 4.6 kyr and the travel time ≈ 3.5 kyr. Neither limit is good here. With D/D<sub>Gal</sub> = 0.01 the travel clock dominates and formula (a) works to ~20%.</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>What does the bump measure?</h3>
+      <div class="task"><b>Task</b><p>(a) Write E<sub>pk</sub> ∝ t<sup>x</sup> in both regimes. Give x for δ<sub>D</sub> = 1/3 and 0.5, and for δ = 2.48. Compare with the sample of Suzuki+2022, x = −0.77 ± 0.23. (b) In the travel-limited regime, which combination of D₀, t and d is measured? (c) We only know the projected distance. Does that give an upper or a lower limit on D?</p></div>
+      <details><summary>Answer</summary><div>
+        <p>(a) Travel-limited: x = −1/δ<sub>D</sub> = −3 (δ<sub>D</sub> = 1/3) or −2 (0.5). Release-limited: x = −δ = −2.48. All are far steeper than −0.77. So the population trend is not S1 with similar geometry everywhere. It fits with the remnants in the sample mostly lighting up gas at their own shells (S2, S3), not distant clouds.</p>
+        <p>(b) Only D₀t/d². One bump gives D at one energy: D(E<sub>pk</sub>) = d²/6(t − χ). The slope δ<sub>D</sub> needs the tail (3δ<sub>D</sub>/2) or several clouds at different distances.</p>
+        <p>(c) The true d is at least the projected one, and D ∝ d². So d<sub>proj</sub> gives a <em>lower</em> limit on D, and only in the travel-limited regime.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="col" aria-labelledby="sum-h">
+  <h2 id="sum-h">S1 on one card</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Regime</th><th>Bump energy</th><th>Age slope x</th><th>Measures</th></tr></thead>
+    <tbody>
+      <tr><td>Travel-limited (small D, far cloud)</td><td class="mono">E₀ (d²/6D₀t)<sup>1/δ<sub>D</sub></sup></td><td class="mono">−1/δ<sub>D</sub></td><td>D(E<sub>pk</sub>) = d²/6t; δ<sub>D</sub> from the tail</td></tr>
+      <tr><td>Release-limited (Galactic D, close cloud)</td><td class="mono">≈ E<sub>max</sub>(t) × few</td><td class="mono">−δ</td><td>the assumed escape history, not D</td></tr>
+      <tr><td>Always</td><td colspan="3">Peak height 0.41 A/d³, independent of age and D. Tail slope s + 3δ<sub>D</sub>/2. Shape: a bump on the sea with a sharp low edge.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Assumptions, and where they break</h3>
+  <ul>
+    <li><b>Point source.</b> Needs d ≫ R<sub>sh</sub>. The shock reaches ~10–25 pc during the Sedov phase, so a cloud at 20–30 pc is not "far". That is where Scenario 2 starts.</li>
+    <li><b>One D everywhere, isotropic.</b> Escaping protons can drive their own waves and slow themselves near the source (Nava+ 2016, 2019; abstracts only read). Along a single flux tube the dilution would go as 1/R<sub>d</sub> instead of 1/R<sub>d</sub>³, which changes both the height and the tail (from memory, not checked).</li>
+    <li><b>Instant release at χ(E).</b> Real escape is gradual (talk, slide 8). It smears the left edge.</li>
+    <li><b>The escape history is assumed.</b> The anchors (5 PeV at 200 yr, 1 GeV at 50 kyr) and the E<sup>−2</sup> normalisation are inputs. The quoted δ = 2.48 does not even follow from those anchors (they give 2.79; see the D1–D4 summary).</li>
+    <li><b>The cloud is a point with free penetration.</b> Gabici treat the case of suppressed D inside the cloud separately (their §4).</li>
+    <li><b>Only the Sedov-phase escapees.</b> Protons swept downstream and released when the remnant dies are left out.</li>
+  </ul>
+
+  <h3>For our project</h3>
+  <p>S1 applies to γ-ray sources <em>off</em> the shell at a known projected distance: W28's southern clouds, HB9 (Bao+ 2024). There it can give a lower limit on D, and only if the travel clock dominates. Most remnants in our break sample light up gas at their own shell, so their breaks belong to S2 or S3. The steep S1 age slopes above are a quick way to show that.</p>
+
+  <footer>
+    <p>Source: Gabici, Aharonian &amp; Casanova 2009, MNRAS, arXiv:0901.4549, §2–3, Eqs. 6–11 (read from the PDF). The lab uses their parameters; the regime split and the peak-height result are derived here, not quoted from the paper. Numbers checked with a short script on 2026-12-10.</p>
+    <p>Next: S2, the cavity wall (Ohira, Murase &amp; Yamazaki 2011), including the β/α derivation.</p>
+  </footer>
+</section>
+</div>
+
+<script>
+(() => {
+  const yr = 3.156e7, pc = 3.086e18;
+  const P = { tS: 200, EM: 5e6, delta: 2.48, E0: 10, D0: 1e28, eta: 0.3, ESN: 1e51, Emin: 1 };
+  const A = P.eta * P.ESN * 6.242e11 / (Math.pow(Math.PI, 1.5) * Math.log(P.EM / P.Emin)); // eV
+  const S = { logt: 3.903, d: 100, supp: 1, dD: 0.5, ghost: true, playing: false };
+
+  const Emax = t => t <= P.tS ? P.EM : P.EM * Math.pow(t / P.tS, -P.delta);
+  const chi = E => P.tS * Math.pow(E / P.EM, -1 / P.delta);
+  const Dof = E => P.D0 * S.supp * Math.pow(E / P.E0, S.dD);
+  const Rd = (E, t) => { const dt = t - chi(E); return dt > 0 ? Math.sqrt(4 * Dof(E) * dt * yr) : 0; };
+  const E2f = (E, t) => {
+    if (E > P.EM) return 0;
+    const r = Rd(E, t); if (!(r > 0)) return 0;
+    const d = S.d * pc; return A * Math.exp(-(d * d) / (r * r)) / (r * r * r);
+  };
+  const sea = E => 0.9215 * Math.pow(E, -0.75); // eV/cm3, from J = 2.2 E^-2.75 (Gabici Eq. 10)
+  const ttrav = E => Math.pow(S.d * pc, 2) / (6 * Dof(E)) / yr;
+  const Rsh = t => t < P.tS ? 2.1 * t / P.tS : 2.1 * Math.pow(t / P.tS, 0.4);
+  function peak(t) {
+    let best = { E: NaN, v: 0 };
+    for (let i = 0; i <= 700; i++) {
+      const E = Math.pow(10, i / 700 * Math.log10(P.EM)); const v = E2f(E, t);
+      if (v > best.v) best = { E, v };
+    }
+    return best;
+  }
+
+  const fmtE = E => {
+    if (!isFinite(E)) return '–';
+    if (E >= 1e6) return (E / 1e6).toPrecision(2) + ' PeV';
+    if (E >= 1e3) return (E / 1e3).toPrecision(2) + ' TeV';
+    return E.toPrecision(2) + ' GeV';
+  };
+  const fmtT = t => t >= 1e4 ? (t / 1e3).toFixed(0) + ' kyr' : t >= 1e3 ? (t / 1e3).toFixed(1) + ' kyr' : t.toFixed(0) + ' yr';
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+  const $ = id => document.getElementById(id);
+  const cvs = { map: $('map'), spec: $('spec'), clock: $('clock') };
+  function fit(c) {
+    const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    const w = Math.max(200, r.width), h = Math.max(100, r.height);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); return { ctx, w, h };
+  }
+  function withAlpha(col, a) {
+    const m = col.match(/^#([0-9a-f]{6})$/i);
+    if (!m) return col;
+    const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`;
+  }
+
+  // ---------- log-log axes helper ----------
+  function axes(ctx, w, h, xr, yr_, opt) {
+    const m = { l: 44, r: 10, t: 12, b: 34 };
+    const X = v => m.l + (v - xr[0]) / (xr[1] - xr[0]) * (w - m.l - m.r);
+    const Y = v => h - m.b - (v - yr_[0]) / (yr_[1] - yr_[0]) * (h - m.t - m.b);
+    const fg = css('--fg'), mu = css('--muted'), rule = css('--rule');
+    ctx.font = '11px "IBM Plex Mono", monospace'; ctx.lineWidth = 1;
+    for (let v = Math.ceil(xr[0]); v <= xr[1]; v++) {
+      ctx.strokeStyle = rule; ctx.beginPath(); ctx.moveTo(X(v), m.t); ctx.lineTo(X(v), h - m.b); ctx.stroke();
+      if (opt.xlab[v] !== undefined) { ctx.fillStyle = mu; ctx.textAlign = 'center'; ctx.fillText(opt.xlab[v], X(v), h - m.b + 14); }
+    }
+    for (let v = Math.ceil(yr_[0]); v <= yr_[1]; v++) {
+      ctx.strokeStyle = rule; ctx.beginPath(); ctx.moveTo(m.l, Y(v)); ctx.lineTo(w - m.r, Y(v)); ctx.stroke();
+      if ((v - yr_[0]) % opt.ystep === 0) { ctx.fillStyle = mu; ctx.textAlign = 'right'; ctx.fillText(opt.ylab(v), m.l - 5, Y(v) + 4); }
+    }
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.fillText(opt.xtitle, (m.l + w - m.r) / 2, h - 4);
+    ctx.save(); ctx.translate(11, (m.t + h - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(opt.ytitle, 0, 0); ctx.restore();
+    return { X, Y, m };
+  }
+  const ELAB = { 0: '1 GeV', 1: '10', 2: '100', 3: '1 TeV', 4: '10', 5: '100', 6: '1 PeV', 7: '10' };
+  const sup = v => { const s = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' }; return '10' + String(v).split('').map(c => s[c]).join(''); };
+
+  // ---------- panel A: map ----------
+  const RINGS = [1e6, 1e5, 1e4, 1e3, 1e2, 10];
+  function drawMap(t, pk) {
+    const { ctx, w, h } = fit(cvs.map);
+    ctx.clearRect(0, 0, w, h);
+    const fg = css('--fg'), mu = css('--muted'), snr = css('--snr'), cloud = css('--cloud');
+    const x0 = w * 0.2, y0 = h * 0.5, s = (w * 0.62) / S.d; // px per pc
+    const cx = x0 + S.d * s;
+    // cloud glow from bump/sea ratio
+    const ratio = pk.v > 0 ? pk.v / sea(pk.E) : 0;
+    const glow = Math.max(0, Math.min(1, Math.log10(1 + ratio) / 2.5));
+    const cr = Math.max(10, 8 * s);
+    const g = ctx.createRadialGradient(cx, y0, cr * 0.3, cx, y0, cr * 2.6);
+    g.addColorStop(0, withAlpha(snr, 0.55 * glow)); g.addColorStop(1, withAlpha(snr, 0));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, y0, cr * 2.6, 0, 7); ctx.fill();
+    ctx.fillStyle = withAlpha(cloud, 0.85); ctx.beginPath(); ctx.arc(cx, y0, cr, 0, 7); ctx.fill();
+    ctx.fillStyle = fg; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+    ctx.fillText('cloud', cx, y0 + cr + 14);
+    // distance bar
+    ctx.strokeStyle = mu; ctx.setLineDash([3, 4]); ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(cx - cr, y0); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = mu; ctx.fillText('d = ' + S.d + ' pc', (x0 + cx) / 2, y0 - 6);
+    // rings
+    const held = [];
+    RINGS.forEach(E => {
+      const r = Rd(E, t) / pc;
+      if (!(r > 0)) { held.push(E); return; }
+      const R = r * s;
+      const dens = Math.min(1, Math.pow((0.8 * S.d) / r, 1.5));
+      ctx.fillStyle = withAlpha(snr, 0.05 + 0.18 * dens);
+      ctx.beginPath(); ctx.arc(x0, y0, R, 0, 7); ctx.fill();
+      ctx.strokeStyle = withAlpha(snr, 0.5 + 0.5 * dens); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(x0, y0, R, 0, 7); ctx.stroke();
+      const lx = x0 + R * Math.cos(-1.05), ly = y0 + R * Math.sin(-1.05);
+      if (lx < w - 30 && ly > 12) { ctx.fillStyle = snr; ctx.textAlign = 'left'; ctx.fillText(fmtE(E), lx + 4, ly); }
+    });
+    // remnant
+    ctx.strokeStyle = fg; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x0, y0, Math.max(2.5, Rsh(t) * s), 0, 7); ctx.stroke();
+    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(x0, y0, 2.5, 0, 7); ctx.fill();
+    ctx.textAlign = 'center'; ctx.fillText('SNR', x0, y0 + Math.max(2.5, Rsh(t) * s) + 14);
+    // held list + scale
+    ctx.textAlign = 'left'; ctx.fillStyle = mu;
+    ctx.fillText('held: ' + (held.length ? held.map(fmtE).join(', ') : 'none of these'), 8, h - 10);
+    const bar = 10 * s; ctx.strokeStyle = fg; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(8, 16); ctx.lineTo(8 + bar, 16); ctx.stroke();
+    ctx.fillStyle = fg; ctx.fillText('10 pc', 8, 30);
+  }
+
+  // ---------- panel B: spectrum ----------
+  const GHOSTS = [500, 2000, 8000, 32000];
+  function specCurve(t) {
+    const pts = []; for (let i = 0; i <= 420; i++) { const lE = i / 420 * 7; const E = Math.pow(10, lE); pts.push([lE, E2f(E, t), sea(E)]); } return pts;
+  }
+  function drawSpec(t, pk) {
+    const { ctx, w, h } = fit(cvs.spec);
+    ctx.clearRect(0, 0, w, h);
+    const yR = [-6, 1.2];
+    const ax = axes(ctx, w, h, [0, 7], yR, { xlab: ELAB, ystep: 2, ylab: v => sup(v), xtitle: 'proton energy', ytitle: 'E²f  [eV cm⁻³]' });
+    const ly = v => ax.Y(Math.max(yR[0] - 0.5, Math.min(yR[1], Math.log10(Math.max(v, 1e-12)))));
+    const snr = css('--snr'), sea_c = css('--sea'), emx = css('--emax'), trv = css('--trav'), mu = css('--muted');
+    ctx.save(); ctx.beginPath(); ctx.rect(ax.m.l, ax.m.t, w - ax.m.l - ax.m.r, h - ax.m.t - ax.m.b); ctx.clip();
+    if (S.ghost) GHOSTS.forEach((tg, k) => {
+      const pts = specCurve(tg); ctx.strokeStyle = withAlpha(snr, 0.28); ctx.lineWidth = 1; ctx.beginPath();
+      pts.forEach((p, i) => { const x = ax.X(p[0]), y = ly(p[1] + p[2]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+      const g = peak(tg); if (g.v > 0) { ctx.fillStyle = withAlpha(snr, 0.6); ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(String(k + 1), ax.X(Math.log10(g.E)), ly(g.v) - 6); }
+    });
+    const pts = specCurve(t);
+    ctx.setLineDash([5, 4]); ctx.strokeStyle = sea_c; ctx.lineWidth = 1.4; ctx.beginPath();
+    pts.forEach((p, i) => { const x = ax.X(p[0]), y = ly(p[2]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = snr; ctx.lineWidth = 2.4; ctx.beginPath();
+    pts.forEach((p, i) => { const x = ax.X(p[0]), y = ly(p[1] + p[2]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke();
+    // markers
+    const vline = (lE, col, lab, yy) => { if (lE < 0 || lE > 7) return; ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(ax.X(lE), ax.m.t); ctx.lineTo(ax.X(lE), h - ax.m.b); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText(lab, ax.X(lE) + 4, yy); };
+    vline(Math.log10(Emax(t)), emx, 'E_max', ax.m.t + 12);
+    const Et = P.E0 * Math.pow(Math.pow(S.d * pc, 2) / (6 * P.D0 * S.supp * t * yr), 1 / S.dD);
+    vline(Math.log10(Et), trv, 'travel only', ax.m.t + 26);
+    if (pk.v > 0) { ctx.fillStyle = snr; ctx.beginPath(); ctx.arc(ax.X(Math.log10(pk.E)), ly(pk.v + sea(pk.E)), 4.5, 0, 7); ctx.fill(); }
+    ctx.restore();
+    ctx.fillStyle = mu; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+    ctx.fillText('Galactic sea', w - 14, ly(sea(Math.pow(10, 6.6))) - 6);
+  }
+
+  // ---------- panel C: clocks ----------
+  function drawClock(t, pk) {
+    const { ctx, w, h } = fit(cvs.clock);
+    ctx.clearRect(0, 0, w, h);
+    const yR = [1.5, 6.3];
+    const ax = axes(ctx, w, h, [0, 6.7], yR, { xlab: ELAB, ystep: 1, ylab: v => sup(v), xtitle: 'proton energy', ytitle: 'time [yr]' });
+    const fg = css('--fg'), emx = css('--emax'), trv = css('--trav'), snr = css('--snr');
+    const ly = v => ax.Y(Math.max(yR[0] - 0.3, Math.min(yR[1] + 0.3, Math.log10(v))));
+    ctx.save(); ctx.beginPath(); ctx.rect(ax.m.l, ax.m.t, w - ax.m.l - ax.m.r, h - ax.m.t - ax.m.b); ctx.clip();
+    const line = (fn, col, lw) => { ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); for (let i = 0; i <= 300; i++) { const lE = i / 300 * 6.7, E = Math.pow(10, lE); const y = ly(fn(E)); i ? ctx.lineTo(ax.X(lE), y) : ctx.moveTo(ax.X(lE), y); } ctx.stroke(); };
+    line(chi, emx, 1.6); line(ttrav, trv, 1.6); line(E => chi(E) + ttrav(E), fg, 2.6);
+    ctx.strokeStyle = snr; ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(ax.m.l, ly(t)); ctx.lineTo(w - ax.m.r, ly(t)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = snr; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.fillText('age now', ax.m.l + 6, ly(t) - 5);
+    if (pk.v > 0) { ctx.fillStyle = snr; ctx.beginPath(); ctx.arc(ax.X(Math.log10(pk.E)), ly(chi(pk.E) + ttrav(pk.E)), 5, 0, 7); ctx.fill(); }
+    ctx.restore();
+    ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+    ctx.fillStyle = emx; ctx.fillText('release χ(E)', w - 14, ly(chi(Math.pow(10, 6.3))) - 6);
+    ctx.fillStyle = trv; ctx.fillText('travel d²/6D', w - 14, ly(ttrav(Math.pow(10, 6.3))) + 14);
+    ctx.fillStyle = fg; ctx.textAlign = 'left'; ctx.fillText('arrival = sum', ax.X(0.15), ly(chi(Math.pow(10, 0.15)) + ttrav(Math.pow(10, 0.15))) + 14);
+  }
+
+  function render() {
+    const t = Math.pow(10, S.logt);
+    const pk = peak(t);
+    drawMap(t, pk); drawSpec(t, pk); drawClock(t, pk);
+    $('ageOut').textContent = fmtT(t);
+    $('distOut').textContent = S.d + ' pc';
+    $('rRsh').textContent = Rsh(t).toFixed(1) + ' pc';
+    $('rEmax').textContent = fmtE(Emax(t));
+    $('rEpk').textContent = pk.v > 0 && pk.E < P.EM * 0.97 ? fmtE(pk.E) : 'above 5 PeV';
+    const ratio = pk.v > 0 ? pk.v / sea(pk.E) : 0;
+    $('rRatio').textContent = ratio > 0 ? (ratio >= 10 ? ratio.toFixed(0) : ratio.toFixed(1)) + ' ×' : '–';
+    const reg = $('regime');
+    if (pk.v > 0 && pk.E < P.EM * 0.97) {
+      const fr = chi(pk.E) / t, ft = 1 - fr;
+      $('rSplit').textContent = Math.round(fr * 100) + ' : ' + Math.round(ft * 100);
+      if (fr > 0.7) reg.innerHTML = '<span class="c-emax">Release-limited</span><small>The bump follows E<sub>max</sub>(t). It tells you about the assumed escape history, and almost nothing about D.</small>';
+      else if (ft > 0.7) reg.innerHTML = '<span class="c-trav">Travel-limited</span><small>The bump measures D·t/d²: D(E<sub>pk</sub>) ≈ d²/6t. This is the regime in which S1 measures diffusion.</small>';
+      else reg.innerHTML = 'Mixed<small>Both clocks matter. Reading D off the bump needs the escape history as well.</small>';
+    } else { $('rSplit').textContent = '–'; reg.innerHTML = 'Nothing has reached the cloud yet<small>The fastest protons are still on the way. Increase the age, decrease d, or raise D.</small>'; }
+  }
+
+  // ---------- controls ----------
+  $('age').addEventListener('input', e => { S.logt = +e.target.value; render(); });
+  $('dist').addEventListener('input', e => { S.d = +e.target.value; render(); });
+  $('supp').addEventListener('change', e => { S.supp = +e.target.value; render(); });
+  $('dd').addEventListener('change', e => { S.dD = +e.target.value; render(); });
+  $('ghost').addEventListener('change', e => { S.ghost = e.target.checked; render(); });
+  document.querySelectorAll('button[data-t]').forEach(b => b.addEventListener('click', () => { S.logt = Math.log10(+b.dataset.t); $('age').value = S.logt; stop(); render(); }));
+  let last = 0, raf = 0;
+  function tick(ts) {
+    if (!S.playing) return;
+    const dt = last ? (ts - last) / 1000 : 0; last = ts;
+    S.logt += dt * (5 - 2.301) / 22;
+    if (S.logt >= 5) { S.logt = 5; stop(); }
+    $('age').value = S.logt; render();
+    if (S.playing) raf = requestAnimationFrame(tick);
+  }
+  function stop() { S.playing = false; cancelAnimationFrame(raf); $('play').textContent = 'Play'; }
+  $('play').addEventListener('click', () => {
+    if (S.playing) { stop(); return; }
+    if (S.logt >= 4.999) S.logt = 2.301;
+    S.playing = true; last = 0; $('play').textContent = 'Pause'; raf = requestAnimationFrame(tick);
+  });
+  window.addEventListener('resize', render);
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener && mq.addEventListener('change', render);
+  }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  render();
+})();
+</script>

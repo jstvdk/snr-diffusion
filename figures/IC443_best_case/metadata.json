@@ -1,0 +1,87 @@
+{
+ "page_title": "IC 443 Dilution Test",
+ "artifact_url": "https://claude.ai/artifact/451AWYSxPjsFfdtRx9N4qx",
+ "artifact_access": "private until shared from the page's Share menu",
+ "page_source": "notes/IC443_best_case/index.html",
+ "page_date": "2026-11-30",
+ "archived": "2026-12-01",
+ "project": "snr_diffusion",
+ "note": "Copies of the figures used on the page; the originals stay where 'copied_from' says. Regenerate with 'command'.",
+ "figures": [
+  {
+   "file": "fig1_sed.png",
+   "section": "Result 1",
+   "title": "IC 443 SED with three escape/dilution pictures",
+   "caption": "FL16Y Fermi-LAT bands + MAGIC/VERITAS power laws with fitted models at delta = 0.5: the supervisor's reading (E_max = 239 GeV, D_out = D_sh, uniform gas; chi2 = 117), uniform gas with D_out,0 = 10^26.5 (chi2 = 10), thin dense layer with D_out = D_sh (chi2 = 16); 12 constraints. LHAASO-WCDA used only via its index. Lower panel: residuals.",
+   "script": "scripts/plot_IC443_dilution.py",
+   "command": "python -I scripts/plot_IC443_dilution.py results/IC443_dilution (naima conda env)",
+   "inputs": [
+    "results/IC443_dilution/curves.json",
+    "results/IC443_dilution/summary.json",
+    "results/IC443_dilution/chi2_map.npz",
+    "results/IC443_dilution/tev_inputs.csv"
+   ],
+   "upstream": "python -I scripts/model_IC443_dilution.py fermi/gll_psc_v41.fit results/IC443_dilution/tev_inputs.csv results/IC443_dilution",
+   "created": "2026-11-30",
+   "status": "toy-model fit, not a measurement of D (decision D-016, PROPOSED)",
+   "sha256": "fd7bf0c40f8d421a2b047cd510a025e92f0dd07bc19048c232b682ecd6e7da10",
+   "copied_from": "results/IC443_dilution/fig1_sed.png",
+   "input_sha256_16": {
+    "results/IC443_dilution/curves.json": "9f1068c8c5bb278d",
+    "results/IC443_dilution/summary.json": "6b0a6ce6081d5e0d",
+    "results/IC443_dilution/chi2_map.npz": "88d09002f8e7bd49",
+    "results/IC443_dilution/tev_inputs.csv": "895010ac24d0956d"
+   }
+  },
+  {
+   "file": "fig2_local_index.png",
+   "section": "Result 3",
+   "title": "Local photon index vs energy",
+   "caption": "Local photon index of the three pictures vs published indices (Fermi band pairs, MAGIC, VERITAS, WCDA). The pictures differ most at 0.1-3 TeV.",
+   "script": "scripts/plot_IC443_dilution.py",
+   "command": "python -I scripts/plot_IC443_dilution.py results/IC443_dilution (naima conda env)",
+   "inputs": [
+    "results/IC443_dilution/curves.json",
+    "results/IC443_dilution/summary.json",
+    "results/IC443_dilution/chi2_map.npz",
+    "results/IC443_dilution/tev_inputs.csv"
+   ],
+   "upstream": "python -I scripts/model_IC443_dilution.py fermi/gll_psc_v41.fit results/IC443_dilution/tev_inputs.csv results/IC443_dilution",
+   "created": "2026-11-30",
+   "status": "toy-model fit, not a measurement of D (decision D-016, PROPOSED)",
+   "sha256": "2c4439c87c751a3eee390d4fd55380dd3b05f4a74276d1ca60e0f8e3fffeee31",
+   "copied_from": "results/IC443_dilution/fig2_local_index.png",
+   "input_sha256_16": {
+    "results/IC443_dilution/curves.json": "9f1068c8c5bb278d",
+    "results/IC443_dilution/summary.json": "6b0a6ce6081d5e0d",
+    "results/IC443_dilution/chi2_map.npz": "88d09002f8e7bd49",
+    "results/IC443_dilution/tev_inputs.csv": "895010ac24d0956d"
+   }
+  },
+  {
+   "file": "fig3_chi2_map.png",
+   "section": "Result 2",
+   "title": "chi2 maps in delta vs D_out,0",
+   "caption": "Delta-chi2 over delta and log D_out,0 (s, E_max, norm refitted) for uniform gas and a thin layer; contours 2.3 and 6.2; red diamonds = scenario A; orange band = naive delta = 2 dGamma/3.",
+   "script": "scripts/plot_IC443_dilution.py",
+   "command": "python -I scripts/plot_IC443_dilution.py results/IC443_dilution (naima conda env)",
+   "inputs": [
+    "results/IC443_dilution/curves.json",
+    "results/IC443_dilution/summary.json",
+    "results/IC443_dilution/chi2_map.npz",
+    "results/IC443_dilution/tev_inputs.csv"
+   ],
+   "upstream": "python -I scripts/model_IC443_dilution.py fermi/gll_psc_v41.fit results/IC443_dilution/tev_inputs.csv results/IC443_dilution",
+   "created": "2026-11-30",
+   "status": "toy-model fit, not a measurement of D (decision D-016, PROPOSED)",
+   "sha256": "6f6c29a577ead7a23fa41a9ca7077b203fceebc7de44597402310f698bfb4a3e",
+   "copied_from": "results/IC443_dilution/fig3_chi2_map.png",
+   "input_sha256_16": {
+    "results/IC443_dilution/curves.json": "9f1068c8c5bb278d",
+    "results/IC443_dilution/summary.json": "6b0a6ce6081d5e0d",
+    "results/IC443_dilution/chi2_map.npz": "88d09002f8e7bd49",
+    "results/IC443_dilution/tev_inputs.csv": "895010ac24d0956d"
+   }
+  }
+ ]
+}

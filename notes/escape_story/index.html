@@ -1,0 +1,299 @@
+<title>Escape, Dilution and the Break</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~68ch) with figures breaking out wider, set on paper "plates" that match the PNGs. */
+:root {
+  --bg: #f3f5f8;
+  --fg: #1b2230;
+  --muted: #5b6577;
+  --rule: #d9dee7;
+  --plate: #fcfcfb;
+  --plate-edge: #d6dbe3;
+  --accent: #2a78d6;
+  --confined: #2a78d6;
+  --escaped: #d2582a;
+  --diluted: #12865c;
+  --note-bg: #e8eef8;
+  --warn-bg: #fbeee6;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11151c; --fg: #e4e8ee; --muted: #9aa4b5; --rule: #2a3240;
+    --plate: #fcfcfb; --plate-edge: #3a4352; --accent: #6aa6f0;
+    --confined: #6aa6f0; --escaped: #f08a5d; --diluted: #45c48f;
+    --note-bg: #1a2433; --warn-bg: #2c1f19; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11151c; --fg: #e4e8ee; --muted: #9aa4b5; --rule: #2a3240;
+  --plate: #fcfcfb; --plate-edge: #3a4352; --accent: #6aa6f0;
+  --confined: #6aa6f0; --escaped: #f08a5d; --diluted: #45c48f;
+  --note-bg: #1a2433; --warn-bg: #2c1f19; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+.col { max-width: 68ch; margin: 0 auto; }
+header.top { padding-block: 3rem 1.5rem; border-bottom: 1px solid var(--rule); margin-bottom: 2.5rem; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0.4rem 0 1rem; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.6rem; line-height: 1.2; margin: 3.2rem 0 0.8rem; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; margin: 1.8rem 0 0.4rem; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); }
+code, .m { font-family: var(--font-mono); font-size: 0.9em; }
+.eq {
+  font-family: var(--font-mono); font-size: 0.98rem; background: var(--note-bg);
+  padding: 0.7rem 1rem; border-radius: 6px; margin: 0.4rem 0 1.2rem; overflow-x: auto; white-space: nowrap;
+}
+.secnum { font-family: var(--font-mono); color: var(--accent); font-size: 0.95rem; margin-right: 0.5rem; }
+figure { margin: 1.6rem 0 2rem; }
+figure .plate {
+  background: var(--plate); border: 1px solid var(--plate-edge); border-radius: 8px;
+  padding: 10px; overflow-x: auto;
+}
+figure img { display: block; width: 100%; max-width: 100%; height: auto; min-width: 560px; }
+figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.6rem; max-width: 80ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.6rem 0 1.2rem; }
+.chip { font-size: 0.85rem; padding: 0.15rem 0.6rem; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 500; }
+.chip.c { color: var(--confined); } .chip.e { color: var(--escaped); } .chip.d { color: var(--diluted); }
+.callout { border-radius: 8px; padding: 1rem 1.2rem; margin: 1.4rem 0; }
+.callout.key { background: var(--note-bg); }
+.callout.fix { background: var(--warn-bg); }
+.callout .lbl { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 0.3rem; }
+.callout p:last-child { margin-bottom: 0; }
+.tbl { overflow-x: auto; margin: 1rem 0 1.6rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+ol.steps { padding-left: 1.3rem; } ol.steps li { margin-bottom: 0.6rem; }
+.toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; font-size: 0.9rem; margin-top: 1rem; }
+.toc a { text-decoration: none; }
+.toc a:hover, .toc a:focus-visible { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
+@media (max-width: 640px) { body { font-size: 15px; } h2 { font-size: 1.35rem; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="col">
+      <div class="eyebrow">SNR diffusion project · working notes · 27 Nov 2026</div>
+      <h1>Escape, dilution and the break</h1>
+      <p class="lede">How cosmic rays leave a supernova remnant, why that produces a break in the γ-ray spectrum, and when the slope above the break can tell us how diffusion depends on energy.</p>
+      <nav class="toc" aria-label="Sections">
+        <a href="#idea">The idea</a><a href="#pieces">The pieces</a><a href="#stages">Stages</a>
+        <a href="#geometry">Geometry</a><a href="#map">Energy–time map</a><a href="#spectra">Spectra</a>
+        <a href="#meaning">What it means</a><a href="#terms">Terms</a><a href="#model">Model</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1 -->
+  <section id="idea">
+    <div class="col">
+      <h2><span class="secnum">1</span>The supervisor's idea in one picture</h2>
+      <p>Middle-aged remnants that hit molecular clouds, such as W44 and IC 443, show a broken power law in γ-rays: one slope below a break energy, a steeper one above it. The supervisor's draft uses the <em>position</em> of the break to estimate the diffusion coefficient at the shock. His newer idea uses the <em>slope above the break</em>.</p>
+      <p>Protons that escaped the shock spread out over a sphere of radius r<sub>d</sub>. Once that sphere is much larger than the remnant, only a fraction of them still sit in the remnant's gas. Higher-energy protons spread faster, so they are diluted more, and the spectrum steepens by</p>
+      <div class="eq">Δq = 3δ/2 &nbsp;&nbsp;(δ = energy index of the diffusion coefficient)</div>
+      <p>Measure the break and the steepening, and you have D at one energy plus how D scales with energy: the full D(E) next to the remnant.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="figs/spectrum_regimes_sketch.png" alt="Schematic proton spectrum with three shaded regions: confined below the break, a transition region, and a diluted tail starting at about 16 times the break energy; Fermi-LAT and TeV coverage bars below." loading="lazy"></div>
+      <figcaption><b>Figure 1.</b> The idealised picture: confined particles below the break, a transition region, and a diluted tail where the 3δ/2 slope applies. The dashed curve is what you would get if 3δ/2 started right at the break. Here the diluted tail falls in the TeV range. The steepening drawn in the transition region is an arbitrary choice; Section 6 shows it depends on how particles are injected.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 2 -->
+  <section id="pieces">
+    <div class="col">
+      <h2><span class="secnum">2</span>The pieces</h2>
+      <h3>Diffusion and its energy dependence</h3>
+      <p>Charged particles scatter on magnetic turbulence and random-walk. After a time τ a population has spread over</p>
+      <div class="eq">r<sub>d</sub> ≈ √(4 D τ)</div>
+      <p>Faster particles have larger gyro-orbits and are scattered less, so they diffuse faster:</p>
+      <div class="eq">D(E) = D<sub>0</sub> (E / E<sub>0</sub>)<sup>δ</sup></div>
+      <p>D<sub>0</sub> says how strongly diffusion is suppressed. The Galactic average is about 10<sup>28</sup> cm²/s at a few GeV; the supervisor's draft finds 10<sup>24</sup>–10<sup>26</sup> near SNR shocks. δ reflects the type of turbulence: 1/3 for Kolmogorov, 1/2 for Kraichnan, 1 for Bohm. The Galaxy as a whole is a useful analogy: sources inject E<sup>−2.2</sup>, cosmic rays leak out of the Galaxy faster at high energy, and we see E<sup>−2.7</sup> at Earth. That steepening gives δ ≈ 0.5.</p>
+      <h3>Where the break comes from</h3>
+      <p>A shock keeps accelerating a particle only while the particle stays close to it. As the shock slows down, the maximum energy it can hold, E<sub>max</sub>(t), drops. Particles above E<sub>max</sub> are released. The supervisor's draft gets D at that energy from the condition that the acceleration time equals the time over which the shock decelerates:</p>
+      <div class="eq">D(E<sub>max</sub>) ≲ m² R² / [8 (1 − m) t], &nbsp;&nbsp; R ∝ t<sup>m</sup></div>
+      <p>Here m describes the expansion: about 0.7–0.8 for a young remnant, 0.4 in the Sedov phase, 0.25 in the snowplough phase.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="stages">
+    <div class="col">
+      <h2><span class="secnum">3</span>Three stages in a remnant's life</h2>
+      <div class="chips" aria-label="Particle states">
+        <span class="chip c">confined</span><span class="chip e">escaped, still in the gas</span><span class="chip d">diluted</span>
+      </div>
+    </div>
+    <figure>
+      <div class="plate"><img src="figs/fig1_stages.png" alt="Three schematic remnants: a small one with only the shock and precursor; a larger one with an orange band of escaped particles around the shell; a third with a large green cloud of diluted particles extending far beyond the shell." loading="lazy"></div>
+      <figcaption><b>Figure 2.</b> Not to scale. Blue: the shock and its precursor. Orange: escaped particles within r<sub>d</sub> of the shell. Green: escaped particles spread far beyond the remnant.</figcaption>
+    </figure>
+    <div class="col">
+      <ol class="steps">
+        <li><b>Young (up to about t<sub>Sed</sub>, a few hundred years to 1 kyr).</b> E<sub>max</sub> is still rising. Every particle ever accelerated is below the current maximum, so all are confined. The spectrum is a power law with a <em>cutoff</em>; there is no break yet.</li>
+        <li><b>E<sub>max</sub> passes its peak and falls.</b> Particles above the current E<sub>max</sub> are released. They have not gone far: they sit within r<sub>d</sub> of the shell, still in gas, and still emit γ-rays.</li>
+        <li><b>Later, or with faster diffusion outside.</b> The escaped particles have spread over a region much larger than the remnant. Only about (R/r<sub>d</sub>)³ of them remain in the gas. This is dilution.</li>
+      </ol>
+      <h3>Which diffusion coefficient acts where</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Zone</th><th>Size</th><th>Diffusion coefficient</th></tr></thead>
+          <tbody>
+            <tr><td>Shock precursor</td><td>l<sub>d</sub> = D<sub>sh</sub>/V ≈ 0.03–0.1 R</td><td>D<sub>sh</sub>, strongly suppressed by turbulence that the cosmic rays drive themselves</td></tr>
+            <tr><td>Around the remnant</td><td>up to tens of pc</td><td>D<sub>out</sub>, <b>unknown</b>. Scenario A: equal to D<sub>sh</sub>. Scenario B: much larger. Celli et al. write it as χ·D<sub>Gal</sub>.</td></tr>
+            <tr><td>Far interstellar medium</td><td>≫ R</td><td>D<sub>Gal</sub> ≈ 10<sup>28</sup> cm²/s at a few GeV</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="geometry">
+    <div class="col">
+      <h2><span class="secnum">4</span>Measured from where, and which R?</h2>
+      <p>Escaped particles start at the shock, which is a spherical shell. They spread in both directions, inward into the remnant and outward into the gas ahead of the shock. So "is r<sub>d</sub> smaller than R, measured from the centre?" is not quite the right question. Even when r<sub>d</sub> is only a tenth of R, about half the particles are already outside R.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="figs/fig2_geometry.png" alt="Radial profiles of particles released from a shell at r = R for diffusion radii of 0.1, 0.3, 1 and 3 R; the fraction inside r &lt; R falls from 47 to 42, 22 and 2 percent." loading="lazy"></div>
+      <figcaption><b>Figure 3.</b> Exact 3D diffusion from a shell of radius R. Each curve shows where particles are after spreading by r<sub>d</sub>, with the fraction still inside r &lt; R.</figcaption>
+    </figure>
+    <div class="col">
+      <p>What matters for γ-rays is whether the particles are still <b>in gas</b>:</p>
+      <ul>
+        <li><b>r<sub>d</sub> ≪ R:</b> the particles stay in a thin layer around the shock. Inside is shocked gas; outside is ambient gas, which also emits and which the expanding shock sweeps up again. No dilution.</li>
+        <li><b>r<sub>d</sub> ≳ R:</b> the layer has grown to the size of the remnant. Seen from that far, the shell acts like a point at the centre, and the particles fill a volume of about r<sub>d</sub>³. That is dilution, and it is why R appears in the criterion: R stands for the size of the gas region.</li>
+      </ul>
+      <p><b>Which R?</b> Two enter. Particles of a given energy were released from the shell radius at their escape time, R(t<sub>esc</sub>). Emission is counted in the gas region now, R(t). The toy model below uses both.</p>
+      <div class="callout key">
+        <span class="lbl">Thin gas changes the slope</span>
+        <p>W44 and IC 443 emit mostly from dense gas in a thin shell or adjacent clouds, of thickness ℓ ≪ R. Escaped particles then leave that dense gas once r<sub>d</sub> &gt; ℓ, long before r<sub>d</sub> &gt; R. In between, the spreading away from a flat layer is roughly one-dimensional, so the steepening is about <b>δ/2, not 3δ/2</b>. This is a standard diffusion result applied here; it has not been checked against the SNR literature.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="map">
+    <div class="col">
+      <h2><span class="secnum">5</span>The energy–time map</h2>
+      <p>The toy model below is not a fit to any remnant. It puts the pieces together with one set of numbers: R ∝ t<sup>m</sup> with m going from 0.8 to 0.4 to 0.25, D at the shock of 10<sup>25</sup> (E/10 GeV)<sup>0.5</sup> cm²/s, and E<sub>max</sub> from the supervisor's formula. Then it follows escaped particles with the exact diffusion solution. Two scenarios differ only in D after escape.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="figs/fig3_E_t_plane.png" alt="Two energy-versus-age panels. E_max rises to about 200 TeV at 350 years and then falls. In scenario A a wide orange band of escaped-but-inside particles separates E_max from the dashed E_dil curve; in scenario B the dashed curve sits on top of E_max." loading="lazy"></div>
+      <figcaption><b>Figure 4.</b> Blue line: E<sub>max</sub>(t), which after its peak is the escape energy (the supervisor's E<sub>br</sub>). Dashed: E<sub>dil</sub>(t), where half of the escaped particles of that energy have left the remnant. Grey: the highest energy ever reached. Read the dashed curve sideways to get t<sub>dil</sub>(E), the age at which particles of energy E become diluted.</figcaption>
+    </figure>
+    <div class="col">
+      <p><b>Scenario A</b> (the same suppressed D after escape): the orange band is wide. E<sub>dil</sub> sits about 40× above E<sub>max</sub> at 6 kyr and about 250× at 60 kyr. The older the remnant, the further the clean tail moves above the break, because m drops with age. The simple estimate</p>
+      <div class="eq">E<sub>dil</sub> / E<sub>max</sub> ≈ [2 (1 − m) / m²]<sup>1/δ</sup></div>
+      <p>gives about 45–50 and about 340 for the same m, consistent with the model.</p>
+      <p><b>Scenario B</b> (D after escape 100× larger): E<sub>dil</sub> ≈ E<sub>max</sub>. Particles are diluted almost as soon as they leave the shock. Here age helps: at a fixed energy, r<sub>d</sub>/R grows as t<sup>1/2 − m</sup>.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section id="spectra">
+    <div class="col">
+      <h2><span class="secnum">6</span>How the spectrum evolves</h2>
+      <p>Snapshots at 0.3, 1, 3, 10 and 30 kyr, in four versions. Columns are the two scenarios. Rows are two assumptions about how many particles the shock injects: a fixed fraction of its ram pressure (the standard assumption) or a fixed fraction of the swept-up mass.</p>
+    </div>
+    <figure>
+      <div class="plate"><img src="figs/fig4_spectra.png" alt="Four panels of proton spectra at five ages. Right-hand panels (scenario B) show a sharp break at each E_max dot followed by steep curved spectra. Top-left (scenario A, pressure injection) shows no clear break, only small notches. Bottom-left (scenario A, mass injection) shows a break at each dot." loading="lazy"></div>
+      <figcaption><b>Figure 5.</b> Dots mark E<sub>max</sub> at each age; colours go from light (young) to dark (old). The small notch right after each dot in the left column is a model artifact: half of the freshly released particles sit just outside the counting sphere (Section 4).</figcaption>
+    </figure>
+    <div class="col">
+      <ul>
+        <li><b>Before the peak (300 yr):</b> a power law with a cutoff. No break.</li>
+        <li><b>Scenario B, both rows:</b> a clear break at E<sub>max</sub> that moves down in energy with age. Just above the break the spectrum is much steeper than 3δ/2: the log-slope changes by about 1.5–2.7 instead of 0.75, because the particles are still in the middle of leaving the gas. Further up it relaxes towards 3δ/2.</li>
+        <li><b>Scenario A, standard injection (top left):</b> <b>no clear break at E<sub>max</sub>.</b> Escaped particles that are still in the gas look just like the confined ones.</li>
+        <li><b>Scenario A, mass injection (bottom left):</b> a break does appear. High-energy particles were made early, when little gas had been swept up, so there are fewer of them. This is the escape-history effect that Celli et al. include.</li>
+      </ul>
+      <div class="callout fix">
+        <span class="lbl">Correction to earlier notes</span>
+        <p>An earlier note said "the break does not need dilution". That holds only for the mass-injection variant. With the standard assumption, the Sedov shock processes equal energy per logarithmic time interval, so early and late particles are about equally numerous and the escape history adds almost nothing. A visible break then needs the escaped particles to leave the gas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="meaning">
+    <div class="col">
+      <h2><span class="secnum">7</span>What this means for the project</h2>
+      <ol class="steps">
+        <li><b>A clear break at E<sub>max</sub> needs escaped particles to leave the emitting gas.</b> That happens if diffusion outside is much faster than at the shock (scenario B), if the gas is a thin shell or cloud, or if injection follows the swept-up mass. Clear breaks in real remnants therefore already argue against scenario A with uniform gas.</li>
+        <li><b>In scenario A the visible steepening sits at E<sub>dil</sub>, not at E<sub>max</sub>.</b> The supervisor's formula would then assign D to the wrong energy. The right mapping would be the "leakage" one, D<sub>out</sub>(E<sub>obs</sub>) ≈ R²/4t.</li>
+        <li><b>Even in scenario B, 3δ/2 appears only well above the break.</b> Fitting the slope from Fermi data just above the break would overestimate δ. The clean tail is likely in the TeV range, so TeV spectra (H.E.S.S., LHAASO) matter.</li>
+      </ol>
+      <div class="callout key">
+        <span class="lbl">Question for the supervisor</span>
+        <p>Is the observed break where acceleration stops (E<sub>max</sub>), or where escaped particles leave the gas (E<sub>dil</sub>)? The two coincide only if D outside is much larger than D at the shock.</p>
+      </div>
+      <p><b>Next step (task T-001):</b> for each of the 23 remnants in the supervisor's table, compute E<sub>dil</sub> under both scenarios, a range of δ and m, and the thin-gas variant. Then check whether Fermi or TeV data cover that energy range, i.e. whether δ is measurable for that remnant at all.</p>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section id="terms">
+    <div class="col">
+      <h2><span class="secnum">8</span>Terms used here</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Term</th><th>Meaning</th><th>Standard?</th></tr></thead>
+          <tbody>
+            <tr><td>r<sub>d</sub></td><td>diffusion radius √(4Dτ)</td><td>Yes. Celli et al. call it R<sub>d</sub>.</td></tr>
+            <tr><td>t<sub>esc</sub>(E)</td><td>time when particles of energy E leave the shock</td><td>Yes (Celli et al. Eq. 9)</td></tr>
+            <tr><td>E<sub>max</sub>(t)</td><td>highest energy the shock can hold now; after the peak, the escape energy</td><td>Yes</td></tr>
+            <tr><td>E<sub>dil</sub>(t)</td><td>energy above which escaped particles have spread beyond the gas region</td><td><b>No, a label made for these notes.</b> The idea is standard (Aharonian &amp; Atoyan 1996; Gabici et al. 2009, cited from memory).</td></tr>
+            <tr><td>t<sub>dil</sub>(E)</td><td>the same condition solved for age</td><td><b>No, a label made for these notes.</b></td></tr>
+            <tr><td>δ (here)</td><td>energy index of D</td><td>Careful: in Celli et al. δ is the decay index of E<sub>max</sub>(t).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section id="model">
+    <div class="col">
+      <h2><span class="secnum">9</span>What the toy model assumes</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Ingredient</th><th>Choice</th></tr></thead>
+          <tbody>
+            <tr><td>Expansion</td><td>R ∝ t<sup>m</sup>, m = 0.8 → 0.4 → 0.25 (smooth); t<sub>Sed</sub> = 1 kyr, R(t<sub>Sed</sub>) = 5 pc, t<sub>sp</sub> = 30 kyr</td></tr>
+            <tr><td>D at the shock</td><td class="num">10²⁵ (E/10 GeV)^0.5 cm²/s</td></tr>
+            <tr><td>E<sub>max</sub>(t)</td><td>from the supervisor's draft formula; peaks at about 200 TeV near 350 yr, about 800 GeV at 30 kyr</td></tr>
+            <tr><td>Injection</td><td>E<sup>−2.2</sup> up to E<sub>max</sub>(t); rate ∝ R²V³ (pressure) or ∝ R²V (mass)</td></tr>
+            <tr><td>After escape</td><td>released from the shell at R(t<sub>esc</sub>); D<sub>out</sub> = D<sub>sh</sub> (A) or 100 D<sub>sh</sub> (B)</td></tr>
+            <tr><td>Emission</td><td>all particles inside the sphere R(t), uniform gas</td></tr>
+            <tr><td>Left out</td><td>adiabatic losses, re-acceleration of particles the shock sweeps up again, proton–proton losses, conversion to γ-ray energy (E<sub>γ</sub> ≈ 0.1 E<sub>p</sub>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="col">
+      Illustrative toy model, not a fit. Code: <code>scripts/toy_escape_model.py</code>, <code>scripts/plot_escape_explainer.py</code>, <code>scripts/sketch_spectrum_regimes.py</code>. Sources: the supervisor, draft "Measuring the diffusion coefficient near young and old supernova-remnant shocks" (2026); Celli, Morlino, Gabici &amp; Aharonian 2019, MNRAS 490, 4317 (arXiv:1906.09454).
+    </div>
+  </footer>
+</div>

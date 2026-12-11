@@ -1,0 +1,2 @@
+instrument,E0_TeV,N0_per_TeV_cm2_s,N0_err,index,index_err,Emin_TeV,Emax_TeV,status,ref,note,use_as
+HESS,1.0,8.7e-13,1.0e-13,2.30,0.13,0.2,10.0,"verified 2026-12-11 from the paper (DS-023 0803.0702v2.pdf: Gamma = 2.30 +- 0.13, Phi0 = (8.7 +- 1.0)e-13 at 1 TeV); Emax conservative","Aharonian+2008 (H.E.S.S.), arXiv:0803.0702 (journal ref not checked)","HGPS splits the region (J1714-385: Gamma 2.52, N 3.1e-13; J1713-381 near CTB 37B): normalisation uncertain, see shape variant",points

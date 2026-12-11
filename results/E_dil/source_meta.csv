@@ -1,0 +1,24 @@
+Name,SNR,E_br_type,tev_spectrum,tev_status,tev_ref,psr_pwn_confusion,note
+W28,G006.4-00.1,unknown (not referenced in DS-007),yes,verified,"H.E.S.S.: Aharonian+2008 A&A 481 401 (arXiv:0801.3555), HESS J1801-233 + J1800-240, PL index 2.3-2.7",no,HGPS (arXiv:1804.02432) does not re-detect J1801-233 at TS>30
+W30,G008.7-00.1,unknown (not referenced in DS-007),confused,verified,"HESS J1804-216 overlaps SW rim; association disputed (Liu+2019 ApJ 881 94, arXiv:1907.00180)",yes (PSR J1803-2137 / PWN candidate),TeV spectrum exists but may not be the SNR
+-,G023.3-00.3,none in table,confused,verified,"W41 / HESS J1834-087: MAGIC Albert+2006 ApJ 643 L53 (astro-ph/0604197), PL index ~2.5",yes (PSR J1833-0827 possible),
+W44,G034.7-00.4,proton break (Ackermann+2013 p_br; unverified),preliminary,verified,"No refereed TeV spectrum of the shell found. Preliminary: LHAASO ICRC2025 (indico.cern.ch/event/1258933/contributions/6491244), H.E.S.S. TeVPA2025 talk; MAGIC+LAT 2025 A&A (doi 10.1051/0004-6361/202449748) on NW region",no,emission offset from radio shell
+W49B,G043.3-00.2,unknown; 2530 GeV conflicts with published GeV breaks (H.E.S.S.+LAT: 0.30 and 8.4 GeV),yes,verified,"H.E.S.S. Collab. 2018 A&A 612 A5 (arXiv:1609.00600), breaks at 304 MeV and 8.4 GeV",no,table E_br likely not a GeV break
+W51C,G049.2-00.7,"proton break ~200 TeV? table 180 GeV cited to LHAASO Cao+24 (unit unclear, unverified)",yes,verified,"MAGIC Aleksic+2012 A&A 541 A13 (arXiv:1201.4074); LHAASO 2024 arXiv:2407.00624 (2-200 TeV, proton cutoff ~400 TeV or break ~200 TeV)",no,"arXiv:2407.00624 quotes the proton break at ~200 TeV, not 180 GeV: possible unit mix-up in DS-007"
+Cygnus Loop,G074.0-08.5,none in table,none found,unverified,no TeV spectrum found in a web search (2026-11-28),no,
+-,G078.2+02.1,none in table,confused,verified,"gamma Cygni: VERITAS VER J2019+407 (PL -2.37); MAGIC+LAT 2023 A&A 670 A8 (arXiv:2010.15854) 0.25-12.5 TeV",yes (PSR J2021+4026),
+HB21,G089.0+04.7,none in table,none found,unverified,no TeV spectrum known (not searched),yes (PSR J2051+5050),
+Cas A,G111.7-02.1,cutoff (gamma; MAGIC ECPL E_c~3.5 TeV); table 8000 probably a cutoff,yes,verified,"MAGIC Ahnen+2017 MNRAS 472 2956; VERITAS 2020; LHAASO-WCDA arXiv:2502.04848 (break ~0.63 TeV, KM2A upper limits only)",no,young: cutoff regime (rationale §2.2c)
+S147,G180.0-01.7,none in table,none found,unverified,no TeV spectrum known (not searched),no,
+IC 443,G189.1+03.0,proton break (Ackermann+2013 p_br; unverified),yes,verified,"MAGIC Albert+2007 (arXiv:0705.3119); VERITAS Acciari+2009 (arXiv:0905.3291); LHAASO 2025 preprint arXiv:2510.26112 (sub-PeV evidence); HAWC arXiv:2501.12613",no,HAWC paper quotes a KM2A UL at 50 TeV; LHAASO 2025 preprint claims sub-PeV: tension to check
+-,G205.5+00.5,none in table,none found,unverified,no TeV spectrum known (not searched),yes (two PSRs),
+Puppis A,G260.4-03.4,unknown (table 1000 GeV; not referenced),upper limits,verified,"H.E.S.S. 2015 A&A 575 A81: no TeV emission, cutoff < 280-450 GeV (99% CL)",no,TeV ULs contradict E_br=1000 GeV if gamma-ray
+-,G291.0-00.1,none in table,none found,unverified,no TeV spectrum known (not searched),yes (PSR J1111-6039),
+-,G292.0+01.8,none in table,none found,unverified,no TeV spectrum known (not searched),yes (PSR J1124-5916),
+-,G298.6-00.0,none in table,none found,unverified,no TeV spectrum known (not searched),no,
+-,G326.3-01.8,none in table,none found,unverified,no TeV detection found in a web search (2026-11-28),yes (MSH 15-56 PWN),
+CTB 37A,G348.5+00.1,unknown (table 80 GeV; not referenced),yes,verified,"H.E.S.S. Aharonian+2008 A&A 490 685 (arXiv:0803.0702), HESS J1714-385, PL index 2.30",yes (PSR J1714-3830),
+-,G349.7+00.2,none in table,yes,verified,"H.E.S.S. 2015 A&A 574 A100 (arXiv:1412.2251), HESS J1718-374, index 2.8",no,
+Kes 73,G027.4+00.0,unknown (table 3000 GeV round number),confused,verified,"HESS J1841-055; MAGIC 2020 (arXiv:2007.09321) lists Kes 73 as an unlikely counterpart",yes,
+3C391,G31.9+0.0,none in table,none found,unverified,no TeV spectrum known (not searched),no,
+RCW 103,G332.4−0.4,unknown (table 3000 GeV round number),confused,unverified,"HESS J1616-508 overlap (from DS-007 notes; not checked)",yes,

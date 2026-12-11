@@ -1,0 +1,249 @@
+<title>IC 443 Dilution Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with wide figure/table breakouts; companion to "The Diluted Tail" page, same tokens. */
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --fg: #17202b; --fg2: #4a5563; --muted: #7b8594; --line: #dde3ea;
+  --uniform: #2a78d6; --thin: #138f63; --supervisor: #c8384a; --accent: #2a78d6;
+  --warn-bg: #fff4e5; --warn-fg: #8a4b00; --ok-bg: #e6f5ee; --ok-fg: #0d6644; --bad-bg: #fdecec; --bad-fg: #9b1c1c;
+  --f-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --surface: #19202a; --fg: #e6ebf1; --fg2: #b3bdc9; --muted: #8592a3; --line: #2b3541;
+  --uniform: #6aa8f0; --thin: #3cc994; --supervisor: #f08a8a; --accent: #6aa8f0;
+  --warn-bg: #3a2a12; --warn-fg: #f5c27a; --ok-bg: #12301f; --ok-fg: #7fdcae; --bad-bg: #3a1717; --bad-fg: #f5a3a3;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #19202a; --fg: #e6ebf1; --fg2: #b3bdc9; --muted: #8592a3; --line: #2b3541;
+  --uniform: #6aa8f0; --thin: #3cc994; --supervisor: #f08a8a; --accent: #6aa8f0;
+  --warn-bg: #3a2a12; --warn-fg: #f5c27a; --ok-bg: #12301f; --ok-fg: #7fdcae; --bad-bg: #3a1717; --bad-fg: #f5a3a3;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 1060px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; margin-top: 0.4rem; }
+h2 { font-size: 1.55rem; font-weight: 600; margin-top: 3.2rem; margin-bottom: 0.8rem; }
+h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.6rem; margin-bottom: 0.4rem; }
+p { margin: 0.7rem 0; }
+ul { padding-left: 1.2rem; } li { margin: 0.3rem 0; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--fg2); margin-top: 1rem; }
+.meta { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+code, .m { font-family: var(--f-mono); font-size: 0.88em; }
+.m { white-space: nowrap; }
+.eq { font-family: var(--f-mono); font-size: 0.92rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.7rem 1rem; overflow-x: auto; margin: 0.8rem 0; white-space: pre; line-height: 1.7; }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbl { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td.n, th.n { text-align: right; } td.n { font-family: var(--f-mono); font-size: 0.85rem; }
+tr.grp td { font-family: var(--f-display); font-weight: 600; font-size: 0.85rem; color: var(--fg2); background: var(--bg); }
+.pill { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.ok { background: var(--ok-bg); color: var(--ok-fg); } .warn { background: var(--warn-bg); color: var(--warn-fg); } .bad { background: var(--bad-bg); color: var(--bad-fg); }
+figure { margin: 1.6rem 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fcfcfb; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; max-width: 80ch; }
+.findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1.6rem 0; }
+.find { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; min-width: 0; }
+.find .num { font-family: var(--f-display); font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+.find .lab { font-size: 0.88rem; color: var(--fg2); margin-top: 0.4rem; }
+.find.supervisor .num { color: var(--supervisor); } .find.uniform .num { color: var(--uniform); } .find.thin .num { color: var(--thin); }
+.verdict { border-left: 4px solid var(--uniform); background: var(--surface); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 1.2rem 0; }
+.key { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; vertical-align: -1px; margin-right: 0.35rem; }
+.key.j { background: var(--supervisor); } .key.u { background: var(--uniform); } .key.t { background: var(--thin); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; min-width: 0; }
+.box h3 { margin-top: 0; }
+.box p, .box ul { font-size: 0.93rem; }
+.small { font-size: 0.85rem; color: var(--fg2); }
+ol.src { font-size: 0.85rem; color: var(--fg2); padding-left: 1.3rem; }
+</style>
+
+<div class="page">
+<header class="col">
+  <div class="eyebrow">SNR diffusion · best case · IC 443 · 2026-11-30 · draft for discussion</div>
+  <h1>IC 443 Dilution Test</h1>
+  <p class="lede">We fitted one bright hadronic remnant with a model that has both a confinement edge (E<sub>max</sub>) and a dilution of escaped protons (E<sub>dil</sub>). The data allow one clean statement and point to one measurement.</p>
+  <p class="meta">Toy time-dependent model fitted to public spectra. It is not a measurement of D. Code: <code>scripts/model_IC443_dilution.py</code>, <code>scripts/plot_IC443_dilution.py</code>. Numbers: <code>results/IC443_dilution/</code>. Companion page: <em>The Diluted Tail</em>.</p>
+</header>
+
+<div class="findings">
+  <div class="find supervisor"><div class="num">Δχ² ≈ 80–145</div><div class="lab">The supervisor's reading (break = E<sub>max</sub> = 239 GeV, same D after escape, gas filling the remnant) is strongly disfavoured.</div></div>
+  <div class="find uniform"><div class="num">D<sub>out</sub> ≈ 10<sup>27–27.5</sup></div><div class="lab">cm²/s at the ~260 GeV proton break if the gas fills the remnant: about 15–50× D at the shock.</div></div>
+  <div class="find thin"><div class="num">ΔΓ ≈ 0.4</div><div class="lab">is how far apart the surviving pictures are in photon index at 0.1–3 TeV. That is where to measure.</div></div>
+</div>
+
+<section class="col">
+  <h2>Why IC 443</h2>
+  <p>In the T-001 survey, IC 443 was the strongest candidate for every case we checked (20 of 21 measurable with existing data).</p>
+  <ul>
+    <li>It interacts with molecular clouds and has the pion-decay signature (Ackermann et al. 2013).</li>
+    <li>It has no pulsar-wind-nebula confusion in the γ-ray spectrum we fit.</li>
+    <li>Fermi-LAT detects it at about 98σ.</li>
+    <li>It has TeV spectra from MAGIC and VERITAS, and LHAASO detections up to tens of TeV.</li>
+  </ul>
+  <p>The table gives a proton break of 239 GeV, which we take as the supervisor's E<sub>max</sub>.</p>
+
+  <h2>The data in one line</h2>
+  <p>A smoothly broken power law fitted to Fermi (≥ 1 GeV) plus TeV gives:</p>
+  <div class="eq">Γ₁ = 2.25  →  Γ₂ = 3.01   at E<sub>γ,br</sub> ≈ 26 GeV   (E<sub>p,br</sub> ≈ 260 GeV)
+ΔΓ = 0.76  (0.70–0.83, Δχ² &lt; 1)        χ² = 4.7 for 10 constraints
+no second break between ~0.1 and 25 TeV  (WCDA Γ = 2.92 ± 0.14 over 1–25 TeV)</div>
+  <p>If the whole steepening were the diluted 3δ/2 tail, δ = 2ΔΓ/3 = <strong>0.51 (0.47–0.55)</strong>. This is the naive reading. The time-dependent model below shows why it cannot be taken at face value.</p>
+</section>
+
+<section class="col">
+  <h2>The model</h2>
+  <p>The proton spectrum is counted in the gas that emits γ-rays today:</p>
+  <div class="eq">N(E) = A E<sup>−s</sup> e<sup>−E/E<sub>M</sub></sup> × w(E)
+w = 1                                  E ≤ E<sub>max</sub>   (still confined at the shock)
+w = fraction of escaped protons still in the gas   E &gt; E<sub>max</sub>
+t<sub>esc</sub>(E) = t<sub>Sed</sub> (E/E<sub>M</sub>)<sup>−1/β</sup>,  E<sub>M</sub> = 1 PeV, t<sub>Sed</sub> = 1.6 kyr   (Celli+2019 form; β set by t<sub>esc</sub>(E<sub>max</sub>) = t)
+released from a shell of radius R(t<sub>esc</sub>) = R (t<sub>esc</sub>/t)<sup>m</sup>, then D<sub>out</sub>(E) = D<sub>out,0</sub> (E/10 GeV)<sup>δ</sup></div>
+  <p>Each case below combines one way of setting D<sub>out</sub> with one gas geometry.</p>
+  <ul>
+    <li><strong>Scenario A:</strong> D<sub>out</sub> = D<sub>sh</sub>, normalised by the supervisor's D<sub>sh</sub>(E<sub>max</sub>) = m²R²/[8(1−m)t].</li>
+    <li><strong>Scenario B:</strong> D<sub>out,0</sub> is a free parameter.</li>
+    <li><strong>Uniform gas:</strong> the gas fills the sphere r &lt; R.</li>
+    <li><strong>Thin gas:</strong> the gas is a dense layer 0.1R thick at the shock.</li>
+  </ul>
+  <p>The escaped fraction uses the exact shell-source solution of the diffusion equation in closed form, which matches numerical integration to 10<sup>−9</sup>. The γ-rays come from naima PionDecay (Kafexhiu et al. 2014).</p>
+  <p>Fixed inputs:</p>
+  <ul>
+    <li>t = 9.5 kyr and R = 7.7 pc, from the supervisor's table.</li>
+    <li>m = 0.4, not the table's 0.5. With m = 0.5, E<sub>max</sub>(t) would be constant and nothing would escape.</li>
+  </ul>
+  <p>Free parameters: A, s and E<sub>max</sub>, plus δ and D<sub>out,0</sub> on a grid.</p>
+
+  <h3>Data used</h3>
+  <ul>
+    <li><strong>Fermi-LAT:</strong> FL16Y J0617.2+2234e, 7 bands from 100 MeV to 1 TeV, with the catalogue's 5–10% systematics added.</li>
+    <li><strong>MAGIC 2007 and VERITAS 2009:</strong> each published power law becomes 2 pseudo-points with its butterfly errors plus 20% cross-calibration.</li>
+    <li><strong>LHAASO-WCDA:</strong> only its index (2.92 ± 0.14, 1–25 TeV) is used. Its normalisation is about 6× above the IACTs, probably because of a different region, and the number is second-hand (via the HAWC 2025 paper).</li>
+  </ul>
+  <p>In total there are 12 constraints.</p>
+</section>
+
+<h2 class="col">Result 1: the spectral energy distribution</h2>
+<figure>
+  <img src="fig1_sed.png" alt="IC 443 spectral energy distribution from 0.05 GeV to 300 TeV with Fermi-LAT bands, MAGIC and VERITAS butterflies, and three model curves" width="1230" height="960">
+  <figcaption>Fermi bands (black) and TeV power laws (shaded), with three fitted pictures at δ = 0.5. The lower panel shows residuals in σ: circles are Fermi bands, squares are TeV pseudo-points.
+    <span class="key j"></span>The supervisor's reading misses the 3–60 GeV bands by 4–5σ: with uniform gas there is no break at E<sub>max</sub>, so the curvature ends up in the wrong place.
+    <span class="key u"></span>Uniform gas with faster diffusion and <span class="key t"></span>a thin dense layer both fit.</figcaption>
+</figure>
+
+<section class="col">
+  <p>Why the supervisor's reading fails with uniform gas: protons that have just escaped are still inside the remnant, so the gas sees no change at E<sub>max</sub>. The spectrum stays hard until E<sub>dil</sub>. For E<sub>max</sub> = 239 GeV in scenario A, E<sub>dil</sub> is near 0.3–10 TeV in γ-rays, depending on δ. The data, however, break at 26 GeV and then show a constant Γ ≈ 3 up to 25 TeV.</p>
+</section>
+
+<div class="tbl">
+<table>
+  <thead><tr><th>Picture</th><th class="n">δ</th><th class="n">s</th><th class="n">E<sub>p,max</sub> (GeV)</th><th class="n">log D<sub>out,0</sub></th><th class="n">Γ (1–25 TeV)</th><th class="n">χ² / 12</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr class="grp"><td colspan="8">Uniform gas inside R</td></tr>
+    <tr><td><span class="key j"></span>A, E<sub>max</sub> fixed at 239 GeV (the supervisor)</td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.60 / 2.56 / 2.51</td><td class="n">239</td><td class="n">25.4 / 25.1 / 24.8</td><td class="n">2.74 / 2.97 / 3.29</td><td class="n">151 / 117 / 87</td><td><span class="pill bad">excluded</span></td></tr>
+    <tr><td>A, E<sub>max</sub> free</td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.61 / 2.36 / 2.11</td><td class="n">1212 / 3 / 3</td><td class="n">25.2 / 26.1 / 26.2</td><td class="n">2.68 / 3.10 / 3.21</td><td class="n">137 / 42 / 9.0</td><td><span class="pill warn">only if E<sub>max</sub> ≪ break</span></td></tr>
+    <tr><td><span class="key u"></span>B, D<sub>out,0</sub> = 10<sup>26.5</sup></td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.41 / 2.16 / 1.93</td><td class="n">422 / 121 / 4</td><td class="n">26.5</td><td class="n">2.95 / 3.03 / 3.05</td><td class="n">17.6 / 10.4 / 5.9</td><td><span class="pill ok">fits</span></td></tr>
+    <tr><td>B, D<sub>out,0</sub> = 10<sup>27</sup></td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.24 / 1.86 / 2.25</td><td class="n">237 / 68 / 348</td><td class="n">27</td><td class="n">2.84 / 2.75 / 3.53</td><td class="n">12.0 / 33.5 / 75</td><td><span class="pill ok">fits at low δ</span></td></tr>
+    <tr><td>B, D<sub>out,0</sub> = 10<sup>28</sup></td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.39 / 2.37 / 2.27</td><td class="n">1000 / 909 / 383</td><td class="n">28</td><td class="n">3.22 / 3.50 / 3.56</td><td class="n">43 / 59 / 81</td><td><span class="pill bad">excluded</span></td></tr>
+    <tr class="grp"><td colspan="8">Thin dense layer at the shock (ℓ = 0.1R)</td></tr>
+    <tr><td>A, E<sub>max</sub> fixed at 239 GeV (the supervisor)</td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.38 / 2.36 / 2.32</td><td class="n">239</td><td class="n">25.4 / 25.1 / 24.8</td><td class="n">2.54 / 2.74 / 3.05</td><td class="n">34 / 20 / 11.3</td><td><span class="pill ok">fits at δ ≳ 0.5</span></td></tr>
+    <tr><td><span class="key t"></span>A, E<sub>max</sub> free</td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.42 / 2.39 / 2.34</td><td class="n">500 / 376 / 308</td><td class="n">25.3 / 25.0 / 24.8</td><td class="n">2.58 / 2.73 / 3.03</td><td class="n">24.5 / 16.2 / 10.2</td><td><span class="pill ok">fits</span></td></tr>
+    <tr><td>B, D<sub>out,0</sub> = 10<sup>26</sup></td><td class="n">0.3 / 0.5 / 0.7</td><td class="n">2.35 / 2.22 / 1.89</td><td class="n">447 / 253 / 80</td><td class="n">26</td><td class="n">2.68 / 2.99 / 3.03</td><td class="n">14.3 / 17.6 / 41</td><td><span class="pill ok">fits at low δ</span></td></tr>
+    <tr class="grp"><td colspan="8">Reference</td></tr>
+    <tr><td>Smoothly broken power law (photons, Fermi ≥ 1 GeV + TeV)</td><td class="n">–</td><td class="n">–</td><td class="n">≈ 260</td><td class="n">–</td><td class="n">3.01</td><td class="n">4.7 / 10</td><td>data-driven</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="col small">Columns: δ is the energy slope of D; s is the injection index; E<sub>p,max</sub> is fitted unless marked fixed; log D<sub>out,0</sub> is at 10 GeV in cm²/s (for scenario A it follows from E<sub>max</sub>); Γ (1–25 TeV) is the model's mean photon index over the WCDA range. E<sub>max</sub> = 3–4 GeV sits on the fit's lower bound: the confinement edge drops out, and the observed break is made by dilution alone (the reading of Li, Liu &amp; Giacinti).</p>
+
+<h2 class="col">Result 2: what the data pin down</h2>
+<figure>
+  <img src="fig3_chi2_map.png" alt="Two chi-square maps over delta and log D_out,0 for uniform gas and a thin dense layer" width="1170" height="610">
+  <figcaption>Δχ² over δ and D<sub>out,0</sub> (at 10 GeV), with s, E<sub>max</sub> and the normalisation refitted at every cell. Solid and dashed contours are Δχ² = 2.3 and 6.2. The star marks the best point. Red diamonds are scenario A (D<sub>out</sub> = D<sub>sh</sub>), with E<sub>max</sub> refitted. The orange band is the naive δ = 2ΔΓ/3. The thin-gas valley reaches the grid edge at log D<sub>out,0</sub> = 24.5 for δ ≳ 0.8.</figcaption>
+</figure>
+<section class="col">
+  <ul>
+    <li><strong>δ is not constrained by IC 443 alone.</strong> In both geometries the valley runs diagonally, so changing δ can be compensated by changing D<sub>out,0</sub>. In uniform gas, δ ≈ 0.25–0.8 is allowed within Δχ² &lt; 6.2. The naive 0.51 sits inside, but the data do not single it out.</li>
+    <li><strong>What the data do fix is D<sub>out</sub> near the break.</strong> Along the uniform-gas valley, D<sub>out</sub>(E<sub>p</sub> ≈ 260 GeV) = 10<sup>27.0</sup>–10<sup>27.5</sup> cm²/s for every δ from 0.2 to 0.8. That is 15–50× the supervisor's D<sub>sh</sub>(E<sub>max</sub>) = 10<sup>25.8</sup>, and still 10–30× below a Galactic value. With a thin layer the valley sits at 10<sup>25.6–26.5</sup>, consistent with D<sub>out</sub> ≈ D<sub>sh</sub>.</li>
+    <li><strong>Too-fast diffusion is excluded in both geometries.</strong> With D<sub>out,0</sub> ≳ 10<sup>27.5</sup>, escaped protons leave so fast that the TeV flux falls below MAGIC and VERITAS.</li>
+  </ul>
+</section>
+
+<h2 class="col">Result 3: where to measure the steepening</h2>
+<figure>
+  <img src="fig2_local_index.png" alt="Local photon index against gamma-ray energy for three model pictures, with Fermi and TeV index measurements" width="1230" height="660">
+  <figcaption>Local photon index Γ(E) of the three fitted pictures at δ = 0.5. Black points are indices between adjacent Fermi bands; boxes are published TeV indices with 1σ errors. The pictures differ most at 0.1–3 TeV, where current TeV indices have errors of 0.3–0.4.</figcaption>
+</figure>
+<div class="grid2">
+  <div class="box">
+    <h3><span class="key u"></span>Uniform gas, faster D</h3>
+    <p>Γ rises through the Fermi band, reaches about 3.0 by 300 GeV, and stays flat at 3.0 to about 10 TeV. It then steepens to about 3.4 by 100 TeV, set by the escape history (E<sub>M</sub>, β).</p>
+  </div>
+  <div class="box">
+    <h3><span class="key t"></span>Thin dense layer, D<sub>out</sub> = D<sub>sh</sub></h3>
+    <p>Γ overshoots to about 3.2 at 100–200 GeV as escaped protons leave the layer. It then <em>hardens</em> to about 2.6 at 1–3 TeV, where protons that left long ago are still in the layer. Above about 10 TeV it steepens again.</p>
+  </div>
+  <div class="box">
+    <h3><span class="key j"></span>The supervisor's reading, uniform gas</h3>
+    <p>No feature at the 26 GeV break. Γ stays at about 2.6–2.7 from 30 GeV to 1 TeV and passes 3.0 only at about 3 TeV. The data already rule this out.</p>
+  </div>
+</div>
+<section class="col">
+  <div class="verdict">
+    <p><strong>The measurement:</strong> the photon index in two narrow windows, 100–300 GeV and 1–3 TeV, each to σ(Γ) ≲ 0.1.</p>
+    <ul>
+      <li><strong>Uniform gas:</strong> both windows give Γ ≈ 3.0.</li>
+      <li><strong>Thin gas:</strong> about 3.2 in the first window and about 2.6 in the second, a hardening of about 0.5.</li>
+    </ul>
+    <p>Fermi above 100 GeV, a deep IACT dataset (the 2025 H.E.S.S. analysis, VERITAS archival data, LST-1/CTAO) and LHAASO-WCDA together should reach this precision. It is the cleanest test of whether the break comes from confinement plus a thin target or from dilution in a filled volume.</p>
+  </div>
+</section>
+
+<section class="col">
+  <h2>What this means for the project</h2>
+  <ul>
+    <li><strong>Break = E<sub>max</sub> needs a thin target.</strong> The supervisor's identification survives only if the γ-rays come from a thin dense layer, which the CO and H₂ maps of IC 443 make plausible. With gas filling the remnant, the break must be a dilution feature, with D<sub>out</sub> ≈ 10<sup>27</sup> at the break. A paper that uses E<sub>br</sub> = E<sub>max</sub> to infer D<sub>sh</sub> should state this condition.</li>
+    <li><strong>The slope alone does not give δ.</strong> Escape history and geometry change the slope above the break by as much as δ does. The robust quantity is D<sub>out</sub> at the break energy. A population study should report that, not δ.</li>
+    <li><strong>For an E<sub>dil</sub> paper:</strong> for each source, predict Γ(E) in the 0.1–3 TeV window under both geometries and compare with deep IACT data. IC 443 is the pilot. W28 and W51C, the next T-001 candidates, can follow the same script.</li>
+  </ul>
+
+  <h2>Caveats</h2>
+  <ul>
+    <li><strong>TeV data:</strong> we use published power laws, not flux points. The pseudo-points ignore correlations, and the IACT papers are from 2007–2009. Better inputs: VERITAS 2015 morphology, H.E.S.S. 2025, the LHAASO 2025 points (PRL), and the Ackermann 2013 points.</li>
+    <li><strong>Regions differ:</strong> Fermi uses the whole extended template, while the TeV emission is centred on the central cloud. The WCDA normalisation (about 6× the IACTs) is a symptom of this.</li>
+    <li><strong>Fixed parameters:</strong> t, R, m, t<sub>Sed</sub>, E<sub>M</sub> and ℓ = 0.1R are held fixed. Steepening above 10 TeV in all models comes from E<sub>M</sub> = 1 PeV and β ≈ 4–5. LHAASO 2025 reports Γ ≈ 3 beyond 30 TeV with no cutoff, which already pushes on these values.</li>
+    <li><strong>Physics left out:</strong> pp and adiabatic losses, re-acceleration, a time-dependent cloud, and an inhomogeneous D are not included.</li>
+    <li><strong>Fit landscape:</strong> it has several minima. The map uses a 19×35 start grid with three Nelder–Mead restarts per cell; small islands in Fig. 3 may still be optimiser artefacts.</li>
+    <li><strong>Unverified inputs:</strong> the table E<sub>br</sub> = 239 GeV (attributed to Ackermann+2013) has not been checked against that paper. The H.E.S.S. 2025 proton fit gives 168 (+57/−40) GeV with Δs ≈ 0.57, in the same range.</li>
+  </ul>
+
+  <h2>Questions for the supervisor</h2>
+  <ol>
+    <li>Is a thin emitting layer (ℓ ≪ R) the intended picture for IC 443? If so, the E<sub>max</sub> reading holds, and the hardening at 1–3 TeV becomes a prediction.</li>
+    <li>Should the paper report D<sub>out</sub> at the break energy rather than δ, given the δ–D degeneracy?</li>
+    <li>Can we get the VERITAS/H.E.S.S./LHAASO flux points (or collaborators' files) to replace the power-law pseudo-points?</li>
+  </ol>
+
+  <h2>Sources</h2>
+  <ol class="src">
+    <li>Fermi-LAT 16-year source list FL16Y (<code>gll_psc_v41.fit</code>, DS-008), source FL16Y J0617.2+2234e.</li>
+    <li>MAGIC: Albert et al. 2007, ApJ 664, L87, <a href="https://arxiv.org/abs/0705.3119">arXiv:0705.3119</a>: 1.0×10⁻¹¹ (E/0.4 TeV)<sup>−3.1±0.3</sup> TeV⁻¹ cm⁻² s⁻¹.</li>
+    <li>VERITAS: Acciari et al. 2009, ApJ 698, L133, <a href="https://arxiv.org/abs/0905.3291">arXiv:0905.3291</a>: Γ = 2.99 ± 0.38, F(&gt;300 GeV) = 4.63×10⁻¹² cm⁻² s⁻¹. N₀ derived from these.</li>
+    <li>LHAASO-WCDA index 2.92 ± 0.14 (1–25 TeV) and KM2A UL at 50 TeV, as quoted by HAWC Collaboration 2025, <a href="https://arxiv.org/abs/2501.12613">arXiv:2501.12613</a> (secondary).</li>
+    <li>LHAASO Collaboration 2025, sub-PeV evidence in IC 443, <a href="https://arxiv.org/abs/2510.26112">arXiv:2510.26112</a> (index ~3.0 beyond 30 TeV; abstract only).</li>
+    <li>H.E.S.S. data analysis of IC 443, <a href="https://arxiv.org/abs/2510.02843">arXiv:2510.02843</a> (proton BPL 2.32 → 2.89 at 168 GeV; search snippet).</li>
+    <li>Ackermann et al. 2013, Science 339, 807, <a href="https://arxiv.org/abs/1302.3307">arXiv:1302.3307</a>.</li>
+    <li>Celli, Morlino, Gabici &amp; Aharonian 2019, <a href="https://arxiv.org/abs/1906.09454">arXiv:1906.09454</a> (escape-time form, E<sub>M</sub>, t<sub>Sed</sub>; read locally).</li>
+    <li>Kafexhiu et al. 2014 pion-decay parametrisation, via naima 0.10.2.</li>
+  </ol>
+</section>
+</div>

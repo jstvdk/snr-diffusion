@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ohira 2011 vs ours</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mut:#666560;--card:#fff;--line:#d9d6cc;--a:#c2410c;--b:#1d6fa5;--c:#2f7d4f;--d:#7c3aed;--warn:#fff3df;--warnl:#e9c27a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--fg:#ecebe6;--mut:#a3a199;--card:#21211f;--line:#3a3a36;--a:#fb923c;--b:#5fb0e8;--c:#58c487;--d:#b79bff;--warn:#2e2618;--warnl:#7a5f2a}}
+:root[data-theme="dark"]{--bg:#171716;--fg:#ecebe6;--mut:#a3a199;--card:#21211f;--line:#3a3a36;--a:#fb923c;--b:#5fb0e8;--c:#58c487;--d:#b79bff;--warn:#2e2618;--warnl:#7a5f2a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:900px;margin:0 auto;padding:28px 16px 64px}
+h1{font-size:1.7rem;line-height:1.2;margin:.2em 0 .3em}
+h2{font-size:1.25rem;margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:1em}
+.sub{color:var(--mut);margin:0 0 1.2em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.warn{background:var(--warn);border-color:var(--warnl)}
+svg{width:100%;height:auto;display:block}
+.ax{stroke:var(--mut);stroke-width:1;fill:none}.tk{fill:var(--mut);font-size:12px}
+.lbl{font-size:13px;fill:var(--fg)}.mut{fill:var(--mut);font-size:12px}
+.ours{stroke:var(--b);stroke-width:3;fill:none}.jac{stroke:var(--a);stroke-width:2.5;fill:none;stroke-dasharray:7 5}
+.zone1{fill:var(--c);opacity:.10}.zone2{fill:var(--b);opacity:.10}.zone3{fill:var(--d);opacity:.10}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+.panel h3{font-size:.95rem;margin:.2em .3em .1em}
+.panel p{font-size:.85rem;color:var(--mut);margin:.2em .3em .4em}
+table{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:.78rem;border:1px solid var(--line)}
+.s{color:var(--c)}.m{color:var(--a)}.w{color:var(--mut)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em}
+.legend span{display:inline-block;margin-right:14px;font-size:.88rem}
+.sw{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:6px}
+</style>
+</head>
+<body>
+<main>
+<h1>Ohira, Murase &amp; Yamazaki 2011: the same breaks as our E<sub>max</sub> / E<sub>dil</sub>?</h1>
+<p class="sub">SNR diffusion project, note of 2026-12-01 (task T-002 follow-up). Schematic diagrams from the formulas of arXiv:1007.4869; reading notes in <code>literature/ohira2011.md</code>. Not a fit and not a new result.</p>
+
+<div class="card">
+<b>Short answer.</b> Yes: Ohira+2011 already separate an <i>escape break</i> from one or two <i>dilution breaks</i>, with the 3δ/2 tail and the escape-history factor. Differences that remain: their gas is a cloud <i>outside</i> the SNR, D outside is uniform and static, and the check is by eye on 2010 data. The supervisor's single break is the limiting case in which the two energies coincide, which is not what the IC 443 test found.
+</div>
+
+<h2>1. Geometry: what happens to the escaped protons at three energies</h2>
+<p>Particles leave the shock at radius R<sub>esc</sub>(p) at time t<sub>esc</sub>(p), then spread to R<sub>d</sub> = √(4 D<sub>ISM</sub> (t − t<sub>esc</sub>)). The shaded region is where they are now. Ohira's gas is the ring L<sub>1</sub>–L<sub>2</sub> (a cloud or cavity wall). In our version the gas is inside the shock radius R, and the dilution condition becomes R<sub>d</sub> ≈ R. Radii are not to scale.</p>
+<div class="grid3">
+  <div class="panel"><h3>p ≲ p<sub>br,1</sub></h3>
+  <svg viewBox="0 0 200 200" role="img" aria-label="Escape at the cavity wall, thin diffusion band">
+    <circle cx="100" cy="100" r="75" fill="var(--c)" opacity=".16"/><circle cx="100" cy="100" r="55" fill="var(--card)"/>
+    <circle cx="100" cy="100" r="62" fill="none" stroke="var(--b)" stroke-width="9" opacity=".45"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="var(--fg)" stroke-width="1.6"/>
+    <circle cx="100" cy="100" r="57" fill="none" stroke="var(--b)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="100" y="104" text-anchor="middle" class="mut">SNR</text>
+  </svg>
+  <p>All these protons escape together when the shock meets the wall (L<sub>1</sub>). R<sub>d</sub> ≪ R<sub>esc</sub>: nothing has spread yet. Spectrum keeps the shock slope s.</p></div>
+
+  <div class="panel"><h3>p<sub>br,1</sub> &lt; p &lt; p<sub>br,2</sub></h3>
+  <svg viewBox="0 0 200 200" role="img" aria-label="Escaped, diffusion shell inside the cloud">
+    <circle cx="100" cy="100" r="75" fill="var(--c)" opacity=".16"/><circle cx="100" cy="100" r="55" fill="var(--card)"/>
+    <circle cx="100" cy="100" r="64" fill="none" stroke="var(--b)" stroke-width="34" opacity=".35"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="var(--fg)" stroke-width="1.6"/>
+    <circle cx="100" cy="100" r="47" fill="none" stroke="var(--b)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="100" y="104" text-anchor="middle" class="mut">SNR</text>
+  </svg>
+  <p>Escaped earlier, at smaller R<sub>esc</sub>. The diffusion shell R<sub>esc</sub> ± R<sub>d</sub> still fits inside the gas, so all of these protons still illuminate it. Slope is set by the escape history only: s + β/α.</p></div>
+
+  <div class="panel"><h3>p &gt; p<sub>br,2</sub></h3>
+  <svg viewBox="0 0 200 200" role="img" aria-label="Diffusion sphere larger than the cloud">
+    <circle cx="100" cy="100" r="98" fill="var(--d)" opacity=".18"/>
+    <circle cx="100" cy="100" r="75" fill="var(--c)" opacity=".20"/><circle cx="100" cy="100" r="55" fill="var(--card)"/>
+    <circle cx="100" cy="100" r="50" fill="none" stroke="var(--fg)" stroke-width="1.6"/>
+    <circle cx="100" cy="100" r="32" fill="none" stroke="var(--b)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="100" y="104" text-anchor="middle" class="mut">SNR</text>
+  </svg>
+  <p>R<sub>esc</sub> + R<sub>d</sub> &gt; L<sub>2</sub>: most protons are outside the gas. Fraction inside ∝ R<sub>d</sub><sup>−3</sup> ∝ p<sup>−3δ/2</sup>. This is the dilution tail.</p></div>
+</div>
+<p class="legend"><span><span class="sw" style="border-color:var(--fg)"></span>shock radius R<sub>sh</sub> (our gas boundary R)</span><span><span class="sw" style="border-color:var(--b);border-top-style:dashed"></span>escape radius R<sub>esc</sub>(p)</span><span><span class="sw" style="border-color:var(--b);opacity:.5"></span>diffusion band ± R<sub>d</sub></span><span><span class="sw" style="border-color:var(--c);opacity:.5"></span>cloud ring L<sub>1</sub>–L<sub>2</sub></span></p>
+
+<h2>2. The spectrum of protons in the gas</h2>
+<div class="card">
+<svg viewBox="0 0 {{W}} {{H}}" role="img" aria-label="Schematic proton spectrum with three regimes, Ohira reading versus single break">
+  <path d="M{{XSTART}},{{YTOP}} H{{XA}} V{{YBOT}} H{{XSTART}} Z" class="zone1"/>
+  <path d="M{{XA}},{{YTOP}} H{{XB}} V{{YBOT}} H{{XA}} Z" class="zone2"/>
+  <path d="M{{XB}},{{YTOP}} H{{XEND}} V{{YBOT}} H{{XB}} Z" class="zone3"/>
+  <line x1="{{XSTART}}" x2="{{XEND}}" y1="{{YBOT}}" y2="{{YBOT}}" class="ax"/><line x1="{{XSTART}}" x2="{{XSTART}}" y1="{{YTOP}}" y2="{{YBOT}}" class="ax"/>
+  {{TICKS}}
+  <text x="{{XEND}}" y="{{H}}" text-anchor="end" class="tk" dy="-6">proton momentum p (GeV/c), log scale</text>
+  <text x="14" y="{{YTOP}}" class="tk" transform="rotate(-90 14 {{YTOP}})" text-anchor="end">p² × spectrum in the gas (log, arbitrary)</text>
+  <path d="{{JAC}}" class="jac"/>
+  <path d="{{OURS}}" class="ours"/>
+  <line x1="{{XA}}" x2="{{XA}}" y1="{{YTOP}}" y2="{{YBOT}}" stroke="var(--mut)" stroke-dasharray="3 4"/>
+  <line x1="{{XB}}" x2="{{XB}}" y1="{{YTOP}}" y2="{{YBOT}}" stroke="var(--mut)" stroke-dasharray="3 4"/>
+  <text x="{{XL}}" y="52" text-anchor="middle" class="lbl" font-weight="600">confined</text>
+  <text x="{{XL}}" y="68" text-anchor="middle" class="mut">slope s = {{S1}}</text>
+  <text x="{{XMID}}" y="52" text-anchor="middle" class="lbl" font-weight="600">escaped, still in the gas</text>
+  <text x="{{XMID}}" y="68" text-anchor="middle" class="mut">slope s+β/α = {{S2}}</text>
+  <text x="{{XR}}" y="52" text-anchor="middle" class="lbl" font-weight="600">diluted</text>
+  <text x="{{XR}}" y="68" text-anchor="middle" class="mut">s+3δ/2+β/α = {{S3}} (+Δt<tspan baseline-shift="super" font-size="9">−3/2</tspan>)</text>
+  <text x="{{XA}}" y="{{YBOT}}" dx="-6" dy="-8" text-anchor="end" class="lbl" fill="var(--c)">Ohira p<tspan baseline-shift="sub" font-size="9">br,1</tspan> = our E<tspan baseline-shift="sub" font-size="9">max</tspan></text>
+  <text x="{{XB}}" y="{{YBOT}}" dx="6" dy="-8" class="lbl" fill="var(--d)">Ohira p<tspan baseline-shift="sub" font-size="9">br,2</tspan> = our E<tspan baseline-shift="sub" font-size="9">dil</tspan></text>
+  <text x="{{XA}}" y="268" dx="14" class="lbl" fill="var(--a)">dashed: single-break reading,</text><text x="{{XA}}" y="284" dx="14" class="mut">slope s+3δ/2 = {{SJ}} from the break on</text>
+</svg>
+<p class="legend"><span><span class="sw" style="border-color:var(--b)"></span>Ohira+2011 structure (Eq. 36)</span><span><span class="sw" style="border-color:var(--a);border-top-style:dashed"></span>single break: steepening by 3δ/2 right at the break, no second energy</span></p>
+<p class="sub" style="margin-bottom:0">Schematic. Break momenta are W51C's from Ohira's Table 1 (p<sub>br,1</sub> = 13.1, p<sub>br,2</sub> = 124 GeV/c); s = 2.2 and β/α = 1.2/6.5 are theirs; δ = 0.5 is illustrative (they fit 0.22 for W51C, which makes the difference between the two curves much smaller). The gamma-ray spectrum is a smoothed copy of this one, shifted down by about a factor 10 in energy.</p>
+</div>
+<p>Other orderings of the break momenta give an extra intermediate regime with slope 0.5δ + s + (β−1)/α (a thin source shell diffusing in one dimension). That is the same δ/2 regime we found for thin gas layers in T-001.</p>
+
+<h2>3. Who calls what</h2>
+<table>
+<tr><th></th><th>Ohira, Murase &amp; Yamazaki 2011</th><th>Our notes (T-001, IC 443)</th><th>The supervisor's note / draft</th></tr>
+<tr><td>Escape break</td><td>p<sub>br,1</sub>: arrival of the shock at the cavity wall; above it p<sub>max</sub> ∝ R<sub>sh</sub><sup>−α</sup></td><td>E<sub>max</sub>: D<sub>sh</sub>(E<sub>max</sub>) = m²R²/[8(1−m)t]</td><td>E<sub>br</sub> = E<sub>max</sub>, same formula</td></tr>
+<tr><td>Dilution break</td><td>p<sub>br,2</sub>: R<sub>esc</sub>+R<sub>d</sub> = L<sub>2</sub>; p<sub>br,ext</sub>: R<sub>esc</sub> = R<sub>d</sub></td><td>E<sub>dil</sub>: R<sub>d</sub> = R. For D<sub>out</sub> = D<sub>sh</sub>: E<sub>dil</sub>/E<sub>max</sub> = [2(1−m)/m²]<sup>1/δ</sup></td><td>not a separate energy; the 3δ/2 steepening is assumed to start at the break</td></tr>
+<tr><td>Gas</td><td>cloud shell outside the SNR (11–19 pc inner radius)</td><td>interior of the SNR, or a thin shocked layer</td><td>the SNR gas</td></tr>
+<tr><td>D at the shock vs outside</td><td>two D's: Bohm-like D<sub>0</sub>p at the shock (sets escape), uniform D<sub>ISM</sub> = 10<sup>28</sup>χ(p/10 GeV)<sup>δ</sup> outside</td><td>D<sub>sh</sub>, and D<sub>out</sub> free (scenario A: = D<sub>sh</sub>; B: larger)</td><td>one D(E), taken at the break</td></tr>
+<tr><td>Slope above</td><td>1.5δ + s + β/α with a Δt<sup>−3/2</sup> factor</td><td>3δ/2 plus the escape-history term</td><td>3δ/2</td></tr>
+<tr><td>Spatial structure of D outside</td><td>none (uniform, static)</td><td>planned: halo r<sub>h</sub>, decay in time</td><td>none</td></tr>
+<tr><td>Data check</td><td>by eye, 4 SNRs, 2010 spectra; predicts second breaks ≈30 GeV (W51C), ≈15 GeV (IC 443) in photon energy</td><td>IC 443 Fermi+TeV: uniform gas with D<sub>out</sub> = D<sub>sh</sub> excluded; needs D<sub>out</sub> ≈ 15–50 D<sub>sh</sub></td><td>none yet</td></tr>
+</table>
+<p>Numbers to compare: Ohira's break ratios p<sub>br,2</sub>/p<sub>br,1</sub> are 9.5 (W51C) and 2.4 (IC 443, using p<sub>br,ext</sub>). Our closed form gives 16 / 56 / 580 for m = 0.5 / 0.4 / 0.25 at δ = 0.5 (scenario A). The definitions differ (their gas is outside), so this is a pointer, not a test.</p>
+
+<h2>4. Did the supervisor lose the concept? Does the single break fail?</h2>
+<div class="card warn">
+<b>No, and not entirely.</b> The part of his framework that sets the first break is the same physics as p<sub>br,1</sub>, and it is what produces D(E<sub>max</sub>) from R and t. Nothing in the project so far says that part is wrong. What does not hold in general is the extra step "the slope just above the break is 3δ/2". Ohira's structure says that holds only above the dilution energy. How far above the break that is depends on D outside, which is the unknown. I cannot say what the supervisor knows of Ohira+2011; his draft bibliography does not contain it (it cites Gabici+2009 in the introduction), and the draft has no slope or dilution text yet.
+</div>
+<ul>
+<li><b>The single-break form works</b> if D outside is large enough (scenario B, roughly D<sub>out</sub> ≳ 100 D<sub>sh</sub>): E<sub>dil</sub> falls on E<sub>max</sub> and the two coincide. It also gives the right answer for the slope when the gas is a thin layer, if one uses δ/2 instead of 3δ/2.</li>
+<li><b>It fails as a general rule.</b> At the break itself r<sub>d</sub> ≈ 0.2–0.5 R, so the particles have not yet spread (T-001). For IC 443 the test excluded the simplest version (uniform gas, D<sub>out</sub> = D<sub>sh</sub>).</li>
+<li><b>So yes, we need a model with at least two D's</b> (at the shock and outside) and two break energies. Ohira already has both ingredients, with a uniform D outside. A multi-zone D outside (halo, decay in time) is the next step beyond Ohira, not something they excluded.</li>
+</ul>
+
+<h2>5. What might be new in our work</h2>
+<table>
+<tr><th>Candidate</th><th>Prior art</th><th>Judgement</th></tr>
+<tr><td>Closed-form E<sub>dil</sub>/E<sub>max</sub> tied to the shock deceleration index m and to D<sub>out</sub>/D<sub>sh</sub></td><td>Ohira gives p<sub>br,1</sub> from geometry, not from m; the supervisor's D<sub>sh</sub>(E<sub>max</sub>) formula is not in Ohira</td><td><span class="tag s">likely new</span> small but useful: it turns the two-break structure into a prediction from R, t, m</td></tr>
+<tr><td>Per-remnant map: where the diluted tail starts, whether Fermi, H.E.S.S., LHAASO or CTAO can reach it</td><td>none found for a sample; Ohira did 4 sources</td><td><span class="tag s">new</span> (T-001 is the first cut; inputs are rough)</td></tr>
+<tr><td>Test of E<sub>max</sub> vs E<sub>dil</sub> readings with Fermi + TeV + LHAASO data</td><td>Celli &amp; Morlino 2026 and Chen+2026 fit these same IC 443 / W51C data with a model that contains both effects, but with one uniform D, δ<sub>D</sub> fixed at 1/3 and a coarse χ grid; no separate test of a second break. Ohira predicted it in 2010 without TeV/LHAASO data</td><td><span class="tag m">partly new</span> the new part is to ask for the second break explicitly and to extract D(E) and r<sub>d</sub>(E) instead of a χ value</td></tr>
+<tr><td>Gas inside the SNR, with confined plus escaped particles in one calculation</td><td>Celli+2019 has it for uniform D; Ohira only the outside cloud</td><td><span class="tag m">partly new</span> as a combination</td></tr>
+<tr><td>Spatially structured D outside: halo of radius r<sub>h</sub>, time-decaying halo</td><td>Telezhinsky+2012 (two prescribed zones, generic), RATPaC and Nava/Bao (self-generated); not fitted to real SNRs</td><td><span class="tag m">partly new</span> as a fitted, data-driven version</td></tr>
+<tr><td>Breaking the δ–D degeneracy with morphology (size vs energy, clouds at known distances)</td><td>Gabici+2010, Li &amp; Chen 2012, Bao+2024 for W28 with one D; energy-dependent size not yet used for D(E)</td><td><span class="tag m">open, promising</span> the most physics, the most work</td></tr>
+<tr><td>Solver</td><td>SAETASS exists and passes our checks</td><td><span class="tag w">not new</span> use it</td></tr>
+<tr><td>"Breaks imply suppressed D", "δ ≈ 0.5–0.7 from slopes"</td><td>Li &amp; Chen 2012 and many</td><td><span class="tag w">not new</span> do not claim</td></tr>
+</table>
+<p><b>Suggested framing:</b> not "we discover dilution", but "we test, for the first time with Fermi + TeV + LHAASO, whether the escape break and the dilution break are separate energies in real middle-aged SNRs, and what that implies for D near the shock and in the surroundings".</p>
+<p class="sub">Caveats: the novelty statements rest on the searches logged in <code>literature/T-002_search_log.md</code>; I read Ohira+2011 in the sections listed in <code>literature/ohira2011.md</code>, not the references it builds on (Ohira+2010, Aharonian &amp; Atoyan 1996). The second-break predictions of Ohira are quoted as photon energies from their figure discussion; the exact proton-to-photon mapping is not stated in the text I read.</p>
+</main>
+</body>
+</html>

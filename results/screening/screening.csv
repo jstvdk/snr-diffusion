@@ -1,0 +1,56 @@
+green_name,other_names,why,fermi,category,clean,psr_pwn,n_shared,extended,status,converged,tau,n_sig_bands,dchi2_break,chi2,Eb_best,Eb_p2_5,Eb_p16,Eb_med,Eb_p84,Eb_p97_5,s1_med,ds_med,ds_p2_5,ds_p97_5
+G0.0+0.0,Sgr A East,evidence table,FL16Y J1745.6-2900,E_other_class_only,True,,1,,needs TeV,False,798,7,4.07,16.61,17.18,3.827,13.08,1474,2.485e+04,7.954e+04,2.628,0.7414,0.0614,2.859
+G0.3+0.0,,census clean+curved,FL16Y J1746.2-2851,C_positional,True,,1,,measured,True,71,4,89.84,7.96,32.49,23.98,27.88,31.86,36.33,41.83,1.604,2.699,2.068,2.987
+G1.4-0.1,,evidence table,FL16Y J1749.2-2748,A_snr_class,False,,1,,faint,True,86,2,18.35,21.54,52.8,25.71,38.82,54.07,77.16,146.4,1.641,2.302,1.02,2.968
+G4.5+6.8,"Kepler, SN1604, 3C358",evidence table,FL16Y J1730.4-2130,B_spp,False,,1,,no break,True,188,4,0.01,2.83,682.1,3.19,27.12,751.9,2.09e+04,7.902e+04,2.643,1.417,0.06717,2.923
+G5.4-1.2,Milne 56,evidence table,FL16Y J1801.2-2451,E_other_class_only,False,PSR J1801-2451,1,,measured,True,216,4,11.63,1.27,54.72,15.67,27.19,44.41,77.25,207,2.175,2.06,0.7078,2.953
+G6.4-0.1,W28,DS-007;Suzuki22;evidence table,FL16Y J1801.3-2326e,A_snr_class,False,,3,W 28,no break,False,609,6,0.7,8.15,14.4,3.06,23.45,3251,3.376e+04,8.502e+04,2.648,1.029,0.043,2.896
+G8.7-0.1,(W30),DS-007;Suzuki22;evidence table,FL16Y J1805.6-2136e,A_snr_class,True,,1,W 30,no break,True,265,4,0,2.2,3026,3.43,44.08,2365,2.998e+04,8.244e+04,2.355,1.046,0.04468,2.896
+G9.7-0.0,,evidence table,FL16Y J1808.2-2028e,C_positional,False,,3,HESS J1808-204,faint,False,518,3,4.29,0.76,15.54,3.877,8.566,21,1640,5.333e+04,2.759,1.835,0.1857,2.949
+G16.7+0.1,,evidence table,FL16Y J1821.0-1419,B_spp,False,,1,,no break,False,329,4,0.01,2.4,100.5,3.288,85.79,1813,2.708e+04,8.182e+04,2.908,1.264,0.05457,2.9
+G21.8-0.6,Kes 69,evidence table,,F_none,False,,0,,no Fermi source,,,,,,,,,,,,,,,
+G23.3-0.3,W41,DS-007;Suzuki22;evidence table,FL16Y J1834.5-0846e,B_spp,False,,2,W 41,no break,False,640,6,0.43,4.73,10.05,3.206,54.11,9240,4.84e+04,8.935e+04,2.214,0.9531,0.03577,2.892
+G24.7+0.6,,Suzuki22;evidence table,FL16Y J1834.1-0706e,A_snr_class,False,HESS J1837-069,1,G24.7+0.6,needs TeV,False,443,6,11.39,0.97,29.54,15.6,30.61,67.14,391.6,1.427e+04,1.875,0.9282,0.3212,2.736
+G27.4+0.0,4C-04.71,DS-007,FL16Y J1840.8-0453e,B_spp,False,HESS J1841-055,2,Kes 73,no break,False,593,6,1.82,3.25,4.958,2.822,11.63,2200,3.088e+04,8.293e+04,2.678,1.061,0.05439,2.883
+G31.9+0.0,3C391,DS-007;Suzuki22;evidence table,FL16Y J1849.4-0056,A_snr_class,True,,1,,needs TeV,True,270,5,10.47,0.08,63.55,15.66,37.22,109.1,251.1,1021,2.248,1.361,0.4592,2.897
+G32.8-0.1,Kes 78,evidence table,FL16Y J1852.4+0037e,C_positional,False,,3,Kes 79,no break,False,647,4,1.32,2.92,5.154,3.721,16.16,685.4,2.288e+04,7.955e+04,2.71,1.217,0.0705,2.89
+G33.6+0.1,"Kes 79, 4C00.70, HC13",Suzuki22;evidence table,FL16Y J1852.4+0037e,B_spp,False,,3,Kes 79,no break,False,569,4,1.32,2.92,5.154,3.488,15.36,587.1,1.908e+04,7.659e+04,2.705,1.216,0.07206,2.896
+G34.7-0.4,"W44, 3C392",DS-007;Suzuki22;census clean+curved;evidence table,FL16Y J1855.9+0121e,A_snr_class,True,,1,W 44,measured,True,109,6,47.85,3.39,18.9,12.35,15.47,20.36,28.74,41.18,1.98,1.513,1.007,2.057
+G43.3-0.2,W49B,DS-007;Suzuki22;census clean+curved;evidence table,FL16Y J1911.0+0905,A_snr_class,True,,1,,needs TeV,False,331,6,18.09,2.01,454.2,24.77,108.9,305.9,531.2,914.1,2.325,1.536,0.502,2.923
+G49.2-0.7,(W51),DS-007;Suzuki22;census clean+curved;evidence table,FL16Y J1923.2+1408e,A_snr_class,True,,1,W 51C,needs TeV,True,260,7,21.74,2.3,100.1,26.43,69.63,202.3,412.5,705.8,2.326,1.049,0.4493,2.869
+G73.9+0.9,,Suzuki22;evidence table,FL16Y J2013.7+3614,B_spp,True,,1,,faint,False,302,3,11.29,2.41,15.43,7.773,12.76,19.03,31.2,408.1,2.057,2.136,0.7516,2.954
+G74.0-8.5,Cygnus Loop,DS-007;Suzuki22;evidence table,FL16Y J2051.0+3049e,A_snr_class,False,,1,Cygnus Loop UV,no break,False,549,6,1.47,2.04,41.87,4.659,114.2,1195,2.029e+04,7.67e+04,2.549,1.227,0.07336,2.912
+G78.2+2.1,"DR4, gamma Cygni SNR",DS-007;Suzuki22;evidence table,FL16Y J2021.0+4031e,A_snr_class,False,PSR J2021+4026,1,gamma Cygni,needs TeV,False,368,6,5.55,6.34,397.9,41.3,382.4,1758,6108,4.762e+04,1.999,1.254,0.1648,2.913
+G89.0+4.7,HB21,DS-007;Suzuki22;evidence table,FL16Y J2044.9+5029e,A_snr_class,False,PSR J2051+5050,1,HB 21,measured,True,201,4,13.29,4.54,38.49,13.01,22,32.91,50.49,98.77,2.868,2.009,0.6714,2.953
+G109.1-1.0,CTB 109,Suzuki22;evidence table,FL16Y J2301.9+5855e,A_snr_class,True,,1,CTB 109,no break,False,637,6,0,1.87,482.5,3.012,63.62,9697,4.801e+04,8.915e+04,2.185,0.9385,0.03101,2.893
+G111.7-2.1,"Cassiopeia A, 3C461",DS-007;Suzuki22;census clean+curved;evidence table,FL16Y J2323.4+5849,A_snr_class,True,,1,,needs TeV,False,721,7,11.58,1.2,15.55,8.309,14.86,27.82,177.7,1.468e+04,1.813,0.5501,0.1972,2.331
+G120.1+1.4,"Tycho, 3C10, SN1572",Suzuki22;evidence table,FL16Y J0025.3+6409,A_snr_class,True,,1,,no break,False,403,6,0.01,2.78,3593,3.386,414.2,6263,4.106e+04,8.735e+04,2.316,1.105,0.03657,2.894
+G132.7+1.3,HB3,Suzuki22;census clean+curved;evidence table,FL16Y J0221.4+6241e,A_snr_class,True,,1,HB 3,faint,False,493,3,6.91,4.28,7.338,4.647,8.914,16.5,45.2,1.32e+04,2.291,1.748,0.3152,2.932
+G150.3+4.5,,Suzuki22;evidence table,FL16Y J0425.6+5522e,A_snr_class,True,,1,G150.3+4.5,needs TeV,True,216,6,6.56,0.66,417.3,210.9,1352,3830,1.096e+04,4.861e+04,1.654,1.471,0.2206,2.923
+G160.9+2.6,HB9,Suzuki22;census clean+curved;evidence table,FL16Y J0500.3+4639e,A_snr_class,True,,1,HB 9,no break,True,241,4,0.09,5.52,577.3,5.97,104.1,1562,2.611e+04,8.025e+04,2.842,1.346,0.05681,2.913
+G166.0+4.3,VRO 42.05.01,Suzuki22;evidence table,FL16Y J0526.3+4257,A_snr_class,True,,1,,faint,False,432,3,0.96,2.94,46.49,3.047,17.02,265,1.483e+04,7.493e+04,3.133,1.472,0.08275,2.921
+G180.0-1.7,S147,DS-007;Suzuki22;evidence table,FL16Y J0540.3+2756e,A_snr_class,True,,1,S 147,no break,True,299,8,0.07,14.35,496.2,4.931,654.7,6566,4.244e+04,8.766e+04,2.5,1.265,0.03952,2.903
+G189.1+3.0,"IC443, 3C157",DS-007;Suzuki22;evidence table,FL16Y J0617.2+2234e,A_snr_class,False,,2,IC 443,needs TeV,True,237,7,35.85,2.66,88.61,30.08,59.15,136.4,344.4,610.7,2.285,0.7653,0.4486,2.689
+G205.5+0.5,Monoceros Nebula,DS-007;Suzuki22;evidence table,FL16Y J0639.4+0655e,A_snr_class,False,PSR J0631+0646;PSR J0633+0632,2,Monoceros,needs TeV,False,350,4,4.02,2.76,84.38,5.492,29.28,90.65,1751,5.24e+04,2.697,1.6,0.155,2.926
+G260.4-3.4,"Puppis A, MSH 08-44",DS-007;Suzuki22;census clean+curved;evidence table,FL16Y J0822.1-4253e,A_snr_class,True,,1,Puppis A,measured,True,231,7,35.37,2.18,190.1,48.6,124.6,282.8,463.2,695.6,2.081,1.46,0.6057,2.915
+G266.2-1.2,RX J0852.0-4622,Suzuki22;evidence table,FL16Y J0851.9-4620e,A_snr_class,False,,2,Vela Junior,no break,False,953,7,0.29,32.34,16.5,2.511,778.1,3.647e+04,7.663e+04,9.601e+04,1.95,0.7115,0.008737,2.858
+G291.0-0.1,(MSH 11-62),DS-007;Suzuki22;evidence table,FL16Y J1109.4-6115e,C_positional,False,PSR J1111-6039,4,FGES J1109.4-6115,needs TeV,True,193,6,11.61,2.01,300.1,57.93,191.7,614.8,1323,3392,1.886,1.412,0.4204,2.916
+G292.0+1.8,MSH 11-54,DS-007;evidence table,FL16Y J1124.6-5915,E_other_class_only,False,PSR J1124-5916,1,,measured,True,216,7,19.21,13.89,21.44,8.808,15.99,27.63,41.72,58.61,2.607,1.518,0.7042,2.889
+G298.6-0.0,,DS-007,FL16Y J1213.3-6240e,A_snr_class,False,,2,FGES J1213.3-6240,no break,False,651,7,0.29,1.4,9.17,3.126,122.2,3904,3.531e+04,8.521e+04,2.559,1.076,0.03957,2.898
+G304.6+0.1,Kes 17,Suzuki22;evidence table,FL16Y J1305.7-6241,A_snr_class,True,,1,,no break,False,458,6,0.07,3.03,13.19,3.76,67.2,3347,3.415e+04,8.441e+04,2.492,1.063,0.05042,2.899
+G315.4-2.3,"RCW 86, MSH 14-63",Suzuki22;evidence table,FL16Y J1443.0-6227e,A_snr_class,True,,1,RCW 86,no break,True,224,4,2.33,4.16,8602,33.61,5476,2.583e+04,6.561e+04,9.391e+04,1.537,1.068,0.01991,2.891
+G326.3-1.8,MSH 15-56,DS-007;Suzuki22;evidence table,FL16Y J1552.9-5607e,A_snr_class,False,MSH 15-56 PWN,1,MSH 15-56 SNR,needs TeV,False,404,6,5.71,3.67,1012,12.57,220.8,780.8,2657,3.694e+04,2.207,1.419,0.2017,2.925
+G327.6+14.6,"SN1006, PKS 1459-41",Suzuki22;evidence table,FL16Y J1503.7-4147,B_spp,True,,1,,no break,True,174,5,0,5.36,2.169,4.734,79.32,2224,3.064e+04,8.311e+04,2.129,1.243,0.05251,2.911
+G328.4+0.2,(MSH 15-57),census clean+curved,FL16Y J1553.8-5325e,C_positional,True,,1,FGES J1553.8-5325,needs TeV,False,447,6,5.67,1.1,290.4,8.601,135.8,873.8,3223,3.939e+04,2.3,1.193,0.1489,2.904
+G332.4-0.4,RCW 103,DS-007;Suzuki22;evidence table,FL16Y J1616.2-5054e,E_other_class_only,False,HESS J1616-508,3,HESS J1616-508,no break,False,665,6,0,7.11,83.37,3.397,1529,1.694e+04,5.867e+04,9.182e+04,2.218,1.046,0.02306,2.903
+G337.0-0.1,(CTB 33),Suzuki22;evidence table,FL16Y J1636.3-4731e,A_snr_class,False,,2,G337.0-0.1,no break,False,485,6,1.91,1.01,17.23,3.617,17.73,925.7,2.154e+04,7.88e+04,2.506,0.9436,0.05724,2.874
+G337.8-0.1,Kes 41,evidence table,FL16Y J1639.0-4654,B_spp,False,,1,,faint,True,82,3,19.28,3.55,35.12,18.11,26.53,36.7,51.52,79.7,1.812,2.284,1.175,2.963
+G346.6-0.2,,evidence table,,F_none,False,,0,,no Fermi source,,,,,,,,,,,,,,,
+G347.3-0.5,RX J1713.7-3946,Suzuki22;evidence table,FL16Y J1713.5-3945e,A_snr_class,True,,1,RX J1713.7-3946,needs TeV,True,231,5,8.84,0.66,964.1,269.3,1550,3659,8430,3.388e+04,1.589,1.527,0.2325,2.927
+G348.5-0.0,,evidence table,FL16Y J1714.4-3830,E_other_class_only,False,PSR J1714-3830,2,,measured,True,191,5,24.09,0.39,42.56,15.06,25.1,45.16,71.32,108.4,2.259,1.72,0.8731,2.908
+G348.5+0.1,CTB 37A,DS-007;Suzuki22;evidence table,FL16Y J1714.4-3830,E_other_class_only,False,PSR J1714-3830,2,,measured,True,191,5,24.09,0.39,42.56,15.06,25.1,45.16,71.32,108.4,2.259,1.72,0.8731,2.908
+G348.7+0.3,CTB 37B,Suzuki22;evidence table,FL16Y J1714.0-3811,A_snr_class,True,,1,,no break,True,179,5,2.14,0.26,1270,15.83,313.1,1296,1.159e+04,6.799e+04,1.895,1.404,0.1104,2.915
+G349.7+0.2,,DS-007;Suzuki22;evidence table,FL16Y J1718.0-3726,A_snr_class,True,,1,,needs TeV,False,330,6,9.88,1.05,91.01,16.92,50.55,241.5,615.1,2470,2.148,1.228,0.3755,2.893
+G353.6-0.7,,Suzuki22;evidence table,FL16Y J1732.0-3445,B_spp,False,,2,,no break,False,537,4,0.11,0.04,4054,2.643,11.86,494.3,2.232e+04,8.066e+04,2.428,1.447,0.06911,2.925
+G357.7-0.1,MSH 17-39,evidence table,FL16Y J1740.3-3057,A_snr_class,True,,1,,no break,False,361,4,0,0.39,1.266e+04,3.413,63.89,1780,2.678e+04,8.101e+04,2.697,1.243,0.05577,2.907
+G359.1-0.5,,Suzuki22;evidence table,FL16Y J1745.8-3028e,C_positional,False,,4,FGES J1745.8-3028,no break,False,471,6,0.02,9.81,3443,2.919,2221,1.767e+04,5.994e+04,9.236e+04,2.347,1.083,0.02118,2.898

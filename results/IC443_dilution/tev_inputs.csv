@@ -1,0 +1,4 @@
+instrument,E0_TeV,N0_per_TeV_cm2_s,N0_err,index,index_err,Emin_TeV,Emax_TeV,status,ref,note,use_as
+MAGIC,0.4,1.0e-11,0.2e-11,3.1,0.3,0.15,1.6,"verified (abstract, web search 2026-11-30); energy range approximate, not checked","Albert+2007 ApJ 664 L87, arXiv:0705.3119",,points
+VERITAS,1.0,8.38e-13,1.63e-13,2.99,0.38,0.3,2.0,index verified (abstract); N0 derived from verified F(>300 GeV)=4.63e-12 and index; energy range approximate,"Acciari+2009 ApJ 698 L133, arXiv:0905.3291",N0 = F(>0.3 TeV)(Gamma-1)0.3^(Gamma-1),points
+LHAASO-WCDA,3.0,1.95e-13,0.27e-13,2.92,0.14,1.0,25.0,secondary: quoted by HAWC arXiv:2501.12613 (web-search snippet); original LHAASO source not checked,via HAWC Collaboration 2025 arXiv:2501.12613,normalisation ~6x above VERITAS/MAGIC at 1-2 TeV (region/extent may differ; not checked): index used as a shape constraint only,index

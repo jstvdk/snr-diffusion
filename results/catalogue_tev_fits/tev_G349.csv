@@ -1,0 +1,2 @@
+instrument,E0_TeV,N0_per_TeV_cm2_s,N0_err,index,index_err,Emin_TeV,Emax_TeV,status,ref,note,use_as
+HESS,1.0,2.25e-13,0.38e-13,2.80,0.27,0.4,5.0,"index verified 2026-12-11 from the paper (DS-023 1412.2251v2.pdf); N0 derived from F(>400 GeV) = (6.5 +- 1.1)e-13 and Gamma, identical to the HGPS value; Emax approximate","H.E.S.S. Collaboration (Abramowski+) 2015, arXiv:1412.2251 (journal ref not checked)","paper's Fermi break E_gamma,br = 55 (+70/-30) GeV",points

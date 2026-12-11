@@ -1,0 +1,34 @@
+<section id="limits-esc" class="alt" data-transition="fade">
+<p class="ptag">Open · where is the boundary?</p>
+<p class="eyebrow">Chapter 2 · Raised by the shock · limit 2 of 2</p>
+<h2>Not enough room: the escape limit</h2>
+<div class="row top" style="gap:48px">
+<div style="width:1120px;height:448px;flex:0 0 1120px"></div>
+<div class="col" style="gap:18px">
+<div class="eqbox"><img src="/_blob/ca633db78abb497e0aaa6ae31b6ccd9a" alt="D(E)/u greater than kappa R implies escape" style="width:420px;height:65px;object-fit:contain"></div>
+<p class="expl">Beyond the boundary κR nothing sends the particle back</p>
+<div class="eqbox"><img src="/_blob/e7af080f736e870fd5446083a6d77187" alt="E_esc = 3 e B kappa R u / c" style="width:360px;height:84px;object-fit:contain"></div>
+<p class="small">The precursor D/u widens with energy (D ∝ E/B), and over time for every energy, as u and B fall</p>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:36px;margin-top:20px">
+<div class="eqbox" style="padding:14px 28px"><img src="/_blob/9c2a476b44456ed0082031d91240ef39" alt="E_max = min(E_age, E_esc)" style="width:420px;height:57px;object-fit:contain"></div>
+<p class="key">The lower limit wins. Both fall as the shock slows.</p>
+</div>
+<p class="expl" style="margin-top:12px"><b>Open:</b> the boundary moves too (ℓ = κR grows with R), and κ is not derived. Where is it really?</p>
+<x-embed style="position:absolute;left:128px;top:287px;width:1120px;height:448px"><!doctype html><html><head><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+const W=800,H=320,K=1.4,cv=document.getElementById('c'),x=cv.getContext('2d'),d=window.devicePixelRatio||1;cv.width=W*K*d;cv.height=H*K*d;cv.style.width=W*K+'px';cv.style.height=H*K+'px';x.scale(d*K,d*K);
+const F='-apple-system,Segoe UI,Helvetica,Arial,sans-serif',T=9000,HOLD=2500,S=90,B=640,Y0=40,Y1=250;let t0=performance.now(),fx=0;
+function f(now){const el=(now-t0)%(T+HOLD),s=Math.min(el/T,1),E=Math.pow(10,2.2*s),w=Math.min(5.5*E,B-S+40);x.clearRect(0,0,W,H);
+const g=x.createLinearGradient(S,0,S+Math.max(w,1),0);g.addColorStop(0,'rgba(201,87,31,0.35)');g.addColorStop(1,'rgba(201,87,31,0.02)');x.fillStyle=g;x.fillRect(S,Y0,Math.max(w,1),Y1-Y0);
+x.fillStyle='rgba(42,98,160,0.10)';x.fillRect(0,Y0,S,Y1-Y0);x.strokeStyle='#2A62A0';x.lineWidth=6;x.beginPath();x.moveTo(S,Y0-10);x.lineTo(S,Y1+10);x.stroke();
+x.setLineDash([10,8]);x.strokeStyle='#A9461A';x.lineWidth=3;x.beginPath();x.moveTo(B,Y0-10);x.lineTo(B,Y1+10);x.stroke();x.setLineDash([]);
+x.fillStyle='#A9461A';x.font='20px '+F;x.textAlign='center';x.fillText('escape boundary κR',B,Y0-16);x.fillStyle='#2A62A0';x.fillText('shock',S,Y0-16);
+x.fillStyle='#C9571F';x.textAlign='left';x.fillText('precursor D/u',S+10,Y0+24);
+const out=S+5.5*E>=B;let px;if(!out){fx=0;px=S+w*(0.5+0.45*Math.sin(now/170))}else{fx+=7;px=B+fx}
+x.fillStyle='#C9571F';x.beginPath();x.arc(Math.min(px,W+20),150+30*Math.sin(now/230),6+4*Math.log10(E),0,7);x.fill();
+x.fillStyle='#16202F';x.font='20px '+F;x.textAlign='left';x.fillText('energy ×'+Math.round(E),S+12,Y1+34);
+x.font='600 22px '+F;x.fillStyle=out?'#A9461A':'#16202F';x.fillText(out?'precursor reached the boundary: let go':'higher energy → wider precursor',14,H-8);
+requestAnimationFrame(f)}requestAnimationFrame(f);
+</script></body></html></x-embed>
+</section>

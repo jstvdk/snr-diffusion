@@ -1,0 +1,2 @@
+instrument,E0_TeV,N0_per_TeV_cm2_s,N0_err,index,index_err,Emin_TeV,Emax_TeV,status,ref,note,use_as
+HESS-HGPS,0.867,5.790e-12,0.392e-12,2.615,0.072,0.22,10.0,"verified 2026-12-11 from hgps_catalog_v1.fits (HESS J1834-087, PL, pivot values); Emax conservative","H.E.S.S. Collaboration 2018, A&A 612, A1 (HGPS)","PWN confusion (tier C)",points

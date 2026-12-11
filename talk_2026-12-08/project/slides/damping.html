@@ -1,0 +1,44 @@
+<section id="damping" class="has-src" data-transition="fade">
+<p class="eyebrow">Scenario 2 · the physics at the wall: damping</p>
+<h2>What happens at the wall: the cage collapses</h2>
+<div style="width:1664px;height:400px;flex:0 0 400px"></div>
+<div class="row top" style="flex:0 0 auto;gap:40px;margin-top:20px">
+<div class="col" style="gap:12px">
+<p class="expl"><b>Ion–neutral damping:</b> in partly neutral gas, ions carry the waves but collide with neutrals; the waves die in ~10 yr (Nava et al. 2016).</p>
+<p class="expl"><b>Result:</b> on contact with dense gas the turbulence disappears and every energy below the current maximum is released at once. The physical reason behind Ohira’s sudden release, an answer to problem A (a fast drop), and a break set by <b>when the shock met the gas</b>.</p>
+</div>
+</div>
+<x-embed style="position:absolute;left:128px;top:287px;width:1664px;height:400px"><!doctype html><html><head><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+const W=1664,H=400,cv=document.getElementById('c'),x=cv.getContext('2d'),dp=window.devicePixelRatio||1;cv.width=W*dp;cv.height=H*dp;cv.style.width=W+'px';cv.style.height=H+'px';x.scale(dp,dp);
+const F='-apple-system,Segoe UI,Helvetica,Arial,sans-serif',T=15000,HOLD=2500,Y0=56,Y1=340,L=400,WX=W+900,WR=1180;
+const CL=[{n:'1 TeV',w:34,c:'#2A62A0',r:6},{n:'10 TeV',w:90,c:'#C98A1A',r:8},{n:'100 TeV',w:200,c:'#C9571F',r:10}];
+const ex=()=>-Math.log(Math.random()+1e-9),NP=16;let ps=[];
+function reset(){ps=[];CL.forEach((c,k)=>{for(let i=0;i<NP;i++)ps.push({k,e:ex(),ph:Math.random()*6.283,per:950+Math.random()*300,y:Y0+20+Math.random()*(Y1-Y0-40),vy:(Math.random()-.5)*0.6,free:false,fx:0,vx:0,cx:0})})}
+reset();
+const wallX=y=>WX-Math.sqrt(Math.max(0,WR*WR-(y-H/2)*(y-H/2)));
+let t0=performance.now(),tc=-1,lastNow=t0,cyc=0;
+const u=s=>1-0.5*s,xs=s=>300+(wallX(H/2)-300)*Math.min(1,s/0.7);
+function f(now){const dt=Math.min(now-lastNow,60);lastNow=now;const tt=now-t0,cn=Math.floor(tt/(T+HOLD));if(cn!==cyc){cyc=cn;reset();tc=-1}
+const el=tt%(T+HOLD),s=Math.min(el/T,1);
+x.clearRect(0,0,W,H);const S=xs(s),B=S+L,hit=s>=0.7;if(hit&&tc<0)tc=now;const damp=hit?Math.max(0,1-(now-tc)/900):1;
+x.fillStyle='rgba(42,122,97,0.22)';x.beginPath();x.arc(WX,H/2,WR,0,7);x.fill();x.strokeStyle='rgba(42,122,97,0.8)';x.lineWidth=3;x.beginPath();x.arc(WX,H/2,WR,0,7);x.stroke();
+x.fillStyle='#2A7A61';x.font='600 26px '+F;x.textAlign='right';x.fillText('dense, partly neutral cloud',W-20,H-12);
+x.fillStyle='rgba(42,98,160,0.12)';x.fillRect(0,Y0,S,Y1-Y0);
+const held=CL.map((c,k)=>ps.filter(p=>p.k===k&&!p.free).length/NP);
+for(let j=0;j<6;j++){const y0=Y0+26+j*50;x.beginPath();for(let xx=S;xx<=Math.min(W,S+L+60);xx+=4){let a=0;CL.forEach((c,k)=>{a+=held[k]*(k===2?9:k===1?7:6)*Math.exp(-(xx-S)/(c.w/u(s)))});a*=damp*(xx>wallX(y0)?0.25:1);const yy=y0+a*Math.sin((xx+now*0.18)/12+j*1.7);xx===S?x.moveTo(xx,yy):x.lineTo(xx,yy)}x.strokeStyle='rgba(22,32,47,0.35)';x.lineWidth=2;x.stroke()}
+x.strokeStyle='#2A62A0';x.lineWidth=7;x.beginPath();x.moveTo(S,Y0-12);x.lineTo(S,Y1+12);x.stroke();
+if(!hit){x.setLineDash([12,10]);x.strokeStyle='#A9461A';x.lineWidth=3;x.beginPath();x.moveTo(B,Y0-12);x.lineTo(B,Y1+12);x.stroke();x.setLineDash([]);x.fillStyle='#A9461A';x.font='600 24px '+F;x.textAlign='center';x.fillText('escape boundary',B,Y0-22)}
+x.fillStyle='#2A62A0';x.font='600 26px '+F;x.textAlign='center';x.fillText('shock',S,Y0-22);
+for(const p of ps){const c=CL[p.k];
+if(p.free){p.fx+=p.vx*dt/16;p.cx=p.fx;if(p.cx>W+20)continue}
+else if(hit&&damp<0.6){p.free=true;p.fx=p.cx;p.vx=5+Math.random()*5}
+else{if(!hit){p.ph+=6.283*dt/p.per;if(p.ph>6.283){p.ph-=6.283;p.e=ex()}}
+const w=c.w/u(s);p.cx=S+w*p.e*(1-Math.cos(p.ph))/2-6;if(!hit&&p.cx>=B){p.free=true;p.fx=B;p.vx=5+Math.random()*4}}
+p.y+=p.vy;if(p.y<Y0+10||p.y>Y1-10)p.vy*=-1;x.fillStyle=c.c;x.beginPath();x.arc(p.cx,p.y,c.r,0,7);x.fill()}
+const lx=24;if(!hit)CL.forEach((c,k)=>{const y=Y0+24+k*34;x.fillStyle=c.c;x.beginPath();x.arc(lx,y-8,c.r,0,7);x.fill();x.fillStyle='#16202F';x.font='24px '+F;x.textAlign='left';x.fillText(c.n+'  held '+Math.round(held[k]*NP)+'/'+NP,lx+22,y)});
+const msg=!hit?(held[2]>0.6?'normal life: self-made waves hold the particles':'the top energies leak out gradually as the shock slows'):damp>0.3?'the shock enters the cloud: ion–neutral damping kills the waves':'no cage left: every energy below Eₘₐₓ leaves at once';
+x.font='600 28px '+F;x.fillStyle='#16202F';x.textAlign='left';x.fillText(msg,14,H-12);
+requestAnimationFrame(f)}requestAnimationFrame(f);
+</script></body></html></x-embed>
+<p class="src">Damping rates: Nava+ 2016, MNRAS (arXiv:1606.06902), Fig. 2 · animation: schematic</p>
+</section>

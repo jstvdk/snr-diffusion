@@ -1,0 +1,327 @@
+<title>The Diluted Tail</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column (~72ch) with wide figure/table breakouts; an energy-axis strip is the signature element. */
+:root {
+  --bg: #f5f7fa; --surface: #ffffff; --fg: #17202b; --fg2: #4a5563; --muted: #7b8594; --line: #dde3ea;
+  --confined: #2a78d6; --escaped: #e0612a; --diluted: #138f63; --accent: #2a78d6;
+  --warn-bg: #fff4e5; --warn-fg: #8a4b00; --ok-bg: #e6f5ee; --ok-fg: #0d6644; --bad-bg: #fdecec; --bad-fg: #9b1c1c;
+  --f-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11161d; --surface: #19202a; --fg: #e6ebf1; --fg2: #b3bdc9; --muted: #8592a3; --line: #2b3541;
+  --confined: #6aa8f0; --escaped: #f08a5a; --diluted: #3cc994; --accent: #6aa8f0;
+  --warn-bg: #3a2a12; --warn-fg: #f5c27a; --ok-bg: #12301f; --ok-fg: #7fdcae; --bad-bg: #3a1717; --bad-fg: #f5a3a3;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11161d; --surface: #19202a; --fg: #e6ebf1; --fg2: #b3bdc9; --muted: #8592a3; --line: #2b3541;
+  --confined: #6aa8f0; --escaped: #f08a5a; --diluted: #3cc994; --accent: #6aa8f0;
+  --warn-bg: #3a2a12; --warn-fg: #f5c27a; --ok-bg: #12301f; --ok-fg: #7fdcae; --bad-bg: #3a1717; --bad-fg: #f5a3a3;
+  color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+.page { max-width: 1060px; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.col { max-width: 72ch; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 1.55rem; font-weight: 600; margin-top: 3.2rem; margin-bottom: 0.8rem; }
+h3 { font-size: 1.1rem; font-weight: 600; margin-top: 1.6rem; margin-bottom: 0.4rem; }
+p { margin: 0.7rem 0; }
+.eyebrow { font-family: var(--f-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--fg2); margin-top: 1rem; }
+.meta { font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+code, .m { font-family: var(--f-mono); font-size: 0.88em; }
+.m { white-space: nowrap; }
+.eq { font-family: var(--f-mono); font-size: 0.95rem; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.7rem 1rem; overflow-x: auto; margin: 0.8rem 0; }
+a { color: var(--accent); }
+a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.strip { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; margin: 1.6rem 0; overflow-x: auto; }
+.strip svg { display: block; width: 100%; min-width: 640px; height: auto; }
+.strip text { font-family: var(--f-body); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; font-size: 0.85rem; color: var(--fg2); margin-top: 0.6rem; }
+.legend span::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; margin-right: 0.4rem; vertical-align: -1px; background: var(--c); }
+.tbl { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 500; }
+td.n { text-align: right; font-family: var(--f-mono); font-size: 0.85rem; }
+.pill { display: inline-block; font-size: 0.75rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 999px; white-space: nowrap; }
+.ok { background: var(--ok-bg); color: var(--ok-fg); } .warn { background: var(--warn-bg); color: var(--warn-fg); } .bad { background: var(--bad-bg); color: var(--bad-fg); }
+figure { margin: 1.6rem 0; }
+figure img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: #fcfcfb; }
+figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; max-width: 80ch; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.1rem; min-width: 0; }
+.box h3 { margin-top: 0; }
+.box p, .box ul { font-size: 0.93rem; }
+ul { padding-left: 1.2rem; margin: 0.5rem 0; } li { margin: 0.3rem 0; }
+.verdict { border-left: 4px solid var(--diluted); background: var(--surface); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin: 1.2rem 0; }
+.calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem 1.5rem; align-items: end; }
+.calc label { font-size: 0.85rem; color: var(--fg2); display: block; margin-bottom: 0.3rem; }
+.calc input[type=range] { width: 100%; accent-color: var(--accent); }
+.calc output { font-family: var(--f-mono); font-size: 1.4rem; font-weight: 500; }
+.small { font-size: 0.85rem; color: var(--fg2); }
+.src { font-size: 0.82rem; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="page">
+<header class="col">
+  <div class="eyebrow">SNR diffusion project · idea note · 2026-11-30</div>
+  <h1>The diluted tail: where to measure δ in an SNR spectrum</h1>
+  <p class="lede">γ-ray spectrum above the break steepens by 3δ/2, so the slope gives δ, the energy index of the diffusion coefficient. That steepening only holds once the escaped protons have spread far beyond the emitting gas. This note asks where that starts (E<sub>dil</sub>) for each remnant, whether anyone has done this before, and whether current data can reach it.</p>
+  <p class="meta">Toy feasibility estimate, not a result about D. Built from <code>results/E_dil/</code> (task T-001) and a literature search on 2026-11-30. Energies are proton energies E<sub>p</sub> unless marked γ; E<sub>γ</sub> ≈ 0.1 E<sub>p</sub>.</p>
+</header>
+
+<section class="strip" aria-label="Energy regimes above the break">
+  <svg viewBox="0 0 960 190" role="img" aria-labelledby="stripTitle">
+    <title id="stripTitle">Three regimes along the proton energy axis: confined below E_max, escaped-but-inside between E_max and E_dil, diluted above E_dil; with thin gas, a δ/2 regime starts near E_max.</title>
+    <rect x="40" y="40" width="250" height="44" fill="var(--confined)" opacity="0.22"/>
+    <rect x="290" y="40" width="330" height="44" fill="var(--escaped)" opacity="0.22"/>
+    <rect x="620" y="40" width="300" height="44" fill="var(--diluted)" opacity="0.22"/>
+    <line x1="40" y1="84" x2="930" y2="84" stroke="var(--fg2)" stroke-width="1.2"/>
+    <polygon points="930,79 940,84 930,89" fill="var(--fg2)"/>
+    <text x="940" y="108" text-anchor="end" font-size="13" fill="var(--fg2)">log E<tspan baseline-shift="sub" font-size="10">p</tspan></text>
+    <line x1="290" y1="30" x2="290" y2="92" stroke="var(--confined)" stroke-width="2"/>
+    <line x1="620" y1="30" x2="620" y2="92" stroke="var(--diluted)" stroke-width="2"/>
+    <text x="290" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">E<tspan baseline-shift="sub" font-size="10">max</tspan> ≈ E<tspan baseline-shift="sub" font-size="10">br</tspan></text>
+    <text x="620" y="22" text-anchor="middle" font-size="14" font-weight="600" fill="var(--fg)">E<tspan baseline-shift="sub" font-size="10">dil</tspan>: r<tspan baseline-shift="sub" font-size="10">d</tspan> = R</text>
+    <text x="165" y="67" text-anchor="middle" font-size="13" fill="var(--fg)">confined: slope s</text>
+    <text x="455" y="60" text-anchor="middle" font-size="13" fill="var(--fg)">escaped, still in the gas</text>
+    <text x="455" y="76" text-anchor="middle" font-size="12" fill="var(--fg2)">slope set by escape history</text>
+    <text x="770" y="60" text-anchor="middle" font-size="13" fill="var(--fg)">diluted: s + 3δ/2</text>
+    <text x="770" y="76" text-anchor="middle" font-size="12" fill="var(--fg2)">only this part measures δ</text>
+    <line x1="300" y1="134" x2="610" y2="134" stroke="var(--escaped)" stroke-width="2" stroke-dasharray="5 4"/>
+    <polygon points="610,129 620,134 610,139" fill="var(--escaped)"/>
+    <text x="455" y="126" text-anchor="middle" font-size="12" fill="var(--fg2)">thin dense gas (ℓ ≈ 0.1 R): particles leave the layer at E<tspan baseline-shift="sub" font-size="9">thin</tspan> ≤ E<tspan baseline-shift="sub" font-size="9">max</tspan></text>
+    <text x="455" y="154" text-anchor="middle" font-size="12" fill="var(--fg2)">→ 1D dilution, steepening ≈ δ/2 across this whole band</text>
+    <text x="40" y="180" font-size="11.5" fill="var(--muted)">E_dil/E_max = [2(1−m)/m²]^(1/δ) if D after escape equals D at the shock (scenario A); ≈ 1 if D outside is ≳ 100× larger (scenario B).</text>
+  </svg>
+  <div class="legend">
+    <span style="--c: var(--confined)">confined at the shock</span>
+    <span style="--c: var(--escaped)">escaped, not yet diluted</span>
+    <span style="--c: var(--diluted)">diluted (3δ/2 tail)</span>
+  </div>
+</section>
+
+<section class="col">
+  <h2>The idea</h2>
+  <p>A middle-aged SNR spectrum above the break is not one regime but up to three. Below E<sub>max</sub> the protons are confined at the shock. Just above it they have escaped but are still inside the gas, within r<sub>d</sub> = √(4Dt) of the shell. Only once r<sub>d</sub> exceeds the size of the gas region does the classic burst-dilution slope s + 3δ/2 appear.</p>
+  <p>So the question for any slope measurement is: <strong>which regime does the fitted energy range sit in?</strong> If it is the middle one, the slope measures the escape history (how E<sub>max</sub> fell with time), not δ. The proposal is to compute, source by source, the energy E<sub>dil</sub> where the tail starts. That gives a map of where to measure, which remnants can give δ at all, and which instrument is needed.</p>
+</section>
+
+<section class="col">
+  <h2>Why: the break sits inside the remnant</h2>
+  <p>The supervisor's draft obtains D at the break from the condition that acceleration time equals the shock deceleration time, with R ∝ t<sup>m</sup>:</p>
+  <div class="eq">D(E<sub>max</sub>) = m² R² / [8 (1−m) t]</div>
+  <p>Put this into r<sub>d</sub>² = 4Dt and the age cancels:</p>
+  <div class="eq">(r<sub>d</sub>/R)² at the break = m² / [2(1−m)]  →  r<sub>d</sub> ≈ 0.20 R (m = 0.25), 0.33 R (m = 0.4), 0.50 R (m = 0.5)</div>
+  <p>Particles at the break have not left the remnant. Where they do leave depends on D after escape, which nobody measures directly:</p>
+  <div class="grid2">
+    <div class="box">
+      <h3>Scenario A: D<sub>out</sub> = D<sub>sh</sub></h3>
+      <p>Same suppressed diffusion outside as at the shock. Then E<sub>dil</sub>/E<sub>max</sub> = [2(1−m)/m²]<sup>1/δ</sup>, which depends only on the phase (m) and δ, not on age or size.</p>
+    </div>
+    <div class="box">
+      <h3>Scenario B: D<sub>out</sub> &gt; D<sub>sh</sub></h3>
+      <p>Self-generated turbulence is strongest in the precursor, so D should rise outside. Then E<sub>dil</sub> = 10 GeV · [R²/(4 t D<sub>out,0</sub>)]<sup>1/δ</sup>. For D<sub>out,0</sub> ≳ 10²⁷ cm²/s this is at or below E<sub>max</sub>: dilution starts right at the break.</p>
+    </div>
+  </div>
+  <div class="tbl">
+    <table>
+      <caption class="small" style="caption-side: bottom; text-align: left; padding-top: 0.4rem;">E<sub>dil</sub>/E<sub>max</sub> in scenario A. Rows are evolutionary phases; the table's own m rule uses 0.5 below 10⁴ yr and 0.25 above.</caption>
+      <thead><tr><th>m (phase)</th><th>δ = 0.3</th><th>δ = 0.5</th><th>δ = 0.7</th></tr></thead>
+      <tbody>
+        <tr><td>0.5 (early Sedov)</td><td class="n">100</td><td class="n">16</td><td class="n">7</td></tr>
+        <tr><td>0.4 (Sedov)</td><td class="n">830</td><td class="n">56</td><td class="n">18</td></tr>
+        <tr><td>0.25 (snowplough)</td><td class="n">40 000</td><td class="n">580</td><td class="n">94</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="box" style="margin-top: 1rem;">
+    <h3 style="margin-top:0;">Try it: scenario A ratio</h3>
+    <div class="calc">
+      <div><label for="mIn">Expansion index m = <span id="mVal">0.40</span></label><input id="mIn" type="range" min="0.2" max="0.6" step="0.01" value="0.4"></div>
+      <div><label for="dIn">Energy index δ = <span id="dVal">0.50</span></label><input id="dIn" type="range" min="0.25" max="1" step="0.01" value="0.5"></div>
+      <div><label>E<sub>dil</sub> / E<sub>max</sub></label><output id="ratioOut" for="mIn dIn">56</output></div>
+      <div><label>r<sub>d</sub>/R at the break</label><output id="rdOut" for="mIn">0.33</output></div>
+    </div>
+    <p class="small" id="calcNote">With E<sub>γ,br</sub> = 10 GeV, the diluted tail would start at E<sub>γ</sub> ≈ 0.56 TeV.</p>
+  </div>
+</section>
+
+<section class="col">
+  <h2>Has anyone done this already?</h2>
+  <p>I ran about 20 web searches on 2026-11-28 and 2026-11-30 and read abstracts and search-extracted text, not full papers. <strong>Every ingredient is known. I did not find anyone who separates E<sub>max</sub> from E<sub>dil</sub> in the same spectrum and maps, per remnant, where the δ-measuring tail starts and whether it is observable.</strong> That is a statement about what the search found, not proof of absence.</p>
+</section>
+<div class="tbl">
+  <table>
+    <thead><tr><th>Work</th><th>What it does</th><th>Relation to this idea</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Aharonian &amp; Atoyan 1996, A&amp;A 309, 917</td><td>π⁰ γ-rays near CR accelerators; spectra depend on age, injection history and cloud location through energy-dependent diffusion</td><td>Origin of the burst-dilution steepening (3δ/2). The exact formula in the paper is not checked.</td><td><span class="pill ok">verified (ADS abstract)</span></td></tr>
+      <tr><td>Gabici, Aharonian &amp; Casanova 2009, MNRAS 396, 1629</td><td>Clouds illuminated by CRs from a nearby SNR, radio to TeV</td><td>Same physics, for clouds outside the remnant</td><td><span class="pill ok">verified</span></td></tr>
+      <tr><td>Ohira, Murase &amp; Yamazaki 2011, MNRAS 410, 1577</td><td>Escape from a finite-size source; break energy tied to SNR–cloud separation and E<sub>max</sub>(t)</td><td>Closest to the r<sub>d</sub> vs R geometry; one escape spectrum for W44, W28, W51C, IC 443</td><td><span class="pill ok">verified</span></td></tr>
+      <tr><td>Celli, Morlino, Gabici &amp; Aharonian 2019, MNRAS 490, 4317</td><td>Time-dependent escape; slope above the break set by D outside (χ) and by E<sub>max</sub>(t)</td><td>Contains the physics numerically (small χ = our scenario A). Fixes D ∝ p<sup>1/3</sup>; does not map E<sub>dil</sub> per source.</td><td><span class="pill ok">verified (full text)</span></td></tr>
+      <tr><td>Brose et al. 2020, A&amp;A 634, A59</td><td>Self-consistent CR + turbulence + hydro simulations to 100 kyr</td><td>Finds that late on, CRs over a wide energy range sit outside the remnant, giving softer spectra</td><td><span class="pill ok">verified (abstract)</span></td></tr>
+      <tr><td>Tang 2019, MNRAS 482, 3843</td><td>Escape model vs γ-ray data of interacting SNRs</td><td>Data are statistically inconsistent with the escape scenario, which predicts more spectral diversity than seen. A test our map must pass.</td><td><span class="pill ok">verified (abstract)</span></td></tr>
+      <tr><td>Li, Liu &amp; Giacinti 2024 (G150.3+4.5, A&amp;A 689, A257); Li et al. 2025 (G172.8+1.5, arXiv:2510.01340)</td><td>Single-source fits using N<sub>p</sub> ∝ E<sup>−(Γ+3δ/2)</sup> above a break defined by √(4D(E<sub>b</sub>)T) ≈ r<sub>s</sub></td><td>They put the observed break <em>at</em> E<sub>dil</sub>. The supervisor puts it at E<sub>max</sub>. The two readings differ by the factor in the table above.</td><td><span class="pill warn">formula seen in search-extracted text only</span></td></tr>
+      <tr><td>Nava et al. 2016, 2019; Malkov &amp; Diamond 2013</td><td>Self-generated suppression of D around SNRs, fading over tens of pc</td><td>Physical basis for scenario B (D<sub>out</sub> ≥ D<sub>sh</sub>)</td><td><span class="pill ok">verified (abstracts)</span></td></tr>
+      <tr><td>Suzuki et al. 2022, ApJ 924, 45</td><td>Population of break and cutoff energies vs age</td><td>Population context for E<sub>br</sub>; no dilution regime</td><td><span class="pill ok">verified (abstract)</span></td></tr>
+    </tbody>
+  </table>
+</div>
+<section class="col">
+  <div class="verdict">
+    <p style="margin-top:0;"><strong>What looks new:</strong></p>
+    <ul>
+      <li>Treating E<sub>max</sub> and E<sub>dil</sub> as two distinct energies in one spectrum, with a closed-form ratio in the supervisor's framework.</li>
+      <li>A per-source, per-instrument prediction of where the 3δ/2 tail starts, as a target list.</li>
+      <li>The thin-gas δ/2 regime as a third slope for interacting remnants.</li>
+      <li>The tension between the two published readings of the break (E<sub>max</sub> vs E<sub>dil</sub>), which this framework can test.</li>
+    </ul>
+    <p style="margin-bottom:0;" class="small">Before relying on this, check full texts of Celli 2019 §3–4, Brose 2020 and Tang 2019, and ask the supervisor whether he knows of a closer precedent.</p>
+  </div>
+</section>
+
+<section class="col">
+  <h2>First results for the 23 SNRs in the supervisor's table</h2>
+  <p>For every remnant I computed E<sub>max</sub>, E<sub>dil</sub> under scenario A (table m and m = 0.25, 0.4, 0.5) and scenario B (D<sub>out,0</sub> = 10²⁶, 10²⁷, 10²⁸ cm²/s at 10 GeV), each for δ = 0.3, 0.5, 0.7, with age and distance ranges. A case is <em>measurable</em> when E<sub>γ,dil</sub> has at least half a decade of instrument coverage above it (Fermi-LAT to 1 TeV, TeV instruments to 100 TeV).</p>
+</section>
+<figure>
+  <img src="E_dil_vs_age.png" alt="Two panels of proton energy versus SNR age. Black squares are E_max; coloured points are E_dil for scenario A (left) and scenario B with D_out of 1e26 and 1e27 (right). Shaded bands show Fermi-LAT and TeV coverage." width="1800" height="780">
+  <figcaption>E<sub>dil</sub> vs age. Squares: E<sub>max</sub> (filled: table E<sub>br</sub>; open: derived from D<sub>br</sub> with D<sub>sh,0</sub> = 10<sup>25.8</sup>). Bars: δ from 0.7 (low) to 0.3 (high). Shading: Fermi-LAT (blue) and TeV (green) coverage in proton energy.</figcaption>
+</figure>
+<div class="tbl">
+  <table>
+    <thead><tr><th>Case (23 SNRs)</th><th>Fermi only</th><th>Fermi + TeV, in principle</th><th>With existing data</th></tr></thead>
+    <tbody>
+      <tr><td>A, table m, δ = 0.3</td><td class="n">2 / 3 / 18</td><td class="n">12 / 3 / 8</td><td class="n">9 / 3 / 11</td></tr>
+      <tr><td>A, table m, δ = 0.5</td><td class="n">6 / 4 / 13</td><td class="n">23 / 0 / 0</td><td class="n">15 / 1 / 7</td></tr>
+      <tr><td>A, m = 0.25, δ = 0.5</td><td class="n">5 / 3 / 15</td><td class="n">18 / 1 / 4</td><td class="n">11 / 1 / 11</td></tr>
+      <tr><td>B, D<sub>out,0</sub> = 10²⁶, δ = 0.5</td><td class="n">11 / 9 / 3</td><td class="n">23 / 0 / 0</td><td class="n">15 / 5 / 3</td></tr>
+      <tr><td>B, D<sub>out,0</sub> ≥ 10²⁷, any δ</td><td class="n">19–22 meas.</td><td class="n">23 / 0 / 0</td><td class="n">20–23 meas.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Counts are measurable / marginal / not measurable. "With existing data" adds TeV coverage only where a TeV spectrum overlaps the remnant.</p>
+</div>
+
+<section class="col">
+  <h3>Best candidates</h3>
+</section>
+<div class="tbl">
+  <table>
+    <thead><tr><th>SNR</th><th>E<sub>γ,max</sub></th><th>E<sub>γ,dil</sub> A (δ = 0.5)</th><th>E<sub>γ,dil</sub> B 10²⁶</th><th>Cases measurable (existing data)</th><th>TeV spectrum</th></tr></thead>
+    <tbody>
+      <tr><td>IC 443</td><td class="n">24 GeV</td><td class="n">0.38 TeV</td><td class="n">24 GeV (at break)</td><td class="n">20 / 21</td><td><span class="pill ok">MAGIC, VERITAS, LHAASO</span></td></tr>
+      <tr><td>W28</td><td class="n">1.2 GeV</td><td class="n">0.69 TeV</td><td class="n">46 GeV</td><td class="n">19 / 21</td><td><span class="pill ok">H.E.S.S.</span></td></tr>
+      <tr><td>W51C</td><td class="n">18 GeV</td><td class="n">10 TeV</td><td class="n">0.58 TeV</td><td class="n">18 / 21</td><td><span class="pill ok">MAGIC, LHAASO</span></td></tr>
+      <tr><td>W44</td><td class="n">2.2 GeV</td><td class="n">35 GeV</td><td class="n">0.16 TeV</td><td class="n">20 / 21</td><td><span class="pill warn">preliminary only</span></td></tr>
+      <tr><td>G349.7+0.2</td><td class="n">3.3 GeV*</td><td class="n">53 GeV</td><td class="n">21 GeV</td><td class="n">21 / 21</td><td><span class="pill ok">H.E.S.S.</span></td></tr>
+    </tbody>
+  </table>
+  <p class="small">*Derived E<sub>max</sub> (no E<sub>br</sub> in the table). Not usable now: Puppis A (H.E.S.S. upper limits) and the 9 remnants with pulsar or PWN confusion.</p>
+</div>
+
+<section class="col">
+  <h2>How feasible is it?</h2>
+  <div class="grid2">
+    <div class="box">
+      <h3><span class="pill ok">Feasible</span> Scenario B</h3>
+      <p>If D outside is ≳ 10²⁷ cm²/s, dilution starts at the break in most remnants, and Fermi plus TeV covers more than a decade above it. The toy model warns that the slope just above the break is a transient steeper than 3δ/2, so the fit needs about a decade of lever arm, which is what TeV data give for IC 443, W28 and W51C.</p>
+    </div>
+    <div class="box">
+      <h3><span class="pill warn">Hard</span> Scenario A</h3>
+      <p>Energy reach is fine at δ ≥ 0.5 with TeV data. Flux is the problem. With a photon index of 2.7 between the break and E<sub>dil</sub>, E²F falls by about 0.8 dex (m = 0.5), 1.9 dex (m = 0.25) and 3.2 dex (m = 0.25, δ = 0.3). Old remnants at small δ are probably below current TeV sensitivity. Not yet compared with per-source fluxes.</p>
+    </div>
+    <div class="box">
+      <h3><span class="pill warn">Changes the slope</span> Thin dense gas</h3>
+      <p>With a gas layer of thickness 0.1 R, particles leave it at or below E<sub>max</sub> in all 23 remnants. Between E<sub>max</sub> and E<sub>dil</sub> the expected steepening is then about δ/2, not 3δ/2. For cloud-interacting remnants a fitted slope may give δ/2 or a mixture.</p>
+    </div>
+    <div class="box">
+      <h3><span class="pill bad">Blocking</span> Input quality</h3>
+      <p>The table's E<sub>br</sub> column mixes proton and γ-ray breaks and cutoffs. W51C is listed at 180 GeV, but LHAASO quotes a proton break near 200 TeV. If that is right, scenario A puts E<sub>dil</sub> near 10⁸ GeV. W49B and Puppis A also conflict with published spectra.</p>
+    </div>
+  </div>
+  <p><strong>Verdict.</strong> A slope measurement of δ looks feasible for 3–5 remnants with existing Fermi + TeV data if D outside exceeds D at the shock. It looks marginal-to-infeasible if D stays as low as at the shock, especially for old remnants. The first useful step is cheap: fit IC 443, W28 and W51C with a model that has E<sub>max</sub>, E<sub>dil</sub> and two slopes, and see whether the data prefer E<sub>dil</sub> ≈ E<sub>max</sub> (scenario B) or a separate higher break.</p>
+</section>
+
+<section class="col">
+  <h2>Implications for the project and the draft</h2>
+  <ul>
+    <li><strong>Where to fit the slope.</strong> A slope fitted just above the break, from Fermi data alone, may measure the escape history rather than δ. The fit range has to start at E<sub>dil</sub>, not E<sub>br</sub>.</li>
+    <li><strong>Which energy D<sub>br</sub> belongs to.</strong> If scenario A holds, the visible steepening is at E<sub>dil</sub>, and the supervisor's formula would assign D<sub>sh</sub>(E<sub>max</sub>) to the wrong energy. The Li et al. papers already read the break as E<sub>dil</sub>. Comparing the two readings is itself a result.</li>
+    <li><strong>A test of D outside.</strong> Whether a second break shows up above E<sub>br</sub> distinguishes D<sub>out</sub> ≈ D<sub>sh</sub> from D<sub>out</sub> ≫ D<sub>sh</sub>. That constrains the size of the suppressed-diffusion zone, which connects to TeV halos (Bao, Blasi &amp; Chen 2024) and to Chen et al. 2026.</li>
+    <li><strong>Slope expectations differ by geometry.</strong> 3δ/2 for uniform gas, δ/2 for thin layers, δ for continuous escape. With δ = 0.5 these are 0.75, 0.25 and 0.5: distinguishable with good TeV data.</li>
+    <li><strong>Population check.</strong> Tang 2019 found less spectral diversity than escape models predict. The map predicts how diverse the slopes should be, so it can be tested against that.</li>
+  </ul>
+</section>
+
+<section class="col">
+  <h2>Caveats</h2>
+  <ul>
+    <li>m dominates scenario A. With m = 0.5, E<sub>max</sub>(t) is constant, so "far above the break means escaped long ago" has no basis within that phase.</li>
+    <li>12 of 23 E<sub>max</sub> values are derived from an assumed universal D<sub>sh,0</sub> = 10<sup>25.8</sup> cm²/s (gives an unphysical 0.1 GeV for G023.3−0.3).</li>
+    <li>E<sub>dil</sub> uses r<sub>d</sub> = R with τ = t. The exact shell-source calculation gives about 0.7× this in scenario A.</li>
+    <li>The flux drop uses one generic photon index, not per-source spectra.</li>
+    <li>Literature status is from abstracts and search-extracted text; the full-text checks are listed above.</li>
+  </ul>
+  <h3>Open questions for the supervisor</h3>
+  <ol>
+    <li>Is each table E<sub>br</sub> a proton or γ-ray energy, and a break or a cutoff (W51C, W49B and Puppis A first)?</li>
+    <li>Is 3δ/2 meant only where r<sub>d</sub> ≫ R? And does he expect D after escape to equal D at the shock, or to be larger?</li>
+    <li>Does he know of prior work that maps E<sub>dil</sub> per source?</li>
+  </ol>
+</section>
+
+<section class="col">
+  <h2>Background figures from the toy model</h2>
+</section>
+<div class="grid2">
+  <figure style="margin:0;"><img src="fig3_E_t_plane.png" alt="Energy-time plane of the toy model with confined, escaped and diluted regions and the E_dil curve." width="1200" height="720"><figcaption>Toy model, energy–time plane: confined (blue), escaped but inside (orange), diluted (green). Scenario A on the left, B on the right.</figcaption></figure>
+  <figure style="margin:0;"><img src="spectrum_regimes_sketch.png" alt="Schematic spectrum with confined, transition and diluted regions." width="1200" height="720"><figcaption>Schematic of the three spectral regions. Not a fit.</figcaption></figure>
+</div>
+
+<section class="col">
+  <h2>Sources</h2>
+  <ul class="src">
+    <li><a href="https://ui.adsabs.harvard.edu/abs/1996A%26A...309..917A/abstract">Aharonian &amp; Atoyan 1996 (ADS)</a></li>
+    <li><a href="https://arxiv.org/abs/0901.4549">Gabici, Aharonian &amp; Casanova 2009, arXiv:0901.4549</a></li>
+    <li><a href="https://arxiv.org/abs/1007.4869">Ohira, Murase &amp; Yamazaki 2011, arXiv:1007.4869</a></li>
+    <li><a href="https://arxiv.org/abs/1906.09454">Celli et al. 2019, arXiv:1906.09454</a></li>
+    <li><a href="https://arxiv.org/abs/1909.08484">Brose et al. 2020, arXiv:1909.08484</a></li>
+    <li><a href="https://arxiv.org/abs/1707.00958">Tang 2019, arXiv:1707.00958</a></li>
+    <li><a href="https://arxiv.org/abs/2408.09141">Li, Liu &amp; Giacinti 2024, arXiv:2408.09141</a></li>
+    <li><a href="https://arxiv.org/abs/2510.01340">Li et al. 2025, arXiv:2510.01340</a></li>
+    <li><a href="https://arxiv.org/abs/1606.06902">Nava et al. 2016, arXiv:1606.06902</a>; <a href="https://arxiv.org/abs/1207.4728">Malkov &amp; Diamond 2013, arXiv:1207.4728</a></li>
+    <li><a href="https://arxiv.org/abs/2405.08385">Bao, Blasi &amp; Chen 2024, arXiv:2405.08385</a></li>
+    <li><a href="https://arxiv.org/abs/2110.13304">Suzuki et al. 2022, arXiv:2110.13304</a></li>
+    <li><a href="https://arxiv.org/abs/2407.00624">LHAASO W51 2024, arXiv:2407.00624</a>; <a href="https://arxiv.org/abs/2510.26112">LHAASO IC 443 2025, arXiv:2510.26112</a></li>
+  </ul>
+</section>
+</div>
+
+<script>
+(function () {
+  var m = document.getElementById("mIn"), d = document.getElementById("dIn");
+  function fmt(x) { return x >= 1e4 ? x.toExponential(1).replace("e+", "×10^") : (x >= 100 ? Math.round(x).toString() : x.toFixed(1)); }
+  function energy(gev) { return gev >= 1000 ? (gev / 1000).toPrecision(2) + " TeV" : gev.toPrecision(2) + " GeV"; }
+  function upd() {
+    var mv = parseFloat(m.value), dv = parseFloat(d.value);
+    var ratio = Math.pow(2 * (1 - mv) / (mv * mv), 1 / dv);
+    document.getElementById("mVal").textContent = mv.toFixed(2);
+    document.getElementById("dVal").textContent = dv.toFixed(2);
+    document.getElementById("ratioOut").textContent = fmt(ratio);
+    document.getElementById("rdOut").textContent = (mv / Math.sqrt(2 * (1 - mv))).toFixed(2);
+    var eg = 10 * ratio, note;
+    if (eg <= 1e5 / Math.sqrt(10)) note = "within reach of TeV instruments";
+    else if (eg <= 1e5) note = "at the upper edge of TeV coverage";
+    else note = "beyond current coverage (above 100 TeV)";
+    document.getElementById("calcNote").innerHTML = "With E<sub>γ,br</sub> = 10 GeV, the diluted tail would start at E<sub>γ</sub> ≈ " + energy(eg) + ": " + note + ".";
+  }
+  m.addEventListener("input", upd); d.addEventListener("input", upd); upd();
+})();
+</script>

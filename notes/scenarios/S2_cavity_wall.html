@@ -1,0 +1,500 @@
+<title>Scenario 2: the cavity wall</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<style>
+/* Layout: one reading column (~44rem) with a wider "lab" band for the linked animations. */
+:root {
+  --bg: #f4f5f9; --surface: #ffffff; --fg: #151a2c; --muted: #5a6078; --rule: #d8dbe6; --soft: #eceef5;
+  --snr: #c2410c; --emax: #6d28d9; --trav: #0f766e; --cloud: #2c7a4b; --sea: #8a90a6;
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1120; --surface: #161a2c; --fg: #e6e8f1; --muted: #9aa0b9; --rule: #2a3049; --soft: #1d2236;
+    --snr: #ff8f5a; --emax: #b89dff; --trav: #4fd1c5; --cloud: #6fcf97; --sea: #7c829b; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1120; --surface: #161a2c; --fg: #e6e8f1; --muted: #9aa0b9; --rule: #2a3049; --soft: #1d2236;
+  --snr: #ff8f5a; --emax: #b89dff; --trav: #4fd1c5; --cloud: #6fcf97; --sea: #7c829b; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.6 var(--body); }
+.wrap { max-width: 64rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 3rem; }
+.col { max-width: 44rem; display: grid; gap: 1rem; min-width: 0; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); font-weight: 800; line-height: 1.05; }
+h2 { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lede { font-size: 1.15rem; color: var(--fg); max-width: 40rem; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.c-snr { color: var(--snr); } .c-emax { color: var(--emax); } .c-trav { color: var(--trav); } .c-cloud { color: var(--cloud); }
+
+/* scenario strip */
+.strip { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.strip span { font: 500 0.8rem/1 var(--mono); padding: 0.45rem 0.7rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); }
+.strip span.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+
+.note { border-left: 3px solid var(--emax); padding: 0.2rem 0 0.2rem 1rem; display: grid; gap: 0.4rem; }
+.note strong { font-family: var(--display); }
+
+/* lab */
+.lab { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 1.2rem; min-width: 0; }
+.panels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.panel { display: grid; gap: 0.4rem; min-width: 0; }
+.panel .cap { font-size: 0.85rem; color: var(--muted); }
+.panel h3 { font-size: 0.95rem; }
+canvas { width: 100%; display: block; aspect-ratio: 16 / 11; background: var(--soft); border-radius: 8px; }
+canvas.wide { aspect-ratio: 16 / 6.2; }
+.controls { display: grid; grid-template-columns: auto 1fr auto; gap: 0.8rem 1rem; align-items: center; }
+.controls label { font: 500 0.8rem/1.2 var(--mono); color: var(--muted); }
+.controls output { font: 500 0.85rem/1 var(--mono); font-variant-numeric: tabular-nums; min-width: 6.5rem; text-align: right; }
+input[type=range] { width: 100%; accent-color: var(--snr); }
+.row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+button, select { font: 500 0.85rem/1 var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 0.5rem 0.75rem; cursor: pointer; }
+button.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); min-width: 5.5rem; }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--snr); outline-offset: 2px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem; }
+.readout div { background: var(--soft); border-radius: 8px; padding: 0.55rem 0.7rem; display: grid; gap: 0.2rem; }
+.readout dt { font: 500 0.7rem/1.2 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.readout dd { margin: 0; font: 500 1rem/1.2 var(--mono); font-variant-numeric: tabular-nums; }
+.regime { font-family: var(--display); font-weight: 700; font-size: 1.05rem; padding: 0.7rem 0.9rem; border-radius: 8px; background: var(--soft); }
+.regime small { display: block; font: 400 0.9rem/1.45 var(--body); color: var(--muted); margin-top: 0.2rem; }
+
+/* observations */
+.obs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.obs div { display: grid; gap: 0.4rem; align-content: start; padding-top: 0.8rem; border-top: 2px solid var(--fg); min-width: 0; }
+.obs b { font-family: var(--display); }
+
+figure { margin: 0; display: grid; gap: 0.5rem; }
+figure svg { width: 100%; height: auto; max-width: 100%; color: var(--fg); }
+figcaption { font-size: 0.88rem; color: var(--muted); }
+.scroll { overflow-x: auto; }
+
+/* derivation */
+.steps { display: grid; gap: 2rem; counter-reset: step; }
+.step { display: grid; gap: 0.7rem; min-width: 0; }
+.step h3 { display: flex; gap: 0.6rem; align-items: baseline; }
+.step h3::before { counter-increment: step; content: counter(step); font: 500 0.85rem/1 var(--mono); color: var(--bg); background: var(--fg); border-radius: 999px; width: 1.6rem; height: 1.6rem; display: inline-grid; place-items: center; flex: none; }
+.task { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 0.8rem 1rem; display: grid; gap: 0.4rem; }
+.task > b { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--snr); }
+details { border-top: 1px dashed var(--rule); padding-top: 0.5rem; }
+summary { cursor: pointer; font: 500 0.82rem/1.4 var(--mono); color: var(--muted); }
+details[open] summary { color: var(--fg); }
+details > div { padding: 0.6rem 0 0.2rem; display: grid; gap: 0.5rem; }
+.math { overflow-x: auto; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+th, td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font: 500 0.72rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+footer { font-size: 0.85rem; color: var(--muted); display: grid; gap: 0.4rem; border-top: 1px solid var(--rule); padding-top: 1rem; }
+
+@media (max-width: 760px) {
+  .panels, .obs { grid-template-columns: 1fr; }
+  .controls { grid-template-columns: 1fr auto; }
+  .controls label { grid-column: 1 / -1; }
+}
+</style>
+<div class="wrap">
+
+<header class="col" style="gap:1.1rem">
+  <div class="strip" aria-label="Break scenarios">
+    <span>S0 still confined</span><span>S1 distant cloud</span><span class="on">S2 cavity wall</span><span>S3 surrounding gas</span><span>S4 ion–neutral damping</span>
+  </div>
+  <p class="eyebrow">Break scenarios · Ohira, Murase &amp; Yamazaki 2010, 2011</p>
+  <h1>Scenario 2: the cavity wall</h1>
+  <p class="lede">The progenitor's wind blew a low-density bubble. The remnant grows inside it and lets go of its highest energies one by one. When the shock reaches the dense wall, everything it still holds is released at once. The wall gas then glows with a spectrum that breaks at the energy the shock held at the moment of contact.</p>
+  <div class="note">
+    <strong>Two corrections to the talk (slides 25 and 27)</strong>
+    <p>1. The talk said the main break steepens the slope by β/α ≈ 0.2. That holds only while the escaped protons still fill the wall. Once they have spread beyond it (W28, W44), the model itself gives a jump of about 1 at the main break. So Δs ≈ 1 does not single out ion–neutral damping.</p>
+    <p>2. The talk said the second, geometric break changes the slope by "exactly δ". If that break lies above the main break, the change is δ + 1/α (≈ δ + 0.15), spread over about two decades in energy.</p>
+    <p class="muted">Both come from Ohira's own equations, checked numerically for this page.</p>
+  </div>
+</header>
+
+<section class="col" style="max-width:none; gap:1.2rem" aria-labelledby="lab-h">
+  <div class="col">
+    <p class="eyebrow">Part 1 · the physics</p>
+    <h2 id="lab-h">Grow a remnant inside a bubble</h2>
+    <p>The four panels share one clock. The presets load Ohira 2011's fits (their Table 1). Fixed throughout, as in the paper: p<sub>max</sub> = 10<sup>15.5</sup> eV/c at R<sub>Sedov</sub> = 2.1 pc (210 yr), falling as R<sup>−6.5</sup>; escape boundary κ = 0.04 ahead of the shock; inside slope s = 2.2; β = 1.2.</p>
+  </div>
+
+  <div class="lab">
+    <div class="row">
+      <span class="muted mono" style="font-size:.8rem">Ohira's fits:</span>
+      <button type="button" data-pre="W51C">W51C</button>
+      <button type="button" data-pre="W28">W28</button>
+      <button type="button" data-pre="W44">W44</button>
+      <button type="button" data-pre="IC443">IC 443</button>
+      <button id="play" class="primary" type="button">Play</button>
+    </div>
+    <div class="controls">
+      <label for="age">Age</label>
+      <input id="age" type="range" min="2.5" max="5" step="0.001" value="4.364">
+      <output id="ageOut" for="age">–</output>
+      <label for="l1">Wall inner radius L₁</label>
+      <input id="l1" type="range" min="6" max="25" step="0.1" value="12.4">
+      <output id="l1Out" for="l1">–</output>
+      <label for="th">Wall thickness L₂ − L₁</label>
+      <input id="th" type="range" min="0.5" max="15" step="0.1" value="3.8">
+      <output id="thOut" for="th">–</output>
+      <label for="chi">D / D<sub>Gal</sub> (χ)</label>
+      <input id="chi" type="range" min="-2.5" max="0" step="0.01" value="0">
+      <output id="chiOut" for="chi">–</output>
+      <label for="dl">δ (D ∝ p<sup>δ</sup>)</label>
+      <input id="dl" type="range" min="0.15" max="0.75" step="0.01" value="0.40">
+      <output id="dlOut" for="dl">–</output>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>A · The bubble</h3>
+        <canvas id="map" aria-label="Cross-section: remnant shock inside a cavity, dashed escape boundary, green wall, and shells of escaped protons"></canvas>
+        <p class="cap">Black circle: the shock. Dashed: the escape boundary, κR ahead of it. Green: the wall. Orange bands: protons of one energy after escape, centred where they left, with width ±R<sub>d</sub>.</p>
+      </div>
+      <div class="panel">
+        <h3>B · Why the wall sets the break</h3>
+        <canvas id="pmax" aria-label="Maximum momentum versus shock radius, falling as R to the minus 6.5, cut off at the wall"></canvas>
+        <p class="cap">p<sub>max</sub> falls as R<sup>−6.5</sup> while the shock grows. At the wall the cage can't extend any further, and everything below the current p<sub>max</sub> leaves. Move L₁: a 10% bigger bubble gives a 1.1<sup>6.5</sup> ≈ 1.9× lower break.</p>
+      </div>
+      <div class="panel">
+        <h3>C · Protons in the wall</h3>
+        <canvas id="spec" aria-label="Proton spectrum p squared F in the wall gas, with break markers"></canvas>
+        <p class="cap">p²F(p) of protons inside the wall, in arbitrary units. Grey band: below the pion threshold, so invisible in γ-rays. γ-ray breaks sit about 10× lower.</p>
+      </div>
+      <div class="panel">
+        <h3>D · The local slope</h3>
+        <canvas id="slope" aria-label="Local spectral index versus momentum, with reference lines"></canvas>
+        <p class="cap">The index s<sub>local</sub> = −d ln F / d ln p. Dashed lines: s = 2.2 (inside); s + β/α (escape history); +δ/2 (near a shell source); +3δ/2 (fully diluted). This is the panel a fit with Δs free is really measuring.</p>
+      </div>
+    </div>
+
+    <dl class="readout">
+      <div><dt>Wall reached at</dt><dd id="rTw">–</dd></div>
+      <div><dt>p<sub>br,1</sub> (main)</dt><dd id="rPb1" class="c-snr">–</dd></div>
+      <div><dt>p<sub>br,ext</sub></dt><dd id="rPext" class="c-trav">–</dd></div>
+      <div><dt>p<sub>br,2</sub></dt><dd id="rPb2" class="c-trav">–</dd></div>
+      <div><dt>Δs at main break</dt><dd id="rDs">–</dd></div>
+    </dl>
+    <p id="state" class="regime">–</p>
+  </div>
+</section>
+
+<section class="col" aria-labelledby="obs-h">
+  <h2 id="obs-h">What you just saw</h2>
+  <div class="obs">
+    <div><b>The main break is a size</b><p>p<sub>br,1</sub> moves only with L₁. Change the age, D or δ: it stays put. It records how far the shock travelled before it hit the wall.</p></div>
+    <div><b>Its sharpness is a clock</b><p>Load W44, then IC 443. The jump at p<sub>br,1</sub> is ~1 when the protons have spread beyond the wall, and only ~0.2–0.4 when they still fill it. Its size depends on D, the age and the wall thickness.</p></div>
+    <div><b>Geometry adds slow bends</b><p>Above the main break the slope keeps creeping up towards s + β/α + 3δ/2 as the shell source turns point-like. It's a gentle curve over decades, not a kink.</p></div>
+  </div>
+  <div class="note" style="border-color:var(--cloud)">
+    <strong>Why the cage collapses at the wall: damping (talk slide 26)</strong>
+    <p>In the equations Ohira put the release in by geometry: the escape boundary can't be further out than the wall (their Eq. 25). The reason they give (§4) is physical: the wall is dense and partly neutral, and "high-density neutral gas damps plasma waves". Ion–neutral collisions kill the scattering waves within about ten years (Nava+ 2016), so the cage disappears for every energy at once. The geometric and the physical versions predict the same break energy, because the bubble size fixes when the shock arrives.</p>
+  </div>
+</section>
+
+<section class="col" aria-labelledby="der-h">
+  <p class="eyebrow">Part 2 · the derivation</p>
+  <h2 id="der-h">Derive it yourself</h2>
+  <p>Five steps, kept short. Notation as in Ohira: <b>α</b> = how fast p<sub>max</sub> falls with radius (p<sub>max</sub> ∝ R<sup>−α</sup>); <b>β</b> = how fast the number of protons inside grows (K ∝ R<sup>β</sup>); <b>δ</b> = energy index of D. In Sedov, t ∝ R<sup>5/2</sup>, so α = 6.5 in R is 2.6 in t, close to Gabici's 2.48.</p>
+
+  <div class="steps">
+    <div class="step">
+      <h3>What is β?</h3>
+      <p>Inside the remnant the spectrum is N(p) = K p<sup>−s</sup>, from an injection momentum p<sub>inj</sub> upwards. Suppose the shock injects a fixed fraction of the protons it sweeps up, and p<sub>inj</sub> is set by the shock speed (p<sub>inj</sub> ∝ u).</p>
+      <div class="task"><b>Task</b><p>(a) The total number ∫N dp ∝ (swept-up protons) ∝ R³. Show K ∝ R³ p<sub>inj</sub><sup>s−1</sup>. (b) In Sedov u ∝ R<sup>−3/2</sup>. Find β = d ln K / d ln R. (c) Evaluate it for s = 2.2.</p></div>
+      <details><summary>Answer</summary><div>
+        <p>(a) ∫<sub>p<sub>inj</sub></sub> K p<sup>−s</sup> dp = K p<sub>inj</sub><sup>1−s</sup>/(s−1) ∝ R³, so K ∝ R³ p<sub>inj</sub><sup>s−1</sup>. (b) K ∝ R³ R<sup>−3(s−1)/2</sup>, so β = 3 − 3(s−1)/2. (c) β = 1.2: exactly the value used in Ohira 2011.</p>
+        <p>This is Ohira 2010's "thermal leakage" case (their Eq. 48, with adiabatic Sedov). Ohira 2011 (§5) adopt exactly this: β = 3(3 − s)/2, the same formula rearranged. Another injection rule (CR pressure ∝ ram pressure, s &lt; 2) gives s<sub>esc</sub> = 2 exactly: that is Gabici's E<sup>−2</sup> from S1.</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>The escaped spectrum: s + β/α</h3>
+      <p>As R grows by d ln R, the top p<sub>max</sub> slides down by α d ln R in ln p. Every proton the top passes leaves. So the escaped protons at momentum p are those that were inside, at p, when the shock had the radius R<sub>esc</sub>(p) where p<sub>max</sub>(R<sub>esc</sub>) = p.</p>
+      <div class="task"><b>Task</b><p>(a) Show R<sub>esc</sub>(p) ∝ p<sup>−1/α</sup>. (b) The escaped number per ln p is ∝ K(R<sub>esc</sub>(p)) p<sup>1−s</sup> (the step in ln p per step in ln R is the constant α). Find s<sub>esc</sub>. (c) Evaluate with Ohira's numbers.</p></div>
+      <details><summary>Answer</summary><div>
+        <p>(a) Invert p = p<sub>knee</sub>(R/R<sub>Sed</sub>)<sup>−α</sup>. (b) K ∝ R<sub>esc</sub><sup>β</sup> ∝ p<sup>−β/α</sup>, so N<sub>esc</sub> ∝ p<sup>−(s+β/α)</sup> (Ohira 2010, Eq. 28). (c) 2.2 + 1.2/6.5 = 2.38.</p>
+        <p>Low energies leave late, when the remnant is big and holds many protons. So they are over-represented compared with the inside spectrum. This is the slide-14 animation in one line.</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>The main break</h3>
+      <p>The escape boundary sits at the smaller of κR and the gap to the wall, L₁ − R. Once the shock is within κR of the wall, the gap shrinks to zero within a short time, and the cage is gone.</p>
+      <div class="task"><b>Task</b><p>(a) Contact happens when (1 + κ)R = L₁. Derive p<sub>br,1</sub>. (b) Compute it for IC 443 (L₁ = 11.5 pc) and W28 (18.5 pc). (c) Does p<sub>br,1</sub> depend on the age? (d) Across a population where the age is roughly proportional to the contact time, how would p<sub>br,1</sub> scale with age? Compare with Suzuki's t<sup>−0.77</sup>.</p></div>
+      <details><summary>Hint</summary><div><p>Use the D4 trick for the power: count factors of 2 in L₁/(1.04 × 2.1 pc), each worth 2<sup>6.5</sup> ≈ 90 in p.</p></div></details>
+      <details><summary>Answer</summary><div>
+        <div class="math">\[ p_{\rm br,1} = p_{\rm knee}\left[\frac{L_1}{(1+\kappa)R_{\rm Sedov}}\right]^{-\alpha}\quad\text{(Ohira 2011, Eq. 28)} \]</div>
+        <p>(b) IC 443: ratio 5.3 → 5.3<sup>6.5</sup> ≈ 5×10⁴ → 63 GeV/c. W28: ratio 8.5 → 1.1×10⁶ → 3 GeV/c. Both match their Table 1. (c) No. Once released, the break stays where it is. (d) t<sub>wall</sub> ∝ L₁<sup>5/2</sup>, so p<sub>br,1</sub> ∝ t<sup>−2α/5</sup> = t<sup>−2.6</sup>: as steep as S1, far from −0.77. If S2 explains the sample, bubble sizes and ages must be only loosely linked.</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>How big is the jump at the main break?</h3>
+      <p>Below p<sub>br,1</sub> everything left together at t<sub>wall</sub> with the inside slope s. Above, protons left earlier, at t<sub>esc</sub>(p) ∝ p<sup>−5/(2α)</sup>, with slope s + β/α. If the wall still contains all of them, that is the whole story. If they have spread beyond it, the wall holds only a fraction ∝ R<sub>d</sub><sup>−3</sup> ∝ [D(p) Δt]<sup>−3/2</sup>, with Δt = t − t<sub>esc</sub>(p).</p>
+      <div class="task"><b>Task</b><p>(a) Undiluted: what is Δs? (b) Diluted: below the break Δt is the same for all p, above it grows with p. Show that Δt<sup>−3/2</sup> adds a local steepening (3/2)(5/2α) t<sub>esc</sub>/Δt. (c) Evaluate just above the break for W44: t<sub>wall</sub> ≈ 16 kyr, age 23 kyr.</p></div>
+      <details><summary>Answer</summary><div>
+        <p>(a) Δs = β/α ≈ 0.18. The R<sub>d</sub><sup>−3</sup> factor, if present, is the same on both sides.</p>
+        <p>(b) d ln Δt / d ln p = (t<sub>esc</sub>/Δt)·(5/2α), so −d ln Δt<sup>−3/2</sup> / d ln p = (3/2)(5/2α) t<sub>esc</sub>/Δt. It's largest right above the break, where Δt is smallest, and fades at high p, where t<sub>esc</sub> ≪ t.</p>
+        <p>(c) 1.5 × 0.385 × 16/7 ≈ 1.3, plus β/α: Δs ≈ 1.5 right at the break. Panel D shows ≈ 1.1 for W44 once the curve is smoothed over a factor of a few. So a sharp break with Δs ≈ 1 is what Ohira's model gives for W44 and W28. In the data that is easy to mistake for Malkov's damping signature (S4).</p>
+      </div></details>
+    </div>
+
+    <div class="step">
+      <h3>The geometric breaks</h3>
+      <p>Protons leave from a shell of radius R<sub>esc</sub>, not a point. While R<sub>d</sub> &lt; R<sub>esc</sub> they spread around the sphere's surface. The fraction in a thin wall then falls as (L₁/R<sub>esc</sub>)·(thickness/R<sub>d</sub>). Once R<sub>d</sub> &gt; R<sub>esc</sub>, the source looks like a point, and the fraction falls as volume/R<sub>d</sub>³ (S1).</p>
+      <div class="task"><b>Task</b><p>(a) With R<sub>d</sub> ∝ p<sup>δ/2</sup> and R<sub>esc</sub> ∝ p<sup>−1/α</sup>, find the extra index in each regime. (b) How much does the slope change across p<sub>br,ext</sub> (where R<sub>d</sub> = R<sub>esc</sub>)? (c) What if p<sub>br,ext</sub> lies below p<sub>br,1</sub>, where R<sub>esc</sub> = L₁ is fixed?</p></div>
+      <details><summary>Answer</summary><div>
+        <p>(a) Near the shell: R<sub>d</sub><sup>−1</sup>R<sub>esc</sub><sup>−1</sup> ∝ p<sup>−δ/2 + 1/α</sup>. Point-like: R<sub>d</sub><sup>−3</sup> ∝ p<sup>−3δ/2</sup>. Matches Ohira's Eqs. 35 and 34: indices 0.5δ + s + (β−1)/α and 1.5δ + s + β/α.</p>
+        <p>(b) Δs = δ + 1/α ≈ δ + 0.15. Measuring δ from it needs α, which is assumed. The Δt power also changes (−1/2 → −3/2), and the bend is spread over about two decades (checked in the lab with χ = 0.003).</p>
+        <p>(c) Then R<sub>esc</sub> is fixed and Δs = δ exactly. That is the only case where the "clean δ" statement holds. p<sub>br,2</sub> (L₂ = R<sub>esc</sub> + R<sub>d</sub>) is the same idea for the wall's outer edge: protons start leaking out of the gas.</p>
+      </div></details>
+    </div>
+  </div>
+</section>
+
+<section class="col" aria-labelledby="sum-h">
+  <h2 id="sum-h">S2 on one card</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Feature</th><th>Energy set by</th><th>Δs</th><th>Measures</th></tr></thead>
+    <tbody>
+      <tr><td>Main break p<sub>br,1</sub></td><td class="mono">p<sub>knee</sub>[L₁/(1+κ)R<sub>Sed</sub>]<sup>−α</sup></td><td class="mono">β/α ≈ 0.2 (wall full) to ≈ 1–1.5 (diluted)</td><td>bubble size (given α, κ, p<sub>knee</sub>); its sharpness: D·Δt vs wall size, and age vs t<sub>wall</sub></td></tr>
+      <tr><td>Source-size break p<sub>br,ext</sub></td><td class="mono">R<sub>d</sub> = R<sub>esc</sub></td><td class="mono">δ + 1/α (δ if below p<sub>br,1</sub>)</td><td>δ, if α is trusted and two decades are covered</td></tr>
+      <tr><td>Wall-leak break p<sub>br,2</sub></td><td class="mono">L₂ = R<sub>esc</sub> + R<sub>d</sub></td><td class="mono">up to 3δ/2</td><td>D at that energy, given L₂ and the age</td></tr>
+      <tr><td>Population</td><td colspan="3">p<sub>br,1</sub> does not change with age for one remnant. Across remnants, ∝ t<sup>−2.6</sup> if age ∝ contact time.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Assumptions, and where they break</h3>
+  <ul>
+    <li><b>The same steep p<sub>max</sub>(R) as everyone.</b> α = 6.5 and p<sub>knee</sub> at R<sub>Sedov</sub> are assumed (problem A from the talk). The break energy scales as α-th power of L₁, so a small change in α moves it a lot.</li>
+    <li><b>The whole shell hits the wall at once.</b> Real bubbles are not spheres centred on the explosion. Different parts of the shell would release at different times and smear the break.</li>
+    <li><b>Sedov all the way to the wall, and the shock stops there.</b> A shock entering dense gas slows and turns radiative, and part of it may keep accelerating.</li>
+    <li><b>One uniform D in the bubble and the wall.</b> Ohira's fitted D varies 100× between remnants (χ = 0.01–1) and δ from 0.19 to 0.62, fitted by eye. Errors and degeneracies are not given.</li>
+    <li><b>Five environment parameters per remnant</b> (χ, δ, L₁, L₂, age) for spectra with a handful of features. Good fits are expected.</li>
+  </ul>
+
+  <h3>For our project</h3>
+  <ul>
+    <li><b>The main break is not a D measurement in S2.</b> It is a size. D enters through the sharpness of the main break and through the slow bends above it.</li>
+    <li><b>Δs is still the right thing to fit, but it is not a clean label.</b> Δs ≈ 0.2 means "wall still full"; Δs ≈ 1 can be diluted S2 or damping S4. The <em>shape</em> differs: S2's jump relaxes back towards s + β/α + 3δ/2 at higher energy, while S4's slope stays one unit steeper. Telling them apart needs coverage of about a decade above the break.</li>
+    <li>This is a candidate for Part III of the roadmap: classify the sample's breaks by Δs <em>and</em> by whether the slope relaxes above the break.</li>
+  </ul>
+
+  <footer>
+    <p>Sources: Ohira, Murase &amp; Yamazaki 2010 (A&amp;A, escape-limited model; Eqs. 26–28, 44–49) and 2011 (MNRAS 410, 1577, arXiv:1007.4869; §2–5, Eqs. 6, 14, 20–36, Table 1), read from the PDFs. The two corrections at the top and the population slope are derived here from their equations, and checked with a Python and a JavaScript implementation (2026-12-10). These reproduce their Table 1 values of p<sub>br,1</sub> for all four remnants, and p<sub>br,ext</sub> to within 10% (W51C 23 vs 21.6, IC 443 160 vs 151 GeV/c). They do <em>not</em> reproduce p<sub>br,2</sub> (W51C: 6 here vs their 124 GeV/c). This page uses L₂ = R<sub>esc</sub> + R<sub>d</sub> with the wall release below p<sub>br,1</sub>; Ohira probably evaluate it differently. Not resolved.</p>
+    <p>Next: S3, the surrounding gas (Celli+ 2019; Celli &amp; Morlino 2026).</p>
+  </footer>
+</section>
+</div>
+<script>
+(() => {
+  const pc = 3.086e18, yr = 3.156e7;
+  const O = { al: 6.5, be: 1.2, ka: 0.04, s: 2.2, RS: 2.1, tS: 210, pk: Math.pow(10, 6.5) };
+  const PRE = { W51C: [0.22, 0.1, 14.7, 23.7, 31.5], W28: [0.19, 0.9, 18.5, 26.9, 63.0], W44: [0.40, 1.0, 12.4, 16.2, 23.1], IC443: [0.62, 0.01, 11.5, 14.7, 23.1] };
+  const M = { dl: 0.40, chi: 1.0, L1: 12.4, L2: 16.2 };
+  let logt = Math.log10(23100), playing = false;
+
+  function erf(x) { const sg = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x);
+    return sg * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x)); }
+  function Gp(r, a, R) { const u = (r - a) / R, v = (r + a) / R, c = R / (2 * Math.sqrt(Math.PI) * a);
+    return 0.5 * erf(u) - c * Math.exp(-u * u) + 0.5 * erf(v) + c * Math.exp(-v * v); }
+  const wall = () => { const Rw = M.L1 / (1 + O.ka); return { Rw, pb1: O.pk * Math.pow(Rw / O.RS, -O.al), tw: O.tS * Math.pow(Rw / O.RS, 2.5) }; };
+  function esc(p) {
+    const W = wall();
+    if (p < W.pb1) return { Resc: M.L1, tesc: W.tw, N: Math.pow(W.Rw / O.RS, O.be) * Math.pow(p, -O.s) };
+    const Resc = (1 + O.ka) * O.RS * Math.pow(p / O.pk, -1 / O.al);
+    return { Resc, tesc: O.tS * Math.pow(p / O.pk, -2.5 / O.al), N: Math.pow(Resc / (1 + O.ka) / O.RS, O.be) * Math.pow(p, -O.s) };
+  }
+  const Rd = (p, t, tesc) => t > tesc ? Math.sqrt(4 * 1e28 * M.chi * Math.pow(p / 10, M.dl) * (t - tesc) * yr) / pc : 0;
+  function F(p, t) {
+    const e = esc(p); if (t <= e.tesc) return 0;
+    return e.N * Math.max(0, Gp(M.L2, e.Resc, Rd(p, t, e.tesc)) - Gp(M.L1, e.Resc, Rd(p, t, e.tesc)));
+  }
+  const slope = (p, t) => { const a = F(p * 1.02, t), b = F(p / 1.02, t); return a > 0 && b > 0 ? -(Math.log(a) - Math.log(b)) / Math.log(1.0404) : NaN; };
+  const Rsh = t => { const W = wall(); const R = t < O.tS ? O.RS * t / O.tS : O.RS * Math.pow(t / O.tS, 0.4); return Math.min(R, W.Rw); };
+  const pmaxR = R => R <= O.RS ? O.pk : O.pk * Math.pow(R / O.RS, -O.al);
+  function crossing(fn) { // first log p in [0, 6.5] where fn(p) changes sign from <0 to >=0
+    let prev = null;
+    for (let i = 0; i <= 650; i++) { const p = Math.pow(10, i / 100); const v = fn(p); if (prev !== null && prev < 0 && v >= 0) return p; prev = v; }
+    return NaN;
+  }
+
+  const fmtP = p => !isFinite(p) ? '–' : p >= 1e6 ? (p / 1e6).toPrecision(2) + ' PeV/c' : p >= 1e3 ? (p / 1e3).toPrecision(2) + ' TeV/c' : p.toPrecision(2) + ' GeV/c';
+  const fmtT = t => t >= 1e4 ? (t / 1e3).toFixed(1) + ' kyr' : t >= 1e3 ? (t / 1e3).toFixed(2) + ' kyr' : t.toFixed(0) + ' yr';
+  const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const withAlpha = (col, a) => { const m = col.match(/^#([0-9a-f]{6})$/i); if (!m) return col; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${Math.max(0, Math.min(1, a)).toFixed(3)})`; };
+  const $ = id => document.getElementById(id);
+  function fit(c) {
+    const r = c.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    const w = Math.max(200, r.width), h = Math.max(100, r.height);
+    if (c.width !== Math.round(w * dpr) || c.height !== Math.round(h * dpr)) { c.width = Math.round(w * dpr); c.height = Math.round(h * dpr); }
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); return { ctx, w, h };
+  }
+  function axes(ctx, w, h, xr, yr_, o) {
+    const m = { l: 46, r: 10, t: 12, b: 34 };
+    const X = v => m.l + (v - xr[0]) / (xr[1] - xr[0]) * (w - m.l - m.r);
+    const Y = v => h - m.b - (v - yr_[0]) / (yr_[1] - yr_[0]) * (h - m.t - m.b);
+    const mu = css('--muted'), rule = css('--rule'), fg = css('--fg');
+    ctx.font = '11px "IBM Plex Mono", monospace'; ctx.lineWidth = 1;
+    o.xt.forEach(([v, lab]) => { ctx.strokeStyle = rule; ctx.beginPath(); ctx.moveTo(X(v), m.t); ctx.lineTo(X(v), h - m.b); ctx.stroke(); if (lab) { ctx.fillStyle = mu; ctx.textAlign = 'center'; ctx.fillText(lab, X(v), h - m.b + 14); } });
+    o.yt.forEach(([v, lab]) => { ctx.strokeStyle = rule; ctx.beginPath(); ctx.moveTo(m.l, Y(v)); ctx.lineTo(w - m.r, Y(v)); ctx.stroke(); if (lab) { ctx.fillStyle = mu; ctx.textAlign = 'right'; ctx.fillText(lab, m.l - 5, Y(v) + 4); } });
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.fillText(o.xtitle, (m.l + w - m.r) / 2, h - 4);
+    ctx.save(); ctx.translate(11, (m.t + h - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(o.ytitle, 0, 0); ctx.restore();
+    return { X, Y, m, clip() { ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, w - m.l - m.r, h - m.t - m.b); ctx.clip(); } };
+  }
+  const PT = [[0, '1 GeV'], [1, '10'], [2, '100'], [3, '1 TeV'], [4, '10'], [5, '100'], [6, '1 PeV']];
+  const vline = (ctx, ax, h, lx, col, lab, yy) => { ctx.strokeStyle = col; ctx.lineWidth = 1.2; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(ax.X(lx), ax.m.t); ctx.lineTo(ax.X(lx), h - ax.m.b); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillText(lab, ax.X(lx) + 4, yy); };
+
+  // ---- A: map ----
+  const RINGS = [1e5, 1e4, 1e3, 1e2, 10];
+  const RLAB = ['100 TeV', '10 TeV', '1 TeV', '100 GeV', '10 GeV'];
+  function drawMap(t, W) {
+    const { ctx, w, h } = fit($('map'));
+    const fg = css('--fg'), snr = css('--snr'), cloud = css('--cloud'), mu = css('--muted'), soft = css('--bg');
+    const cx = w / 2, cy = h / 2 + 4, s = 0.45 * Math.min(w, h) / (M.L2 * 1.02);
+    ctx.fillStyle = withAlpha(cloud, 0.32); ctx.beginPath(); ctx.arc(cx, cy, M.L2 * s, 0, 7); ctx.arc(cx, cy, M.L1 * s, 0, 7, true); ctx.fill('evenodd');
+    if (t > W.tw && t < W.tw * 1.25) { ctx.strokeStyle = withAlpha(snr, 0.8 * (1 - (t / W.tw - 1) / 0.25)); ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, cy, M.L1 * s, 0, 7); ctx.stroke(); }
+    RINGS.forEach((p, k) => {
+      const e = esc(p); if (t <= e.tesc) return;
+      const R = Rd(p, t, e.tesc), r0 = Math.max(0, e.Resc - R) * s, r1 = (e.Resc + R) * s;
+      ctx.fillStyle = withAlpha(snr, 0.22 / (1 + R / e.Resc)); ctx.beginPath(); ctx.arc(cx, cy, r1, 0, 7); if (r0 > 0) ctx.arc(cx, cy, r0, 0, 7, true); ctx.fill('evenodd');
+      const ang = -Math.PI / 2 + 0.42 * k + 0.25, lr = Math.min(r1, 0.47 * Math.min(w, h));
+      ctx.fillStyle = snr; ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+      ctx.fillText(RLAB[k], cx + lr * Math.cos(ang), cy + lr * Math.sin(ang));
+    });
+    const R = Rsh(t);
+    ctx.strokeStyle = fg; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, Math.max(1.5, R * s), 0, 7); ctx.stroke();
+    ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, Math.min(M.L1, (1 + O.ka) * R) * s, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = mu; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('shock ' + R.toFixed(1) + ' pc', 8, 16);
+    ctx.fillText(t < W.tw ? 'inside the bubble' : 'wall reached', 8, 30);
+    ctx.textAlign = 'right'; ctx.fillStyle = cloud; ctx.fillText('wall ' + M.L1.toFixed(1) + '–' + M.L2.toFixed(1) + ' pc', w - 8, h - 10);
+  }
+
+  // ---- B: pmax vs R ----
+  function drawPmax(t, W) {
+    const { ctx, w, h } = fit($('pmax'));
+    const xr = [0, Math.log10(40)], yr_ = [0, 7];
+    const ax = axes(ctx, w, h, xr, yr_, { xt: [[0, '1 pc'], [Math.log10(2), '2'], [Math.log10(5), '5'], [1, '10'], [Math.log10(20), '20']], yt: PT.concat([[7, '10 PeV']]), xtitle: 'shock radius R', ytitle: 'p_max' });
+    const fg = css('--fg'), snr = css('--snr'), cloud = css('--cloud'), mu = css('--muted');
+    ax.clip();
+    ctx.fillStyle = withAlpha(cloud, 0.25); ctx.fillRect(ax.X(Math.log10(M.L1)), ax.m.t, ax.X(Math.log10(M.L2)) - ax.X(Math.log10(M.L1)), h - ax.m.t - ax.m.b);
+    ctx.strokeStyle = fg; ctx.lineWidth = 2; ctx.beginPath();
+    for (let i = 0; i <= 200; i++) { const R = Math.pow(10, xr[0] + i / 200 * (Math.log10(W.Rw) - xr[0])); const x = ax.X(Math.log10(R)), y = ax.Y(Math.log10(pmaxR(R))); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.stroke();
+    ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(ax.X(Math.log10(W.Rw)), ax.Y(Math.log10(W.pb1))); ctx.lineTo(ax.X(Math.log10(W.Rw)), h - ax.m.b); ctx.stroke();
+    ctx.strokeStyle = snr; ctx.beginPath(); ctx.moveTo(ax.m.l, ax.Y(Math.log10(W.pb1))); ctx.lineTo(ax.X(Math.log10(W.Rw)), ax.Y(Math.log10(W.pb1))); ctx.stroke(); ctx.setLineDash([]);
+    const R = Rsh(t), pm = t < W.tw ? pmaxR(R) : W.pb1;
+    ctx.fillStyle = snr; ctx.beginPath(); ctx.arc(ax.X(Math.log10(Math.max(R, 1))), ax.Y(Math.log10(pm)), 5, 0, 7); ctx.fill();
+    ctx.restore();
+    ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left'; ctx.fillStyle = snr;
+    ctx.fillText('p_br,1 = ' + fmtP(W.pb1), ax.m.l + 6, ax.Y(Math.log10(W.pb1)) - 6);
+    ctx.fillStyle = mu; ctx.fillText('∝ R^−6.5', ax.X(0.62), ax.Y(Math.log10(pmaxR(Math.pow(10, 0.62)))) - 8);
+    ctx.fillStyle = css('--cloud'); ctx.textAlign = 'center'; ctx.fillText('wall', ax.X(Math.log10((M.L1 + M.L2) / 2)), ax.m.t + 14);
+  }
+
+  // ---- C: spectrum, D: slope ----
+  function drawSpec(t, W, B) {
+    const { ctx, w, h } = fit($('spec'));
+    const xr = [0, 6], yr_ = [-4, 0.4];
+    const ax = axes(ctx, w, h, xr, yr_, { xt: PT, yt: [[-4, '10⁻⁴'], [-3, ''], [-2, '10⁻²'], [-1, ''], [0, '1']], xtitle: 'proton momentum p', ytitle: 'p²F (normalised)' });
+    const snr = css('--snr'), trv = css('--trav'), mu = css('--muted');
+    ax.clip();
+    ctx.fillStyle = withAlpha(css('--sea'), 0.25); ctx.fillRect(ax.m.l, ax.m.t, ax.X(Math.log10(1.43)) - ax.m.l, h - ax.m.t - ax.m.b);
+    const pts = []; let mx = 0;
+    for (let i = 0; i <= 360; i++) { const lp = i / 60; const p = Math.pow(10, lp); const v = p * p * F(p, t); pts.push([lp, v]); if (v > mx) mx = v; }
+    if (mx > 0) {
+      ctx.strokeStyle = snr; ctx.lineWidth = 2.4; ctx.beginPath(); let on = false;
+      pts.forEach(([lp, v]) => { if (v <= 0) { on = false; return; } const y = ax.Y(Math.max(yr_[0] - 0.5, Math.log10(v / mx))); on ? ctx.lineTo(ax.X(lp), y) : ctx.moveTo(ax.X(lp), y); on = true; });
+      ctx.stroke();
+    }
+    if (t > W.tw) vline(ctx, ax, h, Math.log10(W.pb1), snr, 'p_br,1', ax.m.t + 12);
+    if (isFinite(B.ext)) vline(ctx, ax, h, Math.log10(B.ext), trv, 'p_br,ext', ax.m.t + 26);
+    if (isFinite(B.b2)) vline(ctx, ax, h, Math.log10(B.b2), trv, 'p_br,2', ax.m.t + 40);
+    ctx.restore();
+    ctx.fillStyle = mu; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'left';
+    ctx.fillText('no γ', ax.m.l + 3, h - ax.m.b - 6);
+    if (mx <= 0) { ctx.textAlign = 'center'; ctx.fillText('no escaped protons in the wall yet', (ax.m.l + w) / 2, h / 2); }
+  }
+  function drawSlope(t, W, B) {
+    const { ctx, w, h } = fit($('slope'));
+    const xr = [0, 6], yr_ = [1.8, 4.6];
+    const ax = axes(ctx, w, h, xr, yr_, { xt: PT, yt: [[2, '2.0'], [2.5, '2.5'], [3, '3.0'], [3.5, '3.5'], [4, '4.0'], [4.5, '4.5']], xtitle: 'proton momentum p', ytitle: 'local index s' });
+    const fg = css('--fg'), mu = css('--muted'), snr = css('--snr');
+    ax.clip();
+    ctx.fillStyle = withAlpha(css('--sea'), 0.25); ctx.fillRect(ax.m.l, ax.m.t, ax.X(Math.log10(1.43)) - ax.m.l, h - ax.m.t - ax.m.b);
+    const ba = O.be / O.al;
+    const refs = [[O.s, 's'], [O.s + ba, 's+β/α'], [O.s + ba + M.dl / 2, '+δ/2'], [O.s + ba + 1.5 * M.dl, '+3δ/2']];
+    ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+    refs.forEach(([v, lab]) => { ctx.strokeStyle = mu; ctx.setLineDash([3, 5]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax.m.l, ax.Y(v)); ctx.lineTo(w - ax.m.r, ax.Y(v)); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = mu; ctx.fillText(lab, w - ax.m.r - 4, ax.Y(v) - 3); });
+    ctx.strokeStyle = fg; ctx.lineWidth = 2.2; ctx.beginPath(); let on = false;
+    for (let i = 0; i <= 300; i++) { const lp = i / 50; const sl = slope(Math.pow(10, lp), t); if (!isFinite(sl) || sl < 0 || sl > 8) { on = false; continue; } const y = ax.Y(Math.min(yr_[1] + 0.3, Math.max(yr_[0] - 0.3, sl))); on ? ctx.lineTo(ax.X(lp), y) : ctx.moveTo(ax.X(lp), y); on = true; }
+    ctx.stroke();
+    if (t > W.tw) vline(ctx, ax, h, Math.log10(W.pb1), snr, 'p_br,1', ax.m.t + 12);
+    ctx.restore();
+  }
+
+  function render() {
+    const t = Math.pow(10, logt), W = wall();
+    const B = {
+      ext: crossing(p => { const e = esc(p); return Rd(p, t, e.tesc) - e.Resc; }),
+      b2: crossing(p => { const e = esc(p); return t > e.tesc ? e.Resc + Rd(p, t, e.tesc) - M.L2 : -1; })
+    };
+    drawMap(t, W); drawPmax(t, W); drawSpec(t, W, B); drawSlope(t, W, B);
+    $('ageOut').textContent = fmtT(t);
+    $('l1Out').textContent = M.L1.toFixed(1) + ' pc';
+    $('thOut').textContent = (M.L2 - M.L1).toFixed(1) + ' pc';
+    $('chiOut').textContent = M.chi < 0.1 ? M.chi.toFixed(3) : M.chi.toFixed(2);
+    $('dlOut').textContent = M.dl.toFixed(2);
+    $('rTw').textContent = fmtT(W.tw);
+    $('rPb1').textContent = fmtP(W.pb1);
+    $('rPext').textContent = fmtP(B.ext);
+    $('rPb2').textContent = fmtP(B.b2);
+    const st = $('state');
+    if (t <= W.tw) {
+      $('rDs').textContent = '–';
+      st.innerHTML = 'The shock is still inside the bubble<small>Only energies above today\'s p<sub>max</sub> have left. The wall sees just these escaped protons, as a distant cloud would in S1. Contact at ' + fmtT(W.tw) + '.</small>';
+    } else {
+      const ds = slope(1.3 * W.pb1, t) - slope(0.5 * W.pb1, t);
+      $('rDs').textContent = isFinite(ds) ? ds.toFixed(2) : '–';
+      if (!isFinite(ds)) st.innerHTML = 'Wall reached<small>The main break is outside the plotted range.</small>';
+      else if (ds < 0.5) st.innerHTML = '<span class="c-trav">Wall still full near the break</span><small>Δs is close to β/α ≈ 0.2 plus a little dilution. The talk\'s picture of a mild main break applies.</small>';
+      else st.innerHTML = '<span class="c-snr">Protons have spread beyond the wall</span><small>The release-time difference across the break is amplified by dilution, so Δs ≈ ' + ds.toFixed(1) + '. Above the break the slope relaxes towards s + β/α + 3δ/2. A damping break (S4) would not relax.</small>';
+    }
+  }
+
+  const syncInputs = () => { $('l1').value = M.L1; $('th').value = (M.L2 - M.L1).toFixed(1); $('chi').value = Math.log10(M.chi); $('dl').value = M.dl; $('age').value = logt; };
+  $('age').addEventListener('input', e => { logt = +e.target.value; render(); });
+  $('l1').addEventListener('input', e => { const th = M.L2 - M.L1; M.L1 = +e.target.value; M.L2 = M.L1 + th; render(); });
+  $('th').addEventListener('input', e => { M.L2 = M.L1 + +e.target.value; render(); });
+  $('chi').addEventListener('input', e => { M.chi = Math.pow(10, +e.target.value); render(); });
+  $('dl').addEventListener('input', e => { M.dl = +e.target.value; render(); });
+  document.querySelectorAll('button[data-pre]').forEach(b => b.addEventListener('click', () => {
+    const v = PRE[b.dataset.pre]; M.dl = v[0]; M.chi = v[1]; M.L1 = v[2]; M.L2 = v[3]; logt = Math.log10(v[4] * 1e3); stop(); syncInputs(); render();
+  }));
+  let last = 0, raf = 0;
+  function tick(ts) { if (!playing) return; const dt = last ? (ts - last) / 1000 : 0; last = ts; logt += dt * 2.5 / 22; if (logt >= 5) { logt = 5; stop(); } $('age').value = logt; render(); if (playing) raf = requestAnimationFrame(tick); }
+  function stop() { playing = false; cancelAnimationFrame(raf); $('play').textContent = 'Play'; }
+  $('play').addEventListener('click', () => { if (playing) { stop(); return; } if (logt >= 4.999) logt = 2.5; playing = true; last = 0; $('play').textContent = 'Pause'; raf = requestAnimationFrame(tick); });
+  window.addEventListener('resize', render);
+  if (window.matchMedia) { const mq = window.matchMedia('(prefers-color-scheme: dark)'); mq.addEventListener && mq.addEventListener('change', render); }
+  new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  syncInputs(); render();
+})();
+</script>

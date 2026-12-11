@@ -1,0 +1,45 @@
+<section id="escaped-spectrum" class="alt has-src" data-transition="fade">
+<p class="eyebrow">Chapter 3 · Let go · why it matters</p>
+<h2>What does the escaped spectrum look like?</h2>
+<div style="width:1664px;height:440px;flex:0 0 440px"></div>
+<div class="fragment" data-fragment-index="1" style="display:flex;align-items:center;gap:36px;margin-top:18px">
+<div class="eqbox" style="padding:14px 26px;flex:0 0 auto"><img src="/_blob/f6d4832d6560bb3ac91baba6de6ef6cd" alt="N_esc(p) proportional to p^-(s + beta/alpha)" style="width:330px;height:55px;object-fit:contain"></div>
+<p class="expl" style="flex:1"><b>Each energy leaves when the top passes it.</b> Low energies leave later, from a bigger remnant with more particles: <b>2.0 inside → 2.2 escaped</b>.</p>
+</div>
+<p class="key fragment" data-fragment-index="1" style="margin-top:12px">The Galaxy receives the release history: steeper than the spectrum at the shock, as it needs.</p>
+<p class="src">Ohira, Murase &amp; Yamazaki 2010, §3.3; β = 1.2 (particles added as R grows) and α = 6.5 (top falls as R⁻ᵅ) from Ohira+ 2011, who take s = 2.2 inside → 2.4</p>
+<x-embed style="position:absolute;left:128px;top:287px;width:1664px;height:440px"><!doctype html><html><head><style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style></head><body><canvas id="c"></canvas><script>
+const W=1664,H=440,cv=document.getElementById('c'),x=cv.getContext('2d'),dp=window.devicePixelRatio||1;cv.width=W*dp;cv.height=H*dp;cv.style.width=W+'px';cv.style.height=H+'px';x.scale(dp,dp);
+const F='-apple-system,Segoe UI,Helvetica,Arial,sans-serif',T=15000,HOLD=4000,LK=6.48,s=2.0,be=1.2,al=6.5,ba=be/al;
+const BL='#2A62A0',OR='#C9571F',INK='#16202F',MU='#4A5568';
+const P=[{x0:110,x1:760},{x0:930,x1:1580}],Y0=72,Y1=322,YL=-0.9,YH=1.6;
+const X=(k,lE)=>P[k].x0+(lE/LK)*(P[k].x1-P[k].x0),Y=y=>Y1-(y-YL)/(YH-YL)*(Y1-Y0);
+const yin=(lE,lK)=>lK+(2-s)*lE, yesc=lE=>ba*(LK-lE)+(2-s)*lE;
+const sup={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶'};
+let dots=[],t0=performance.now(),lastTop=LK;
+function axes(k,title,col){const p=P[k];x.strokeStyle='#8A93A3';x.lineWidth=2;x.beginPath();x.moveTo(p.x0,Y0-10);x.lineTo(p.x0,Y1);x.lineTo(p.x1+10,Y1);x.stroke();
+x.fillStyle=MU;x.font='22px '+F;x.textAlign='center';for(const e of [0,2,4,6]){const xx=X(k,e);x.beginPath();x.moveTo(xx,Y1);x.lineTo(xx,Y1+8);x.stroke();x.fillText(e?'10'+sup[e]:'1',xx,Y1+32)}
+x.fillText('energy (GeV)',(p.x0+p.x1)/2,Y1+60);x.save();x.translate(p.x0-34,(Y0+Y1)/2);x.rotate(-Math.PI/2);x.fillText('E²N  (arbitrary units)',0,0);x.restore();
+x.textAlign='left';x.font='600 27px '+F;x.fillStyle=col;x.fillText(title,p.x0+6,Y0-30)}
+function f(now){const el=(now-t0)%(T+HOLD),u=Math.min(el/T,1),lT=LK*(1-u),lK=ba*(LK-lT),R=Math.pow(10,(LK-lT)/al);
+if(el<40){dots=[];lastTop=LK}
+x.clearRect(0,0,W,H);axes(0,'inside the remnant',BL);axes(1,'escaped so far: what the Galaxy gets',OR);
+// inside spectrum up to the top
+x.beginPath();x.moveTo(X(0,0),Y1);for(let e=0;e<=lT;e+=0.05)x.lineTo(X(0,e),Y(yin(e,lK)));x.lineTo(X(0,lT),Y(yin(lT,lK)));x.lineTo(X(0,lT),Y1);x.closePath();x.fillStyle='rgba(42,98,160,0.16)';x.fill();
+x.strokeStyle=BL;x.lineWidth=4;x.beginPath();for(let e=0;e<=lT;e+=0.05){const px=X(0,e),py=Y(yin(e,lK));e?x.lineTo(px,py):x.moveTo(px,py)}x.lineTo(X(0,lT),Y(yin(lT,lK)));x.stroke();
+x.strokeStyle=OR;x.lineWidth=3;x.setLineDash([8,6]);x.beginPath();x.moveTo(X(0,lT),Y0);x.lineTo(X(0,lT),Y1);x.stroke();x.setLineDash([]);
+x.fillStyle=OR;x.font='600 24px '+F;x.textAlign=lT>1.4?'right':'left';x.fillText('top = Eₘₐₓ(t)',X(0,lT)+(lT>1.4?-10:10),Y0+4);
+// escaped spectrum above the top
+if(lT<LK-0.02){x.strokeStyle=OR;x.lineWidth=4;x.beginPath();for(let e=lT;e<=LK;e+=0.05){const px=X(1,e),py=Y(yesc(e));e===lT?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}
+// reference: slope of the inside spectrum, anchored at the top end
+x.strokeStyle='#8A93A3';x.lineWidth=2.5;x.setLineDash([10,7]);x.beginPath();x.moveTo(X(1,LK),Y(yesc(LK)));x.lineTo(X(1,0),Y(yesc(LK)-(2-s)*LK));x.stroke();x.setLineDash([]);
+x.fillStyle=MU;x.font='22px '+F;x.textAlign='left';x.fillText('dashed: slope inside (s = 2.0, from the shock)',X(1,0.2),Y(yesc(LK)-(2-s)*LK)+46);
+if(u>0.55){x.fillStyle=OR;x.font='600 24px '+F;x.textAlign='left';x.fillText('steeper: s + β/α ≈ 2.2',X(1,0.25),Y(yesc(0))-16)}
+// slices flying from the top into the escaped spectrum
+if(u<1&&lastTop-lT>0.02){for(let i=0;i<3;i++)dots.push({e:lT+Math.random()*(lastTop-lT),t:now,j:(Math.random()-.5)*30});lastTop=lT}
+dots=dots.filter(d=>now-d.t<900);for(const d of dots){const q=(now-d.t)/900,ax=X(0,d.e),ay=Y(yin(d.e,ba*(LK-d.e)))+d.j*0.3,bx=X(1,d.e),by=Y(yesc(d.e));x.globalAlpha=1-q*0.7;x.fillStyle=OR;x.beginPath();x.arc(ax+(bx-ax)*q,ay+(by-ay)*q-60*Math.sin(Math.PI*q),5,0,7);x.fill()}x.globalAlpha=1;
+x.fillStyle=INK;x.font='600 26px '+F;x.textAlign='left';
+x.fillText(u<1?'time → the top falls, the remnant grows: R = '+R.toFixed(1)+' R_ST, particles inside ×'+Math.pow(R,be).toFixed(1):'every energy has left at its own moment: the escaped spectrum is the release history',P[0].x0-60,H-4);
+requestAnimationFrame(f)}requestAnimationFrame(f);
+</script></body></html></x-embed>
+</section>

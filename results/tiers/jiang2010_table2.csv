@@ -1,0 +1,65 @@
+green,other,type,evidence,group
+G0.0+0.0,Sgr A East,TC,"OH maser, CS MA & LB, H2",Y
+G1.05-0.1,Sgr D SNR,S,OH maser,Y
+G1.4-0.1,,S,OH maser,Y
+G5.4-1.2,Milne 56,C?,OH maser,Y
+G5.7-0.0,,?,OH maser,Y
+G6.4-0.1,W28,TC,"OH maser,CO MA & LB,H2 MA,NIR",Y
+G8.7-0.1,W30,TC,OH maser,Y
+G9.7-0.0,,S,OH maser,Y
+G16.7+0.1,,C,"OH maser, CO MA",Y
+G18.8+0.3,Kes 67,S,"CO MA & LB, CO ratio",Y
+G21.8-0.6,Kes 69,TC,"OH maser,CO MA & LB,HCO+,H2",Y
+G29.7-0.3,Kes 75,C,CO MA & LB,Y
+G31.9+0.0,3C 391,TC,"OH maser,molecular MA & LB,H2 ,NIR",Y
+G32.8-0.1,Kes 78,S,OH maser,Y
+G34.7-0.4,W44,TC,"OH maser, molecular LB, H2 MA, NIR, CO ratio",Y
+G39.2-0.3,3C 396,C,"H2 & NIR MA, CO MA & LB",Y
+G41.1-0.3,3C 397,TC,CO MA & LB,Y
+G49.2-0.7,W51,TC,"OH maser,CO MA & LB,HCO+ LB",Y
+G54.4-0.3,HC40,S,"CO MA & LB, IR MA",Y
+G89.0+4.7,HB21,TC,"CO MA & LB, CO ratio, H2 , NIR",Y
+G109.1-1.0,CTB 109,S,CO MA & LB,Y
+G189.1+3.0,IC 443,TC,"OH maser, CO ratio, H2 , molecular MA & LB",Y
+G304.6+0.1,Kes 17,S,"H2 ,IR MA & colors",Y
+G332.4-0.4,RCW 103,S,"IR MA & colors,NIR,H2 & HCO+ MA",Y
+G337.0-0.1,CTB 33,S,OH maser,Y
+G337.8-0.1,Kes 41,S,OH maser,Y
+G346.6-0.2,,S,"OH maser, H2 , IR colors",Y
+G347.3-0.5,,S?,CO MA & LB,Y
+G348.5-0.0,,S?,"OH maser, H2 , IR MA",Y
+G348.5+0.1,CTB 37A,S,"OH maser, CO MA",Y
+G349.7+0.2,,S,"OH maser,CO MA & LB, CO ratio, H2 , IR MA",Y
+G357.7+0.3,Square Nebula,S,OH maser,Y
+G357.7-0.1,MSH 17-39,TC,"OH maser, CO & H2 MA",Y
+G359.1-0.5,,TC,"OH maser, CO & H2 MA",Y
+G33.6+0.1,Kes 79,TC,"CO MA, HCO+ MA",Y?
+G40.5-0.5,,S,CO MA,Y?
+G43.3-0.2,W49B,TC,H2 MA,Y?
+G54.1+0.3,,F?,CO MA,Y?
+G74.0-8.5,Cygnus Loop,S,CO MA,Y?
+G78.2+2.1,γ Cygni SNR,S,CO MA,Y?
+G84.2-0.8,,S,CO MA,Y?
+G120.1+1.4,"g   Tycho,SN1572",S,CO MA,Y?
+G132.7+1.3,HB3,TC,CO MA,Y?
+G263.9-3.3,Vela,C,CO MA,Y?
+G284.3-1.8,MSH 10-53,S,CO MA & possible LB,Y?
+G11.2-0.3,,C,IR MA & colors,?
+G22.7-0.2,,S,IR RC,?
+G23.3-0.3,W41,S,CO RC,?
+G39.7-2.0,"W50, SS433",?,CO RC,?
+G63.7+1.1,,F,CO RC,?
+G74.9+1.2,CTB 87,F,CO RC,?
+G94.0+1.0,3C434.1,S,CO RC,?
+G106.3+2.7,,C?,CO RC,?
+G111.7-2.1,"Cas A, 3C461",S,"H2 CO absorption,CO RC",?
+G160.4+2.8,HB9,S,CO RC,?
+G166.0+4.3,VRO 42.05.01,TC,CO RC,?
+G166.3+2.5,OV 184,?,CO RC,?
+G192.8-1.1,PKS 0607+17,S,CO RC,?
+G205.5+0.5,Monoceros Nebula,S,CO RC,?
+G260.4-3.4,Puppis A,S,CO RC,?
+G290.1-0.8,MSH 11-61A,TC,CO RC,?
+G310.8-0.4,Kes 20A,S,IR RC & colors,?
+G311.5-0.3,,S,IR MA & colors,?
+G344.7-0.1,,C?,IR RC & colors TABLE 2 Galactic SNRs in Physical Cont,?

@@ -1,0 +1,392 @@
+<meta charset="utf-8">
+<title>SNR Escape Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: control rail on the left, three linked instrument panels on the right (remnant → maximum energy → cloud spectrum). */
+:root {
+  --bg: #EEF1F4; --panel: #FFFFFF; --ink: #17202C; --muted: #5A6474; --grid: #D9DEE5;
+  --shock: #2A62A0; --esc: #C9571F; --cloud: #23785E; --sea: #8C95A3; --hi: #E9EEF5;
+  --display: 'Space Grotesk', Arial, sans-serif; --text: 'Inter', Arial, sans-serif; --mono: 'JetBrains Mono', Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0F151E; --panel: #17202C; --ink: #E6EBF2; --muted: #9AA6B6; --grid: #2A3546;
+  --shock: #6FA8E8; --esc: #F08A52; --cloud: #4CC39B; --sea: #8592A6; --hi: #1E2938; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0F151E; --panel: #17202C; --ink: #E6EBF2; --muted: #9AA6B6; --grid: #2A3546;
+  --shock: #6FA8E8; --esc: #F08A52; --cloud: #4CC39B; --sea: #8592A6; --hi: #1E2938; color-scheme: dark }
+body { background: var(--bg); color: var(--ink); font: 17px/1.45 var(--text); }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 32px; max-width: 1600px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 16px; }
+h1 { font: 700 30px/1.1 var(--display); margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--muted); }
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.rail { background: var(--panel); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: env(safe-area-inset-top, 0px); }
+.rail h2 { font: 600 13px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+.ctl { display: flex; flex-direction: column; gap: 4px; }
+.ctl label { display: flex; justify-content: space-between; gap: 8px; font-size: 15px; }
+.ctl output { font: 14px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--shock); }
+select { font: inherit; font-size: 15px; padding: 4px 6px; border-radius: 6px; border: 1px solid var(--grid); background: var(--panel); color: var(--ink); }
+.timebar { display: flex; align-items: center; gap: 12px; background: var(--panel); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.timebar input { flex: 1; min-width: 200px; accent-color: var(--esc); }
+button { font: 600 15px var(--text); border: 0; border-radius: 8px; padding: 8px 14px; background: var(--ink); color: var(--panel); cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--esc); outline-offset: 2px; }
+.age { font: 700 22px var(--display); font-variant-numeric: tabular-nums; min-width: 130px; }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1100px) { .panels { grid-template-columns: minmax(0, 1fr); } }
+.panel { background: var(--panel); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.panel.wide { grid-column: 1 / -1; }
+.panel h3 { font: 700 19px var(--display); margin: 0; }
+.panel .sub { color: var(--muted); font-size: 14px; margin: 0; }
+canvas { width: 100%; height: 320px; display: block; }
+.readout { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 14px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.readout b { color: var(--ink); font-weight: 400; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 99px; font: 600 13px var(--text); background: var(--hi); color: var(--ink); }
+.presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 16px; }
+.plabel { font: 600 13px var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+button.ghost { background: var(--panel); color: var(--ink); border: 1px solid var(--grid); }
+button.ghost[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.hint { flex-basis: 100%; margin: 4px 0 0; font-size: 16px; color: var(--ink); max-width: 90ch; }
+.chk { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; }
+.eq { font: 17px/1.75 'STIX Two Text', 'Cambria Math', 'Times New Roman', serif; background: var(--hi); border-radius: 8px; padding: 8px 12px; color: var(--ink); }
+.eq .v { font: 14px var(--mono); color: var(--esc); font-variant-numeric: tabular-nums; }
+.eq .k { color: var(--shock); font-weight: 700; }
+.eq .c { font: 13px var(--text); color: var(--muted); }
+.eq sup, .eq sub { font-size: 70%; line-height: 0; }
+.foot { margin-top: 18px; color: var(--muted); font-size: 14px; max-width: 75ch; }
+</style>
+
+<div class="wrap">
+<header>
+  <h1>SNR Escape Lab</h1>
+  <p>A remnant grows, its shock loses grip on the fastest protons, and a nearby cloud lights up.</p>
+</header>
+
+<div class="timebar">
+  <button id="play" type="button">Play</button>
+  <span class="age" id="ageLbl">1000 yr</span>
+  <input id="age" type="range" min="1" max="5" step="any" value="3" aria-label="Remnant age (log years)">
+  <span class="pill" id="phaseLbl">Sedov–Taylor</span>
+  <label class="plabel" for="speed">Movie</label>
+  <select id="speed" aria-label="Movie length"><option value="60">slow (60 s)</option><option value="30" selected>normal (30 s)</option><option value="15">fast (15 s)</option></select>
+</div>
+
+<div class="presets" role="group" aria-label="Demonstrations">
+  <span class="plabel">Demos</span>
+  <button type="button" class="ghost" data-preset="phases">1 · Phases</button>
+  <button type="button" class="ghost" data-preset="dense">2 · Dense gas</button>
+  <button type="button" class="ghost" data-preset="model">3 · Physics vs model</button>
+  <button type="button" class="ghost" data-preset="gabici">4 · Distant cloud</button>
+  <button type="button" class="ghost" data-preset="hit">5 · Shock hits the cloud</button>
+  <p id="hint" class="hint">Pick a demo. Each sets the sliders and tells you what to watch.</p>
+</div>
+
+<div class="layout">
+<aside class="rail">
+  <h2>Explosion and gas</h2>
+  <div class="ctl"><label for="E">Energy <output id="Eo"></output></label><input id="E" type="range" min="-0.5" max="0.5" step="0.01" value="0"></div>
+  <div class="ctl"><label for="n">Ambient density <output id="no"></output></label><input id="n" type="range" min="-2" max="2" step="0.01" value="0"></div>
+  <div class="ctl"><label for="M">Ejecta mass <output id="Mo"></output></label><input id="M" type="range" min="1" max="10" step="0.1" value="1.4"></div>
+  <h2>Magnetic field and escape</h2>
+  <div class="ctl"><label for="B0">B at 5000 km/s <output id="B0o"></output></label><input id="B0" type="range" min="1" max="2.7" step="0.01" value="2"></div>
+  <div class="ctl"><label for="Blaw"><span>Field law B ∝ uᵃ (1.5 = Bell)</span> <output id="Blawo"></output></label><input id="Blaw" type="range" min="0" max="2" step="0.05" value="1.5"></div>
+  <div class="ctl"><label for="kap">Escape boundary κ = ℓ/R <output id="kapo"></output></label><input id="kap" type="range" min="-2" max="-0.5" step="0.01" value="-1.4"></div>
+  <div class="ctl"><label for="nu">Model decline ν <output id="nuo"></output></label><input id="nu" type="range" min="1" max="3.2" step="0.05" value="2.5"></div>
+  <h2>Equation knobs</h2>
+  <div class="ctl"><label for="eta"><span>Diffusion at shock η = D/D<sub>Bohm</sub></span> <output id="etao"></output></label><input id="eta" type="range" min="0" max="1.5" step="0.01" value="0"></div>
+  <div class="ctl"><label for="Ek"><span>E<sub>max</sub> at t<sub>ST</sub> (model anchor)</span> <output id="Eko"></output></label><input id="Ek" type="range" min="5" max="7" step="0.01" value="6.48"></div>
+  <div class="ctl"><label for="s"><span>Escaped spectrum N ∝ E<sup>−s</sup>, s</span> <output id="so"></output></label><input id="s" type="range" min="1.8" max="2.6" step="0.01" value="2"></div>
+  <div class="ctl"><label for="W">Energy in escaped CRs W <output id="Wo"></output></label><input id="W" type="range" min="49" max="50.7" step="0.01" value="50"></div>
+  <div class="ctl"><label for="mrad"><span>Radiative phase R ∝ t<sup>m</sup></span></label>
+    <select id="mrad"><option value="0.2857" selected>m = 2/7 (pressure-driven)</option><option value="0.25">m = 1/4 (momentum-conserving)</option></select></div>
+  <h2>Cloud and propagation</h2>
+  <div class="ctl"><label for="d">Cloud distance <output id="do"></output></label><input id="d" type="range" min="5" max="300" step="1" value="100"></div>
+  <label class="chk" for="contact"><input id="contact" type="checkbox" checked> When the shock reaches the cloud, release everything below the current maximum energy into it (turbulence damped)</label>
+  <div class="ctl"><label for="D0">D at 10 GeV <output id="D0o"></output></label><input id="D0" type="range" min="26" max="29" step="0.05" value="28"></div>
+  <div class="ctl"><label for="del">D ∝ E^δ, δ <output id="delo"></output></label><input id="del" type="range" min="0.2" max="0.8" step="0.01" value="0.5"></div>
+</aside>
+
+<main class="panels">
+  <section class="panel">
+    <h3>1 · The remnant</h3>
+    <p class="sub">Shock radius to scale with the cloud. Shaded ring: the escape boundary ℓ = κR ahead of the shock. Coloured spheres: protons of one energy after release, radius √(4DΔt); they fade as they spread. The cloud glows when the SNR protons stand out above the sea.</p>
+    <label class="chk" for="spheres"><input id="spheres" type="checkbox" checked> Show escaping proton spheres</label>
+    <canvas id="cv1" aria-label="Drawing of the remnant, its escape boundary and the cloud"></canvas>
+    <div class="readout" id="ro1"></div>
+    <div class="eq" id="eq1"></div>
+  </section>
+  <section class="panel">
+    <h3>2 · Shock radius R(t)</h3>
+    <p class="sub">Free expansion → Sedov–Taylor (m = 2/5) → radiative (m = 2/7 or 1/4).</p>
+    <canvas id="cv2" aria-label="Shock radius versus age"></canvas>
+    <div class="readout" id="ro2"></div>
+    <div class="eq" id="eq2"></div>
+  </section>
+  <section class="panel">
+    <h3>3 · Maximum proton energy</h3>
+    <p class="sub">Age limit and escape limit (Bohm diffusion); the lower one wins. Dashed: the steep law the escape models assume.</p>
+    <canvas id="cv3" aria-label="Maximum energy versus age"></canvas>
+    <div class="readout" id="ro3"></div>
+    <div class="eq" id="eq3"></div>
+  </section>
+  <section class="panel">
+    <h3>4 · Protons at the cloud</h3>
+    <p class="sub">Point source, each energy released at t_esc(E) from the dashed law, N ∝ E⁻ˢ with total energy W, plus the Galactic sea (after Gabici+ 2009).</p>
+    <canvas id="cv4" aria-label="Proton spectrum at the cloud"></canvas>
+    <div class="readout" id="ro4"></div>
+    <div class="eq" id="eq4"></div>
+  </section>
+</main>
+</div>
+
+<p class="foot">Teaching model, order of magnitude only. R(t): smooth join of v₀t (v₀ = √(2E/M)) and Sedov 1.15(Et²/ρ)^1/5, then a smooth join to R ∝ t^m around t_rad ≈ 2.9×10⁴ E₅₁^4/17 n^−9/17 yr. E_age = (3/20) eBu²t/c, E_esc = 3eBκRu/c, both divided by η, with B = B₀(u/5000 km/s)^a. Model law: E_max = E_knee (t/t_ST)^−ν (default E_knee = 3 PeV). Escaped spectrum N ∝ E^−s between 1 GeV and E_knee, normalised to W. Diffusion at the shock: η × Bohm. Cloud: f = N(E)/(π^3/2 R_d³) e^(−d²/R_d²), R_d² = 4D(E)(t − t_esc). Sea: 1 eV cm⁻³ (E/GeV)^−0.75 in E²f. Contact (optional): when R reaches d − 3 pc, protons below the model E_max at that moment are released at the cloud, f = N(E)/(π^3/2 R_d³) with R_d² = (3 pc)² + 4D(t − t_hit). Formulas from the seminar notes; t_rad is the standard Sedov-to-radiative transition time (cf. Blondin et al. 1998, ApJ 500, 342).</p>
+</div>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const pc = 3.086e18, yr = 3.156e7, mp = 1.673e-24, Msun = 1.989e33, e = 4.803e-10, c = 2.998e10, GeV = 1.602e-3;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+function params() {
+  return {
+    E: 1e51 * Math.pow(10, +$('E').value), n: Math.pow(10, +$('n').value), M: +$('M').value * Msun,
+    B0: Math.pow(10, +$('B0').value) * 1e-6, a: +$('Blaw').value, kap: Math.pow(10, +$('kap').value),
+    nu: +$('nu').value, d: +$('d').value * pc, D0: Math.pow(10, +$('D0').value), del: +$('del').value,
+    t: Math.pow(10, +$('age').value), contact: $('contact').checked,
+    eta: Math.pow(10, +$('eta').value), Ek: Math.pow(10, +$('Ek').value), s: +$('s').value, W: Math.pow(10, +$('W').value), mrad: +$('mrad').value
+  };
+}
+const Rcl = 3 * pc; // cloud radius
+function contactTime(p, H) {
+  if (!p.contact) return Infinity;
+  const target = p.d - Rcl; if (H.R(1e5) < target) return Infinity; if (H.R(10) >= target) return 10;
+  let a = 1, b = 5; for (let i = 0; i < 50; i++) { const m = (a + b) / 2; H.R(10 ** m) < target ? a = m : b = m; } return 10 ** b;
+}
+function hydro(p) {
+  const rho = 1.4 * mp * p.n, v0 = Math.sqrt(2 * p.E / p.M);
+  const RST = Math.cbrt(3 * p.M / (4 * Math.PI * rho)), tST = RST / v0 / yr;
+  const trad = 2.9e4 * Math.pow(p.E / 1e51, 4 / 17) * Math.pow(p.n, -9 / 17);
+  const Rs = t => { const ts = t * yr, a = v0 * ts, b = 1.15 * Math.pow(p.E * ts * ts / rho, 0.2); return Math.pow(Math.pow(a, -3) + Math.pow(b, -3), -1 / 3); };
+  const Rrad = Rs(trad);
+  // smooth Sedov -> radiative join (no jump in u at t_rad): blend the two laws like free expansion -> Sedov
+  const Rr = t => Rrad * Math.pow(t / trad, p.mrad), KJ = 20; // KJ = 20: transition over a factor ~2-3 in time around t_rad
+  const R = t => { const a = Rs(t); return a * Math.pow(1 + Math.pow(a / Rr(t), KJ), -1 / KJ); };
+  const u = t => { const h = 1e-3; return (R(t * (1 + h)) - R(t * (1 - h))) / (2 * h * t * yr); };
+  return { R, u, tST, trad, rho, v0, RST };
+}
+function emax(p, H, t) {
+  const u = H.u(t), B = p.B0 * Math.pow(u / 5e8, p.a);
+  const Eage = 0.15 * e * B * u * u * t * yr / c / GeV / p.eta;
+  const Eesc = 3 * e * B * p.kap * H.R(t) * u / c / GeV / p.eta;
+  return { Eage, Eesc, Emax: Math.min(Eage, Eesc), B, u };
+}
+const model = (p, H, t) => t < H.tST ? p.Ek * t / H.tST : p.Ek * Math.pow(t / H.tST, -p.nu);
+const tesc = (p, H, E) => E >= p.Ek ? Infinity : H.tST * Math.pow(E / p.Ek, -1 / p.nu);
+// escaped spectrum N = A E^-s between 1 GeV and E_knee, normalised to total energy W
+const normA = p => { const W = p.W / GeV, x = 2 - p.s; return Math.abs(x) < 1e-6 ? W / Math.log(p.Ek) : W * x / (Math.pow(p.Ek, x) - 1); };
+function cloudSpec(p, H, E, t) {
+  const E2N = normA(p) * Math.pow(E, 2 - p.s); // GeV
+  const te = tesc(p, H, E); let src = 0;
+  if (E >= p.Ek) return { src: 0, sea: Math.pow(E, -0.75) };
+  const th = H.thit;
+  if (te >= th) { // still confined when the shock reached the cloud: released inside the cloud at t_hit
+    if (t > th) { const Rd = Math.sqrt(Rcl * Rcl + 4 * p.D0 * Math.pow(E / 10, p.del) * (t - th) * yr);
+      src = E2N / (Math.pow(Math.PI, 1.5) * Rd * Rd * Rd) * 1e9; }
+  } else if (t > te) { const Rd = Math.sqrt(4 * p.D0 * Math.pow(E / 10, p.del) * (t - te) * yr);
+    src = E2N / (Math.pow(Math.PI, 1.5) * Rd * Rd * Rd) * Math.exp(-((p.d / Rd) ** 2)) * 1e9; }
+  const sea = Math.pow(E, -0.75);
+  return { src, sea };
+}
+
+// ---------- canvas helpers
+function setup(cv) {
+  const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, w: r.width, h: r.height };
+}
+function logPlot(cv, xr, yr, xlab, ylab) {
+  const { ctx, w, h } = setup(cv); const m = { l: 62, r: 14, t: 10, b: 44 };
+  const X = x => m.l + (Math.log10(x) - xr[0]) / (xr[1] - xr[0]) * (w - m.l - m.r);
+  const Y = y => h - m.b - (Math.log10(y) - yr[0]) / (yr[1] - yr[0]) * (h - m.t - m.b);
+  ctx.font = '13px Inter, Arial, sans-serif'; ctx.fillStyle = css('--muted'); ctx.strokeStyle = css('--grid'); ctx.lineWidth = 1;
+  const xs = Math.max(1, Math.ceil((xr[1] - xr[0]) / 8)), ys = Math.max(1, Math.ceil((yr[1] - yr[0]) / 7));
+  for (let k = Math.ceil(xr[0]); k <= xr[1]; k += xs) { const x = X(10 ** k); ctx.beginPath(); ctx.moveTo(x, m.t); ctx.lineTo(x, h - m.b); ctx.stroke(); ctx.textAlign = 'center'; ctx.fillText('10' + sup(k), x, h - m.b + 18); }
+  for (let k = Math.ceil(yr[0]); k <= yr[1]; k += ys) { const y = Y(10 ** k); ctx.beginPath(); ctx.moveTo(m.l, y); ctx.lineTo(w - m.r, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText('10' + sup(k), m.l - 6, y + 4); }
+  ctx.textAlign = 'center'; ctx.fillStyle = css('--ink'); ctx.fillText(xlab, (m.l + w - m.r) / 2, h - 8);
+  ctx.save(); ctx.translate(14, (m.t + h - m.b) / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(ylab, 0, 0); ctx.restore();
+  ctx.save(); ctx.beginPath(); ctx.rect(m.l, m.t, w - m.l - m.r, h - m.t - m.b); ctx.clip();
+  return { ctx, X, Y, m, w, h, done: () => ctx.restore() };
+}
+const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
+const sup = k => String(k).split('').map(ch => SUP[ch]).join('');
+function line(P, xs, f, color, width = 2.5, dash = []) {
+  const { ctx, X, Y } = P; ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash); ctx.beginPath(); let on = false;
+  for (const x of xs) { const y = f(x); if (!(y > 0) || !isFinite(y)) { on = false; continue; } const px = X(x), py = Y(y); on ? ctx.lineTo(px, py) : ctx.moveTo(px, py); on = true; }
+  ctx.stroke(); ctx.setLineDash([]);
+}
+const logspace = (a, b, n) => Array.from({ length: n }, (_, i) => 10 ** (a + (b - a) * i / (n - 1)));
+const fmt = (x, d = 2) => { if (!isFinite(x)) return '∞'; const k = Math.floor(Math.log10(x)); return Math.abs(k) < 4 ? (+x.toPrecision(d)).toString() : (x / 10 ** k).toFixed(1) + '×10' + sup(k); };
+// escaping-proton spheres in panel 1: energy (GeV) and colour, high energy = violet, low = red
+const RINGS = [[1e6, '#7A4BD0'], [1e5, '#2F6FD6'], [1e4, '#139DB3'], [1e3, '#D99A00'], [1e2, '#E0661C'], [10, '#C8324A']];
+const withA = (col, a) => { const m = /^#([0-9a-f]{6})$/i.exec(col); if (!m) return col; const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a.toFixed(3)})`; };
+const fmtE = E => E >= 1e6 ? fmt(E / 1e6) + ' PeV' : E >= 1e3 ? fmt(E / 1e3) + ' TeV' : fmt(E) + ' GeV';
+
+// ---------- draw
+function draw() {
+  const p = params(), H = hydro(p), t = p.t, R = H.R(t), em = emax(p, H, t);
+  H.thit = contactTime(p, H); const Ehit = isFinite(H.thit) ? model(p, H, H.thit) : NaN; const touched = t >= H.thit;
+  $('Eo').textContent = fmt(p.E / 1e51) + '×10⁵¹ erg'; $('no').textContent = fmt(p.n) + ' cm⁻³'; $('Mo').textContent = p.M / Msun + ' M☉';
+  $('B0o').textContent = fmt(p.B0 * 1e6) + ' μG'; $('kapo').textContent = fmt(p.kap); $('nuo').textContent = p.nu.toFixed(2);
+  $('do').textContent = $('d').value + ' pc'; $('D0o').textContent = fmt(p.D0) + ' cm²/s'; $('delo').textContent = p.del.toFixed(2);
+  $('ageLbl').textContent = fmt(t) + ' yr';
+  $('Blawo').textContent = p.a.toFixed(2); $('etao').textContent = fmt(p.eta); $('Eko').textContent = fmtE(p.Ek); $('so').textContent = p.s.toFixed(2); $('Wo').textContent = fmt(p.W / 1e50) + '×10⁵⁰ erg';
+  const phase = t < H.tST ? 'Free expansion' : t < H.trad ? 'Sedov–Taylor' : 'Radiative';
+  $('phaseLbl').textContent = phase;
+
+  // 1: remnant drawing
+  { const { ctx, w, h } = setup($('cv1')); const cx = w * 0.3, cy = h / 2;
+    const scale = Math.min(w * 0.62, h * 0.9) / (p.d / pc + 15); const Rpc = R / pc;
+    const clx = cx + (p.d / pc) * scale, clr = Math.max(6, (Rcl / pc) * scale);
+    // escaping proton spheres, one per energy: radius √(4DΔt) after release (Gabici-style point source);
+    // energies still held when the shock reaches the cloud are released there and spread from the cloud
+    const sph = { at: [], way: [], held: [], flood: [] };
+    if ($('spheres').checked) {
+      ctx.save(); ctx.font = '13px Inter, Arial';
+      RINGS.forEach(([E, col]) => {
+        const te = tesc(p, H, E), Dp = p.D0 * Math.pow(E / 10, p.del), lab = fmtE(E);
+        const tag = `<b style="color:${col};white-space:nowrap">${lab}</b>`;
+        let x0 = cx, rpc, ang = -1.05;
+        if (te >= H.thit) { if (t <= H.thit) { sph.held.push(tag); return; }
+          rpc = Math.sqrt((Rcl / pc) ** 2 + 4 * Dp * (t - H.thit) * yr / pc / pc); x0 = clx; ang = -2.2; sph.flood.push(tag); }
+        else if (t <= te) { sph.held.push(tag); return; }
+        else { const rd = Math.sqrt(4 * Dp * (t - te) * yr) / pc; rpc = Math.max(rd, Rpc * (1 + p.kap));
+          (rd >= p.d / pc - Rcl / pc ? sph.at : sph.way).push(tag); }
+        const r = rpc * scale, dens = Math.min(1, Math.pow(0.8 * (p.d / pc) / rpc, 1.5));
+        ctx.fillStyle = withA(col, 0.03 + 0.12 * dens); ctx.beginPath(); ctx.arc(x0, cy, r, 0, 2 * Math.PI); ctx.fill();
+        ctx.strokeStyle = withA(col, 0.45 + 0.55 * dens); ctx.lineWidth = 1.8; ctx.stroke();
+        const lx = x0 + r * Math.cos(ang), ly = cy + r * Math.sin(ang);
+        if (lx > 4 && lx < w - 60 && ly > 14) { ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.fillText(lab, lx + 4, ly); }
+      });
+      ctx.restore();
+      // cloud glow: how far the SNR protons stand above the sea inside the cloud
+      let ex = 0; for (const E of logspace(0, 6.7, 120)) { const s = cloudSpec(p, H, E, t); ex = Math.max(ex, s.src / s.sea); }
+      const glow = Math.max(0, Math.min(1, Math.log10(1 + ex) / 2.5));
+      if (glow > 0.01) { const g = ctx.createRadialGradient(clx, cy, clr * 0.3, clx, cy, clr * 3);
+        g.addColorStop(0, withA(css('--esc'), 0.7 * glow)); g.addColorStop(1, withA(css('--esc'), 0));
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(clx, cy, clr * 3, 0, 2 * Math.PI); ctx.fill(); }
+    }
+    ctx.fillStyle = css('--esc'); ctx.globalAlpha = 0.18; ctx.beginPath(); ctx.arc(cx, cy, (Rpc * (1 + p.kap)) * scale, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.fillStyle = css('--hi'); ctx.beginPath(); ctx.arc(cx, cy, Rpc * scale, 0, 2 * Math.PI); ctx.fill();
+    ctx.strokeStyle = css('--shock'); ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = css('--cloud'); ctx.globalAlpha = touched ? 1 : 0.75; ctx.beginPath(); ctx.arc(clx, cy, clr, 0, 2 * Math.PI); ctx.fill(); ctx.globalAlpha = 1;
+    if (touched) { ctx.strokeStyle = css('--esc'); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(clx, cy, clr + 6, 0, 2 * Math.PI); ctx.stroke(); }
+    ctx.fillStyle = css('--ink'); ctx.font = '14px Inter, Arial'; ctx.textAlign = 'center'; ctx.fillText(touched ? 'contact: released' : 'cloud', clx, cy + clr + 20);
+    ctx.strokeStyle = css('--muted'); ctx.lineWidth = 1; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(clx - 10, cy); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillText('d = ' + $('d').value + ' pc', (cx + clx) / 2, cy - 10);
+    const bar = 10 * scale; ctx.fillStyle = css('--muted'); ctx.fillRect(16, h - 22, bar, 3); ctx.textAlign = 'left'; ctx.fillText('10 pc', 16, h - 30);
+    $('ro1').innerHTML = `R = <b>${fmt(R / pc)} pc</b> u = <b>${fmt(H.u(t) / 1e5)} km/s</b> B = <b>${fmt(em.B * 1e6)} μG</b>` +
+      ($('spheres').checked ? `<span style="flex-basis:100%">reached the cloud: ${sph.at.join(' ') || '–'} · on the way: ${sph.way.join(' ') || '–'} · held by the shock: ${sph.held.join(' ') || '–'}` + (sph.flood.length ? ` · released inside the cloud: ${sph.flood.join(' ')}` : '') + '</span>' : ''); }
+
+  // 2: R(t)
+  { const P = logPlot($('cv2'), [1, 5], [-1.5, 2], 'age (yr)', 'R (pc)'); const ts = logspace(1, 5, 300);
+    P.ctx.fillStyle = css('--hi'); P.ctx.fillRect(P.X(H.tST), 0, P.X(Math.min(H.trad, 1e5)) - P.X(H.tST), P.h);
+    line(P, ts, x => H.R(x) / pc, css('--shock'), 3);
+    P.ctx.fillStyle = css('--esc'); P.ctx.beginPath(); P.ctx.arc(P.X(t), P.Y(R / pc), 6, 0, 7); P.ctx.fill(); P.done();
+    $('ro2').innerHTML = `t_ST = <b>${fmt(H.tST)} yr</b> t_rad = <b>${fmt(H.trad)} yr</b> m = <b>${(H.u(t) * t * yr / R).toFixed(2)}</b>`; }
+
+  // 3: E_max(t)
+  { const P = logPlot($('cv3'), [1, 5], [0, 7], 'age (yr)', 'proton energy (GeV)'); const ts = logspace(1, 5, 300);
+    line(P, ts, x => emax(p, H, x).Eage, css('--muted'), 1.8, [2, 4]);
+    line(P, ts, x => emax(p, H, x).Eesc, css('--muted'), 1.8, [8, 4]);
+    line(P, ts, x => emax(p, H, x).Emax, css('--shock'), 3.2);
+    line(P, ts, x => model(p, H, x), css('--esc'), 2.2, [10, 6]);
+    P.ctx.strokeStyle = css('--ink'); P.ctx.lineWidth = 1; P.ctx.beginPath(); P.ctx.moveTo(P.X(t), 0); P.ctx.lineTo(P.X(t), P.h); P.ctx.stroke();
+    if (isFinite(H.thit)) { P.ctx.fillStyle = css('--cloud'); P.ctx.beginPath(); P.ctx.arc(P.X(H.thit), P.Y(Ehit), 7, 0, 7); P.ctx.fill();
+      P.ctx.font = '13px Inter, Arial'; const rt = P.X(H.thit) > P.w * 0.6; P.ctx.textAlign = rt ? 'right' : 'left'; P.ctx.fillText('shock reaches cloud', P.X(H.thit) + (rt ? -10 : 10), P.Y(Ehit) - 10); }
+    const { ctx } = P; ctx.font = '13px Inter, Arial'; ctx.textAlign = 'left';
+    [['age limit (dotted)', '--muted'], ['escape limit (dashed)', '--muted'], ['E_max = lower one', '--shock'], ['model law, ν', '--esc']].forEach(([s, col], i) => { ctx.fillStyle = css(col); ctx.fillText(s, P.m.l + 10, P.h - P.m.b - 12 - 17 * (3 - i)); });
+    P.done();
+    $('ro3').innerHTML = `E_max now = <b>${fmtE(em.Emax)}</b> set by <b>${em.Eage < em.Eesc ? 'age' : 'escape'}</b> model law = <b>${fmtE(model(p, H, t))}</b>`; }
+
+  // 4: cloud spectrum
+  { const P = logPlot($('cv4'), [0, 6.7], [-5, 3], 'proton energy (GeV)', 'E²f at cloud (eV cm⁻³)'); const Es = logspace(0, 6.7, 300);
+    line(P, Es, E => cloudSpec(p, H, E, t).sea, css('--sea'), 1.8, [6, 5]);
+    line(P, Es, E => cloudSpec(p, H, E, t).src, css('--esc'), 2, [2, 3]);
+    line(P, Es, E => { const s = cloudSpec(p, H, E, t); return s.src + s.sea; }, css('--cloud'), 3.2);
+    const { ctx } = P; ctx.font = '13px Inter, Arial'; ctx.textAlign = 'right';
+    [['total', '--cloud'], ['from the SNR', '--esc'], ['CR sea', '--sea']].forEach(([s, col], i) => { ctx.fillStyle = css(col); ctx.fillText(s, P.w - P.m.r - 10, P.m.t + 18 + 17 * i); });
+    if (touched) { P.ctx.strokeStyle = css('--cloud'); P.ctx.setLineDash([3, 4]); P.ctx.lineWidth = 1.5; P.ctx.beginPath(); P.ctx.moveTo(P.X(Ehit), 0); P.ctx.lineTo(P.X(Ehit), P.h); P.ctx.stroke(); P.ctx.setLineDash([]);
+      P.ctx.fillStyle = css('--cloud'); P.ctx.textAlign = 'left'; P.ctx.fillText('break: E_max at contact', P.X(Ehit) + 6, P.h - P.m.b - 10); }
+    P.done();
+    let pk = 0, Epk = NaN; for (const E of Es) { const s = cloudSpec(p, H, E, t); if (s.src / s.sea > pk) { pk = s.src / s.sea; Epk = E; } }
+    const Erel = p.Ek * Math.pow(Math.max(t, H.tST) / H.tST, -p.nu);
+    $('ro4').innerHTML = touched
+      ? `shock reached the cloud at <b>${fmt(H.thit)} yr</b> released into it: <b>E &lt; ${fmtE(Ehit)}</b> (γ-ray break ≈ ${fmtE(Ehit / 10)})`
+      : `released so far: <b>E &gt; ${fmtE(Math.min(Erel, p.Ek))}</b> peak excess: <b>${pk > 1 ? fmt(pk) + '× sea at ' + fmtE(Epk) : 'below the sea'}</b>${isFinite(H.thit) ? ` shock reaches cloud at <b>${fmt(H.thit)} yr</b>` : ''}`; }
+  equations(p, H, t, em);
+}
+
+// ---------- live equations (numbers follow the sliders; blue symbols = knobs)
+function equations(p, H, t, em) {
+  const V = x => `<span class="v">${x}</span>`, K = x => `<span class="k">${x}</span>`;
+  const R = H.R(t), ell = p.kap * R;
+  $('eq1').innerHTML =
+    `<i>ℓ</i> = ${K('κ')}<i>R</i> = ${V(fmt(p.kap))} × ${V(fmt(R / pc) + ' pc')} = ${V(fmt(ell / pc) + ' pc')} <span class="c">escape boundary ahead of the shock</span><br>` +
+    `contact when <i>R</i>(<i>t</i>) = <i>d</i> − <i>R</i><sub>cl</sub> = ${V(fmt((p.d - Rcl) / pc) + ' pc')} → <i>t</i><sub>hit</sub> = ${V(isFinite(H.thit) ? fmt(H.thit) + ' yr' : 'not within 10⁵ yr')}`;
+  $('eq2').innerHTML =
+    `<i>v</i><sub>0</sub> = √(2<i>E</i>/<i>M</i>) = ${V(fmt(H.v0 / 1e5) + ' km/s')} · <i>R</i><sub>ST</sub> = (3<i>M</i>/4π<i>ρ</i>)<sup>1/3</sup> = ${V(fmt(H.RST / pc) + ' pc')} · <i>t</i><sub>ST</sub> = <i>R</i><sub>ST</sub>/<i>v</i><sub>0</sub> = ${V(fmt(H.tST) + ' yr')}<br>` +
+    `Sedov: <i>R</i> = 1.15 (<i>E t</i><sup>2</sup>/<i>ρ</i>)<sup>1/5</sup>, <i>u</i> = (2/5) <i>R</i>/<i>t</i> <span class="c">only E, ρ and t matter</span><br>` +
+    `<i>t</i><sub>rad</sub> ≈ 2.9×10<sup>4</sup> <i>E</i><sub>51</sub><sup>4/17</sup> <i>n</i><sup>−9/17</sup> yr = ${V(fmt(H.trad) + ' yr')}, then <i>R</i> ∝ <i>t</i><sup>${K('m')}</sup>, ${K('m')} = ${V(p.mrad < 0.27 ? '1/4' : '2/7')}`;
+  $('eq3').innerHTML =
+    `<i>B</i> = <i>B</i><sub>0</sub> (<i>u</i>/5000 km/s)<sup>${K('a')}</sup> = ${V(fmt(em.B * 1e6) + ' μG')} · <i>D</i> = ${K('η')} <i>r</i><sub>g</sub><i>c</i>/3, ${K('η')} = ${V(fmt(p.eta))}<br>` +
+    `<i>E</i><sub>age</sub> = (3/20) <i>e B u</i><sup>2</sup><i>t</i> / (${K('η')}<i>c</i>) = ${V(fmtE(em.Eage))} <span class="c">acceleration time = age</span><br>` +
+    `<i>E</i><sub>esc</sub> = 3 <i>e B</i> ${K('κ')}<i>R u</i> / (${K('η')}<i>c</i>) = ${V(fmtE(em.Eesc))} <span class="c">precursor D/u = κR</span><br>` +
+    `model: <i>E</i><sub>max</sub> = ${K('E<sub>knee</sub>')} (<i>t</i>/<i>t</i><sub>ST</sub>)<sup>−${K('ν')}</sup> = ${V(fmtE(model(p, H, t)))}`;
+  const E1 = 1e3, te1 = tesc(p, H, E1), D1 = p.D0 * Math.pow(E1 / 10, p.del), Rd1 = t > te1 ? Math.sqrt(4 * D1 * (t - te1) * yr) : 0;
+  $('eq4').innerHTML =
+    `<i>N</i><sub>esc</sub>(<i>E</i>) ∝ <i>E</i><sup>−${K('s')}</sup>, ${K('s')} = ${V(p.s.toFixed(2))}, total ${K('W')} = ${V(fmt(p.W / 1e50) + '×10⁵⁰ erg')} · <i>D</i>(<i>E</i>) = <i>D</i><sub>0</sub>(<i>E</i>/10 GeV)<sup><i>δ</i></sup><br>` +
+    `<i>t</i><sub>esc</sub>(<i>E</i>) = <i>t</i><sub>ST</sub>(<i>E</i>/${K('E<sub>knee</sub>')})<sup>−1/${K('ν')}</sup>; at 1 TeV: ${V(isFinite(te1) ? fmt(te1) + ' yr' : 'never')}, <i>R</i><sub>d</sub> = √(4<i>D</i>(<i>t</i> − <i>t</i><sub>esc</sub>)) = ${V(Rd1 > 0 ? fmt(Rd1 / pc) + ' pc' : 'not yet released')}<br>` +
+    `<i>f</i> = <i>N</i>(<i>E</i>) / (π<sup>3/2</sup><i>R</i><sub>d</sub><sup>3</sup>) · exp(−<i>d</i><sup>2</sup>/<i>R</i><sub>d</sub><sup>2</sup>) <span class="c">arrives once R<sub>d</sub> ≳ d = ${$('d').value} pc; above the peak steeper by 3δ/2</span>`;
+}
+
+// ---------- presets
+const BASE = { E: 0, n: 0, M: 1.4, B0: 2, Blaw: 1.5, kap: -1.4, nu: 2.5, d: 100, D0: 28, del: 0.5, contact: true, eta: 0, Ek: 6.48, s: 2, W: 50, mrad: 0.2857 };
+const PRESETS = {
+  phases: { set: { age: 1 }, play: true, hint: 'Phases: watch R(t) bend at the end of free expansion and again when the remnant turns radiative; the shock speed falls from ~10⁴ to ~10² km/s. A slower shock cannot hold the fastest protons.' },
+  dense: { set: { n: 2, age: 3.6 }, hint: 'Dense gas (n = 100 cm⁻³): the remnant is smaller, slower and radiative after a few thousand years. Remnants next to molecular clouds are usually in this regime, while the escape models assume Sedov. Move density back to 1 to compare.' },
+  model: { set: { age: 4 }, hint: 'Physics vs model: the blue curve is the lower of the age and escape limits with Bohm diffusion and Bell amplification. It falls far more slowly than the dashed law the escape models need (ν ≈ 2.5). Change the field law or κ: no setting reaches the dashed line.' },
+  gabici: { set: { d: 100, age: 3.2 }, play: true, hint: 'Distant cloud (Gabici+ 2009): the SNR bump appears at high energy and slides down as lower energies are released and arrive. Then try D at 10 GeV = 10²⁷ or 10²⁹, or move the cloud: the peak energy measures D·t/d².' },
+  hit: { set: { d: 20, age: 3.8 }, play: true, hint: 'Shock hits the cloud: the shock reaches a cloud 20 pc away after ~2×10⁴ yr. Turbulence is damped and every proton below the maximum energy at that moment (~40 GeV) floods the cloud: a proton break there, a γ-ray break near 4 GeV, as in W44 and IC 443. Move the cloud or change the density: the break energy records when the shock hit the gas.' }
+};
+let playing = false, raf = 0;
+document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
+  const pr = PRESETS[btn.dataset.preset], v = Object.assign({}, BASE, pr.set);
+  for (const [k, val] of Object.entries(v)) { const el = $(k); if (!el) continue; el.type === 'checkbox' ? el.checked = val : el.value = val; }
+  document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+  $('hint').textContent = pr.hint; playing = false; $('play').textContent = 'Play'; cancelAnimationFrame(raf); draw();
+  if (pr.play) $('play').click();
+}));
+
+// ---------- events
+document.querySelectorAll('input, select').forEach(el => el.addEventListener('input', draw));
+$('play').addEventListener('click', () => {
+  playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play';
+  if (playing && +$('age').value >= 4.99) $('age').value = 1;
+  cancelAnimationFrame(raf);
+  let last = null;
+  const step = ts => { if (!playing) return; if (last === null) last = ts; const dt = Math.min((ts - last) / 1000, 0.5); last = ts;
+    const a = +$('age').value + 4 * dt / +$('speed').value; $('age').value = Math.min(a, 5); draw();
+    if (a >= 5) { playing = false; $('play').textContent = 'Play'; return; } raf = requestAnimationFrame(step); };
+  if (playing) raf = requestAnimationFrame(step);
+});
+new ResizeObserver(draw).observe(document.querySelector('.panels'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
+new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+document.fonts && document.fonts.ready.then(draw);
+draw();
+})();
+</script>

@@ -1,0 +1,406 @@
+<title>Proton Break Screening</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a lab-notebook report. Summary strip, then three linked plots, then the check list and the full table with a spectrum inspector. */
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --fg: #141a24; --fg2: #4a5466; --fg3: #7a8496;
+  --rule: #dde2ea; --grid: #e9edf2; --accent: #2f4fb3;
+  --h1: #2a78d6; --h2: #eb6834; --h3: #1baf7a; --other: #8a93a3;
+  --ok: #1f7a4a; --warn: #a86500; --bad: #b3261e;
+  --f-head: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11151c; --panel: #181d26; --fg: #e8ecf2; --fg2: #b3bccb; --fg3: #8590a2;
+  --rule: #2a3240; --grid: #232a36; --accent: #8ea6f0;
+  --h1: #3987e5; --h2: #d95926; --h3: #199e70; --other: #7c8597;
+  --ok: #4cc38a; --warn: #e0a23b; --bad: #f07167; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #11151c; --panel: #181d26; --fg: #e8ecf2; --fg2: #b3bccb; --fg3: #8590a2;
+  --rule: #2a3240; --grid: #232a36; --accent: #8ea6f0;
+  --h1: #3987e5; --h2: #d95926; --h3: #199e70; --other: #7c8597;
+  --ok: #4cc38a; --warn: #e0a23b; --bad: #f07167; color-scheme: dark; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.5 var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 48px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--f-head); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.3rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; max-width: 72ch; color: var(--fg2); }
+.eyebrow { font: 500 0.75rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+header { display: grid; gap: 10px; }
+.mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
+.strip { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--panel); font-size: 0.9rem; color: var(--fg2); }
+.chip b { font: 600 1.05rem var(--f-mono); color: var(--fg); }
+section { display: grid; gap: 12px; }
+.panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 16px; min-width: 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+.plot { overflow-x: auto; }
+svg text { fill: var(--fg2); font: 12px var(--f-body); }
+svg .tick { fill: var(--fg3); font: 11px var(--f-mono); }
+svg .axis { stroke: var(--fg3); stroke-width: 1; }
+svg .grid { stroke: var(--grid); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--fg2); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.sw.hollow { background: transparent !important; border: 2px solid var(--other); width: 9px; height: 9px; }
+.tip { position: fixed; pointer-events: none; z-index: 20; background: var(--panel); color: var(--fg); border: 1px solid var(--rule); border-radius: 8px; padding: 8px 10px; font-size: 0.85rem; box-shadow: 0 6px 20px rgba(0,0,0,.15); max-width: 300px; }
+.tip .mono { font-size: 0.8rem; color: var(--fg2); }
+.checks { display: grid; gap: 8px; }
+.check { display: grid; grid-template-columns: 170px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.check:first-child { border-top: 0; }
+.check ul { margin: 0; padding-left: 18px; color: var(--fg2); }
+.check button { all: unset; cursor: pointer; font-weight: 600; color: var(--accent); }
+.check button:focus-visible, tr:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tierpill { display: inline-block; min-width: 26px; text-align: center; padding: 1px 6px; border-radius: 5px; font: 500 0.75rem var(--f-mono); color: #fff; }
+.statpill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.8rem; border: 1px solid var(--rule); color: var(--fg2); white-space: nowrap; }
+.statpill.measured { border-color: var(--ok); color: var(--ok); }
+.statpill.needs { border-color: var(--warn); color: var(--warn); }
+.tablewrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; align-items: start; }
+@media (max-width: 900px) { .tablewrap { grid-template-columns: minmax(0, 1fr); } .check { grid-template-columns: 1fr; } }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th { font: 600 0.75rem var(--f-head); text-transform: uppercase; letter-spacing: 0.05em; color: var(--fg3); position: sticky; top: 0; background: var(--panel); }
+td.num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr.sel { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+.filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; font-size: 0.9rem; color: var(--fg2); }
+select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--rule); background: var(--panel); color: var(--fg); }
+.inspector { position: sticky; top: env(safe-area-inset-top, 0px); display: grid; gap: 10px; }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 4px 10px; font-size: 0.85rem; }
+.kv dt { color: var(--fg3); } .kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px 24px; font-size: 0.92rem; }
+.defs div { display: grid; grid-template-columns: 34px 1fr; gap: 8px; align-items: start; }
+.foot { font-size: 0.85rem; color: var(--fg3); }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">SNR diffusion · D-017 screening · FL16Y (16 yr) · 11 Dec 2026</div>
+    <h1>Proton Break Screening</h1>
+    <p>We fitted every candidate remnant's Fermi-LAT catalogue spectrum with π⁰-decay emission from a broken proton power law. Each fit tells us whether a break is present, where it sits in proton energy E<sub>p,br</sub>, and how much the spectrum steepens (Δs). Hadronic tiers say how sure we are that the γ-rays come from protons at all.</p>
+    <div class="strip" id="summary"></div>
+  </header>
+
+  <section>
+    <h2>Where the breaks are</h2>
+    <p>Each row is one remnant: thick bar = 68%, thin bar = 95% interval of the proton break, dot = median. Rows marked "+TeV" add published TeV spectra (H.E.S.S., MAGIC, VERITAS, LHAASO, HAWC) and replace the Fermi-only row where the joint fit localises the break and fits well (χ²/ndof &lt; 3).</p>
+    <div class="panel">
+      <div class="legend" id="legend1"></div>
+      <div class="plot" id="forest"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="two">
+      <div class="panel" style="display:grid;gap:8px">
+        <h3>Break versus age</h3>
+        <p style="font-size:.9rem">By default: only localised breaks (Fermi, or Fermi+TeV) in the hadronic and uncertain classes. Hollow points are breaks Fermi detects but cannot place; their median is not a measurement. Dashed: the Suzuki+2022 γ-ray trend × 10, a rough proton conversion.</p>
+        <div class="filters"><label><input type="checkbox" id="showtev"> show breaks that need TeV (hollow)</label><label><input type="checkbox" id="showother"> show excluded remnants (grey)</label></div>
+        <div class="plot" id="age"></div>
+      </div>
+      <div class="panel" style="display:grid;gap:8px">
+        <h3>How sharp is the steepening?</h3>
+        <p style="font-size:.9rem">Δs = s₂ − s₁ for localised breaks, 68% bars (same tier filter as the left plot). Ion–neutral damping predicts exactly Δs = 1; the prior stops at 3.</p>
+        <div class="plot" id="ds"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Could we have seen a break?</h2>
+    <p>For every remnant without a detected break, we injected a break below its observed slope, scaled to its flux and errors, and refitted 100 simulated data sets. Each cell is the fraction in which the break was detected (Δχ² ≥ 4). Dark across the middle means a break there is excluded; pale means the data could not have shown one.</p>
+    <div class="panel" style="display:grid;gap:10px">
+      <div class="filters"><label for="ftpl">Injected break</label><select id="ftpl"><option value="IC443-like">IC 443-like, Δs = 0.8 (conservative)</option><option value="W44-like">W 44-like, Δs = 1.5</option></select><span id="hmleg" class="legend"></span></div>
+      <div class="plot" id="heat"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Check first</h2>
+    <p>Remnants where the fit and the hadronic evidence disagree, or the association is ambiguous. Click a name to open its spectrum below.</p>
+    <div class="panel checks" id="checks"></div>
+  </section>
+
+  <section>
+    <h2>All remnants</h2>
+    <div class="filters">
+      <label for="fstatus">Status</label>
+      <select id="fstatus"><option value="">all</option><option>measured</option><option>needs TeV</option><option>no break</option><option>faint</option><option>no Fermi source</option></select>
+      <label for="ftier">Class</label>
+      <select id="ftier"><option value="">all</option><option value="H">Hadronic sample</option><option value="U">Uncertain (fixable)</option><option value="X">Excluded</option></select>
+      <span id="count" class="mono"></span>
+    </div>
+    <div class="tablewrap">
+      <div class="panel scroll" style="padding:0;max-height:640px;overflow:auto">
+        <table>
+          <thead><tr><th>Remnant</th><th>Tier</th><th>Status</th><th style="text-align:right">E<sub>p,br</sub> [GeV]</th><th style="text-align:right">68%</th><th style="text-align:right">Δs</th><th style="text-align:right">Δχ²</th><th style="text-align:right">Age [kyr]</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <aside class="panel inspector" id="inspector" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section>
+    <h2>Classes and status rules</h2>
+    <div class="panel defs" id="defs"></div>
+  </section>
+
+  <section class="foot">
+    <p><b>Method.</b> FL16Y band fluxes (8 bands, 50 MeV–1 TeV) fitted with naima π⁰ decay (Kafexhiu+2014) from N(E) ∝ (E/E<sub>b</sub>)<sup>−s₁</sup>[1+(E/E<sub>b</sub>)<sup>Δs/0.1</sup>]<sup>−0.1</sup> in total proton energy; emcee, 40 walkers × 15 000 steps. Δχ² compares with no break (Δs = 0). Status: <i>measured</i> if Δχ² ≥ 4 and the 95% range spans &lt; 1.3 dex below 1 TeV; <i>needs TeV</i> if Δχ² ≥ 4 otherwise; <i>no break</i> if Δχ² &lt; 4; <i>faint</i> if fewer than 4 bands have √TS &gt; 2. Validated on W 44 (recovers ~22 GeV) and IC 443. Injection test: s₂ = the observed no-break slope, s₁ = s₂ − Δs, 100 realisations per break energy with the remnant's own relative errors; "excluded" = IC 443-like break detected in ≥ 90% over a contiguous ≥ 0.5 dex; "strong break excluded" = only the W 44-like template (whose s₁ is often harder than shock acceleration gives, so optimistic); "break hinted" = the real data already prefer a break (Δχ² ≥ 4) but too few bands. Leptonic and confused sources are fitted with the same model; their numbers then only describe shape. Tiers follow explicit rules applied to Jiang+2010 Table 2 and Zhou+2023 Table 3 (D-025), grouped into three action classes (D-026), replacing the earlier memory-based tiers; young (&lt; 3 kyr) remnants with strong contact keep their H tier with a flag. Ages: Suzuki+2022 t<sub>b</sub>, otherwise the Manitoba range from the supervisor's table. Decisions D-017–D-020 (proposed).</p>
+  </section>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const TIERC = { H: "--h1", U: "--h2" };
+const TIERNAME = { H: "Hadronic sample", U: "Uncertain (fixable)", X: "Excluded" };
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const col = t => TIERC[t] ? `var(${TIERC[t]})` : "var(--other)";
+const fmt = v => v == null || !isFinite(v) ? "–" : v >= 1000 ? (v / 1000).toPrecision(2) + "k" : v >= 100 ? Math.round(v).toString() : v.toPrecision(2);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NS = "http://www.w3.org/2000/svg";
+let D, selected = null;
+const tip = document.getElementById("tip");
+function showTip(ev, html) { tip.innerHTML = html; tip.hidden = false; const x = Math.min(ev.clientX + 14, innerWidth - 310); tip.style.left = x + "px"; tip.style.top = (ev.clientY + 14) + "px"; }
+function hideTip() { tip.hidden = true; }
+function el(tag, attrs = {}, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+const label = r => r.name ? `${r.name}` : r.green;
+
+function logAxis(lo, hi, a, b) { const L = Math.log10(lo), H = Math.log10(hi); return v => a + (Math.log10(v) - L) / (H - L) * (b - a); }
+function decades(lo, hi) { const o = []; for (let e = Math.ceil(Math.log10(lo) - 1e-9); e <= Math.floor(Math.log10(hi) + 1e-9); e++) o.push(10 ** e); return o; }
+const decLabel = v => v >= 1e3 ? `10${String(Math.log10(v)).replace(/./g, c => "⁰¹²³⁴⁵⁶⁷⁸⁹"[c] ?? c)}` : String(v);
+
+function tipFor(r, which) {
+  const f = which === "tev" ? r.tev : r;
+  const age = r.age ? `${r.age.t} kyr` : "–";
+  return `<b>${esc(label(r))}</b> <span class="mono">${esc(r.green)}</span><br>${esc(TIERNAME[r.tier])} · ${which === "tev" ? "Fermi+TeV" : esc(r.status)}<br>
+  <span class="mono">E<sub>p,br</sub> ${fmt(f.Eb_med)} GeV (68% ${fmt(f.Eb_p16)}–${fmt(f.Eb_p84)})<br>Δs ${f.ds_med?.toFixed(2)} · Δχ² ${Number(f.dchi2_break).toFixed(1)} · age ${age}</span>`;
+}
+
+function summary() {
+  const c = {}; D.rows.forEach(r => c[r.status] = (c[r.status] || 0) + 1);
+  const hadr = D.rows.filter(r => r.tier === "H").length;
+  const s = document.getElementById("summary");
+  const ex = D.rows.filter(r => r.inj && r.inj.cls === "break excluded").length;
+  s.innerHTML = [["remnants", D.rows.length], ["measured", c["measured"] || 0], ["need TeV", c["needs TeV"] || 0], ["no break", c["no break"] || 0], ["break excluded", ex], ["faint", c["faint"] || 0], ["hadronic sample", hadr], ["to check", D.rows.filter(r => r.check.length).length]]
+    .map(([k, v]) => `<span class="chip"><b>${v}</b>${k}</span>`).join("");
+  document.getElementById("legend1").innerHTML = ["H", "U", "X"].map(t => `<span><i class="sw" style="background:${col(t)}"></i>${TIERNAME[t]}</span>`).join("");
+}
+
+function forest() {
+  const rows = [];
+  const groups = [["measured", "Break measured with Fermi alone"], ["tev", "Break measured with Fermi + TeV"], ["needs TeV", "Break present, needs TeV to localise"], ["faint", "Faint, but a strong break preference (Δχ² ≥ 9)"]];
+  for (const [g, title] of groups) {
+    let sel;
+    if (g === "tev") sel = D.rows.filter(r => r.tev && r.tev.measured).map(r => ({ r, f: r.tev, tev: true }));
+    else if (g === "faint") sel = D.rows.filter(r => r.status === "faint" && r.dchi2_break >= 9).map(r => ({ r, f: r }));
+    else sel = D.rows.filter(r => r.status === g && !(r.tev && r.tev.measured)).map(r => ({ r, f: r }));
+    if (!sel.length) continue;
+    sel.sort((a, b) => a.f.Eb_med - b.f.Eb_med);
+    rows.push({ head: title }); sel.forEach(s => rows.push(s));
+  }
+  const W = 1100, rh = 22, top = 34, left = 210, right = 24, H = top + rows.length * rh + 20;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Proton break energies with 68 and 95 percent intervals" });
+  const x = logAxis(1, 1e5, left, W - right);
+  for (const v of decades(1, 1e5)) { el("line", { x1: x(v), x2: x(v), y1: top - 6, y2: H - 16, class: "grid" }, svg); const t = el("text", { x: x(v), y: top - 12, "text-anchor": "middle", class: "tick" }, svg); t.textContent = v >= 1e3 ? decLabel(v) : v; }
+  const tl = el("text", { x: W - right, y: H - 2, "text-anchor": "end" }, svg); tl.textContent = "proton break energy E_p,br [GeV]";
+  rows.forEach((row, i) => {
+    const y = top + i * rh + rh / 2;
+    if (row.head) { const t = el("text", { x: 0, y: y + 4, style: "font-weight:600;fill:var(--fg)" }, svg); t.textContent = row.head; return; }
+    const { r, f, tev } = row; const c = col(r.tier);
+    const g = el("g", { tabindex: 0, style: "cursor:pointer" }, svg);
+    el("rect", { x: 0, y: y - rh / 2, width: W, height: rh, fill: "transparent" }, g);
+    const t = el("text", { x: left - 10, y: y + 4, "text-anchor": "end" }, g); t.textContent = label(r) + (tev ? "  +TeV" : "");
+    const a = Math.max(f.Eb_p2_5, 1), b = Math.min(f.Eb_p97_5, 1e5);
+    el("line", { x1: x(a), x2: x(b), y1: y, y2: y, stroke: c, "stroke-width": 1.5, "stroke-linecap": "round" }, g);
+    el("line", { x1: x(Math.max(f.Eb_p16, 1)), x2: x(Math.min(f.Eb_p84, 1e5)), y1: y, y2: y, stroke: c, "stroke-width": 6, "stroke-linecap": "round" }, g);
+    el("circle", { cx: x(f.Eb_med), cy: y, r: 5, fill: TIERC[r.tier] ? "var(--panel)" : "var(--panel)", stroke: c, "stroke-width": 2.5 }, g);
+    g.addEventListener("mousemove", e => showTip(e, tipFor(r, tev ? "tev" : "")));
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => select(r.green, true));
+    g.addEventListener("keydown", e => { if (e.key === "Enter") select(r.green, true); });
+  });
+  document.getElementById("forest").replaceChildren(svg);
+}
+
+function scatter(id, opts) {
+  const W = 540, H = 380, l = 58, rgt = 16, t = 16, bt = 46;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: "max-width:100%;height:auto", role: "img", "aria-label": opts.aria });
+  const x = opts.xlog ? logAxis(opts.x0, opts.x1, l, W - rgt) : (v => l + (v - opts.x0) / (opts.x1 - opts.x0) * (W - rgt - l));
+  const y = opts.ylog ? logAxis(opts.y0, opts.y1, H - bt, t) : (v => H - bt - (v - opts.y0) / (opts.y1 - opts.y0) * (H - bt - t));
+  const xt = opts.xlog ? decades(opts.x0, opts.x1) : opts.xticks, yt = opts.ylog ? decades(opts.y0, opts.y1) : opts.yticks;
+  xt.forEach(v => { el("line", { x1: x(v), x2: x(v), y1: t, y2: H - bt, class: "grid" }, svg); const tx = el("text", { x: x(v), y: H - bt + 16, "text-anchor": "middle", class: "tick" }, svg); tx.textContent = opts.xlog && v >= 1e3 ? decLabel(v) : v; });
+  yt.forEach(v => { el("line", { x1: l, x2: W - rgt, y1: y(v), y2: y(v), class: "grid" }, svg); const tx = el("text", { x: l - 6, y: y(v) + 4, "text-anchor": "end", class: "tick" }, svg); tx.textContent = opts.ylog && v >= 1e3 ? decLabel(v) : v; });
+  el("line", { x1: l, x2: W - rgt, y1: H - bt, y2: H - bt, class: "axis" }, svg); el("line", { x1: l, x2: l, y1: t, y2: H - bt, class: "axis" }, svg);
+  const xl = el("text", { x: (l + W - rgt) / 2, y: H - 8, "text-anchor": "middle" }, svg); xl.textContent = opts.xlabel;
+  const yl = el("text", { x: 14, y: (t + H - bt) / 2, "text-anchor": "middle", transform: `rotate(-90 14 ${(t + H - bt) / 2})` }, svg); yl.textContent = opts.ylabel;
+  if (opts.extra) opts.extra(svg, x, y, { l, W, rgt, t, H, bt });
+  const clipX = v => Math.min(Math.max(v, opts.x0), opts.x1), clipY = v => Math.min(Math.max(v, opts.y0), opts.y1);
+  opts.points.forEach(p => {
+    const c = col(p.r.tier); const g = el("g", { tabindex: 0, style: "cursor:pointer" }, svg);
+    if (p.xe) el("line", { x1: x(clipX(p.xe[0])), x2: x(clipX(p.xe[1])), y1: y(p.y), y2: y(p.y), stroke: c, "stroke-width": 1.5, opacity: p.hollow ? .55 : 1 }, g);
+    if (p.ye) el("line", { x1: x(p.x), x2: x(p.x), y1: y(clipY(p.ye[0])), y2: y(clipY(p.ye[1])), stroke: c, "stroke-width": 1.5, opacity: p.hollow ? .55 : 1 }, g);
+    el("circle", { cx: x(p.x), cy: y(clipY(p.y)), r: 5.5, fill: p.hollow ? "var(--panel)" : c, stroke: p.hollow ? c : "var(--panel)", "stroke-width": 2 }, g);
+    el("circle", { cx: x(p.x), cy: y(clipY(p.y)), r: 12, fill: "transparent" }, g);
+    if (p.lab) { const tx = el("text", { x: x(p.x) + 8, y: y(clipY(p.y)) - 7, style: "font-size:11px" }, g); tx.textContent = p.lab; }
+    g.addEventListener("mousemove", e => showTip(e, tipFor(p.r, p.tev ? "tev" : "")));
+    g.addEventListener("mouseleave", hideTip);
+    g.addEventListener("click", () => select(p.r.green, true));
+  });
+  document.getElementById(id).replaceChildren(svg);
+}
+
+function plots() {
+  const showTeV = document.getElementById("showtev").checked, showOther = document.getElementById("showother").checked;
+  const loc = [];
+  D.rows.forEach(r => {
+    if (!showOther && !TIERC[r.tier]) return;
+    if (/pulsar/.test(r.cls_reason || "")) return;   // own Fermi source is a pulsar: the "break" is the pulsar cutoff (D-027)
+    if (r.tev && r.tev.measured) loc.push({ r, f: r.tev, tev: true, hollow: false });
+    else if (r.status === "measured") loc.push({ r, f: r, hollow: false });
+    else if (r.status === "needs TeV" && showTeV) loc.push({ r, f: r, hollow: true });
+  });
+  const hadronicLabel = p => p.r.tier !== "X" && !p.hollow ? label(p.r) : null;
+  scatter("age", {
+    aria: "Proton break energy versus remnant age", xlog: true, ylog: true, x0: 0.1, x1: 300, y0: 1, y1: 1e5,
+    xlabel: "age [kyr]", ylabel: "E_p,br [GeV]",
+    points: loc.filter(p => p.r.age).map(p => ({ r: p.r, tev: p.tev, hollow: p.hollow, x: p.r.age.t, y: p.f.Eb_med, ye: [p.f.Eb_p16, p.f.Eb_p84], xe: p.r.age.lo && p.r.age.hi ? [p.r.age.lo, p.r.age.hi] : null, lab: hadronicLabel(p) })),
+    extra: (svg, x, y) => {
+      const T = D.suzuki_trend, f = t => 10 * T.A_GeV * t ** T.slope, pts = [];
+      for (let lt = -1; lt <= Math.log10(300) + 1e-9; lt += 0.05) { const t = 10 ** lt, v = f(t); if (v >= 1 && v <= 1e5) pts.push(`${x(t)},${y(v)}`); }
+      el("polyline", { points: pts.join(" "), fill: "none", stroke: "var(--fg3)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+      const tx = el("text", { x: x(0.13), y: y(f(0.13)) - 8, style: "font-size:11px;fill:var(--fg3)" }, svg); tx.textContent = "Suzuki+2022 × 10";
+    }
+  });
+  scatter("ds", {
+    aria: "Index change versus proton break energy", xlog: true, ylog: false, x0: 1, x1: 1e4, y0: 0, y1: 3, yticks: [0, 0.5, 1, 1.5, 2, 2.5, 3],
+    xlabel: "E_p,br [GeV]", ylabel: "Δs = s₂ − s₁",
+    points: loc.filter(p => !p.hollow).map(p => ({ r: p.r, tev: p.tev, x: p.f.Eb_med, y: p.f.ds_med, xe: [p.f.Eb_p16, p.f.Eb_p84], ye: [p.f.ds_p16, p.f.ds_p84], lab: label(p.r) })),
+    extra: (svg, x, y, g) => {
+      el("line", { x1: g.l, x2: g.W - g.rgt, y1: y(1), y2: y(1), stroke: "var(--fg3)", "stroke-width": 1.5, "stroke-dasharray": "5 4" }, svg);
+      const tx = el("text", { x: g.W - g.rgt - 4, y: y(1) - 6, "text-anchor": "end", style: "font-size:11px;fill:var(--fg3)" }, svg); tx.textContent = "Δs = 1 (ion–neutral damping)";
+    }
+  });
+}
+
+const CLS = { "break excluded": "excluded", "strong break excluded": "strong break excluded", "weakly limited": "weakly limited", "undetectable": "undetectable", "break hinted": "break hinted (faint)" };
+function heat() {
+  const tpl = document.getElementById("ftpl").value;
+  const order = ["break excluded", "strong break excluded", "weakly limited", "undetectable", "break hinted"];
+  const rows = D.rows.filter(r => r.inj).sort((a, b) => order.indexOf(a.inj.cls) - order.indexOf(b.inj.cls) || "HUX".indexOf(a.tier) - "HUX".indexOf(b.tier));
+  const grid = rows[0].inj.grid, cw = 52, rh = 22, left = 200, top = 34, right = 190;
+  const W = left + grid.length * cw + right, H = top + rows.length * rh + 26;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": "Detection probability of injected breaks" });
+  grid.forEach((E, j) => { const t = el("text", { x: left + j * cw + cw / 2, y: top - 10, "text-anchor": "middle", class: "tick" }, svg); t.textContent = E >= 1000 ? "1k" : E; });
+  const xl = el("text", { x: left + grid.length * cw / 2, y: H - 4, "text-anchor": "middle" }, svg); xl.textContent = "injected proton break E_p,br [GeV]";
+  rows.forEach((r, i) => {
+    const y = top + i * rh;
+    const g = el("g", { tabindex: 0, style: "cursor:pointer" }, svg);
+    const t = el("text", { x: left - 10, y: y + rh / 2 + 4, "text-anchor": "end" }, g); t.textContent = label(r);
+    el("rect", { x: left - 196, y: y + 5, width: 8, height: 12, rx: 2, fill: col(r.tier) }, g);
+    r.inj.pdet[tpl].forEach((p, j) => {
+      const c = el("rect", { x: left + j * cw + 1, y: y + 1, width: cw - 2, height: rh - 2, rx: 3, fill: `color-mix(in srgb, var(--accent) ${Math.round(p * 100)}%, var(--panel))`, stroke: "var(--rule)", "stroke-width": .5 }, g);
+      c.addEventListener("mousemove", e => showTip(e, `<b>${esc(label(r))}</b> · ${tpl}<br><span class="mono">E<sub>p,br</sub> = ${grid[j]} GeV: detected in ${Math.round(p * 100)}% of 100</span>`));
+      c.addEventListener("mouseleave", hideTip);
+    });
+    const ct = el("text", { x: left + grid.length * cw + 12, y: y + rh / 2 + 4, style: "fill:var(--fg)" }, g); ct.textContent = CLS[r.inj.cls];
+    g.addEventListener("click", () => select(r.green, true));
+  });
+  document.getElementById("heat").replaceChildren(svg);
+  document.getElementById("hmleg").innerHTML = [0, 0.5, 0.9, 1].map(p => `<span><i class="sw" style="border-radius:3px;background:color-mix(in srgb, var(--accent) ${p * 100}%, var(--panel));border:1px solid var(--rule)"></i>${p * 100}%</span>`).join("");
+}
+
+function checks() {
+  const box = document.getElementById("checks");
+  const rows = D.rows.filter(r => r.check.length).sort((a, b) => "HUX".indexOf(a.tier) - "HUX".indexOf(b.tier));
+  box.innerHTML = rows.map(r => `<div class="check"><div><button data-g="${esc(r.green)}">${esc(label(r))}</button><br><span class="mono" style="font-size:.8rem;color:var(--fg3)">${esc(r.green)} · ${r.tier} · ${esc(r.status)}</span></div><ul>${r.check.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`).join("");
+  box.querySelectorAll("button").forEach(b => b.addEventListener("click", () => select(b.dataset.g, true)));
+}
+
+function table() {
+  const fs = document.getElementById("fstatus").value, ft = document.getElementById("ftier").value;
+  const order = { measured: 0, "needs TeV": 1, "no break": 2, faint: 3, "no Fermi source": 4 };
+  const rows = D.rows.filter(r => (!fs || r.status === fs) && (!ft || r.tier === ft))
+    .sort((a, b) => order[a.status] - order[b.status] || "HUX".indexOf(a.tier) - "HUX".indexOf(b.tier) || (a.Eb_med || 1e9) - (b.Eb_med || 1e9));
+  document.getElementById("count").textContent = `${rows.length} shown`;
+  const loc = r => ["measured", "needs TeV"].includes(r.status) || (r.status === "faint" && r.dchi2_break >= 9);
+  document.getElementById("tbody").innerHTML = rows.map(r => {
+    const f = r.tev && r.tev.measured ? r.tev : r;
+    const pill = `<span class="tierpill" style="background:${col(r.tier)}">${r.tier}</span>`;
+    const st = `<span class="statpill ${r.status === "measured" ? "measured" : r.status === "needs TeV" ? "needs" : ""}">${esc(r.status)}${r.tev && r.tev.measured ? " → +TeV" : ""}${r.inj ? " · " + esc(CLS[r.inj.cls]) : ""}</span>`;
+    const show = loc(r) || (r.tev && r.tev.measured);
+    return `<tr tabindex="0" data-g="${esc(r.green)}" class="${selected === r.green ? "sel" : ""}"><td><b>${esc(label(r))}</b> <span class="mono" style="color:var(--fg3);font-size:.78rem">${esc(r.green)}</span></td><td>${pill}</td><td>${st}</td>
+      <td class="num">${show ? fmt(f.Eb_med) : "–"}</td><td class="num">${show ? fmt(f.Eb_p16) + "–" + fmt(f.Eb_p84) : "–"}</td><td class="num">${show ? f.ds_med.toFixed(2) : "–"}</td><td class="num">${r.dchi2_break != null ? Number(f.dchi2_break ?? r.dchi2_break).toFixed(1) : "–"}</td><td class="num">${r.age ? r.age.t : "–"}</td></tr>`;
+  }).join("");
+  document.querySelectorAll("#tbody tr").forEach(tr => { tr.addEventListener("click", () => select(tr.dataset.g)); tr.addEventListener("keydown", e => { if (e.key === "Enter") select(tr.dataset.g); }); });
+}
+
+function sed(r) {
+  const W = 340, H = 240, l = 50, rgt = 10, t = 10, bt = 36;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", style: "max-width:100%;height:auto", role: "img", "aria-label": `Gamma-ray spectrum of ${label(r)}` });
+  if (!r.bands) return svg;
+  const b = r.bands, E = D.bands.lo.map((lo, i) => Math.sqrt(lo * D.bands.hi[i]));
+  const ys = b.nufnu.filter((v, i) => !b.ul[i] && v > 0); const ymax = Math.max(...ys) * 4, ymin = Math.min(...ys) / 20;
+  const x = logAxis(0.04, 1500, l, W - rgt), y = logAxis(ymin, ymax, H - bt, t);
+  decades(0.1, 1000).forEach(v => { el("line", { x1: x(v), x2: x(v), y1: t, y2: H - bt, class: "grid" }, svg); const tx = el("text", { x: x(v), y: H - bt + 14, "text-anchor": "middle", class: "tick" }, svg); tx.textContent = v; });
+  decades(ymin, ymax).forEach(v => { el("line", { x1: l, x2: W - rgt, y1: y(v), y2: y(v), class: "grid" }, svg); const tx = el("text", { x: l - 4, y: y(v) + 4, "text-anchor": "end", class: "tick", style: "font-size:9px" }, svg); tx.textContent = `1e${Math.log10(v)}`; });
+  const xl = el("text", { x: (l + W) / 2, y: H - 4, "text-anchor": "middle", style: "font-size:11px" }, svg); xl.textContent = "E_γ [GeV]   ·   E² dN/dE [erg cm⁻² s⁻¹]";
+  if (r.model_sed) {
+    const pts = D.EG.map((e, i) => [e, r.model_sed[i]]).filter(([e, v]) => e >= 0.04 && e <= 1500 && v > ymin && v < ymax).map(([e, v]) => `${x(e)},${y(v)}`);
+    el("polyline", { points: pts.join(" "), fill: "none", stroke: col(r.tier), "stroke-width": 2 }, svg);
+  }
+  const sys = [0.1, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.1];
+  E.forEach((e, i) => {
+    const v = b.nufnu[i]; if (!(v > 0)) return;
+    if (b.ul[i]) { const u = (b.F[i] + 2 * b.hi[i]) / b.F[i] * v; if (u < ymax && u > ymin) { el("path", { d: `M${x(e) - 5},${y(u)} h10 l-5,8 z`, fill: "var(--fg2)" }, svg); } return; }
+    const rl = Math.min(Math.hypot(b.lo[i] / b.F[i], sys[i]), 0.95), rh = Math.hypot(b.hi[i] / b.F[i], sys[i]);
+    el("line", { x1: x(D.bands.lo[i]), x2: x(D.bands.hi[i]), y1: y(v), y2: y(v), stroke: "var(--fg2)", "stroke-width": 1.2 }, svg);
+    el("line", { x1: x(e), x2: x(e), y1: y(v * (1 - rl)), y2: y(v * (1 + rh)), stroke: "var(--fg2)", "stroke-width": 1.2 }, svg);
+    el("circle", { cx: x(e), cy: y(v), r: 3.5, fill: "var(--fg)" }, svg);
+  });
+  return svg;
+}
+
+function select(g, scroll) {
+  selected = g; const r = D.rows.find(z => z.green === g); if (!r) return;
+  const box = document.getElementById("inspector");
+  const ev = r.evidence;
+  box.innerHTML = `<div><div class="eyebrow">${esc(r.green)} · ${esc(r.fermi || "no Fermi source")}</div><h3 style="font-size:1.2rem">${esc(label(r))}</h3></div><div id="sedbox"></div>
+  <dl class="kv"><dt>Class</dt><dd><span class="tierpill" style="background:${col(r.tier)}">${r.tier}</span> ${esc(TIERNAME[r.tier])} · detail ${esc(r.tier_detail)}: ${esc(r.cls_reason)}</dd>
+  <dt>Status</dt><dd>${esc(r.status)}${r.converged === false ? " (MCMC not converged)" : ""}</dd>
+  ${r.Eb_med ? `<dt>Fermi only</dt><dd class="mono">E<sub>p,br</sub> ${fmt(r.Eb_med)} (95% ${fmt(r.Eb_p2_5)}–${fmt(r.Eb_p97_5)}) GeV · Δs ${r.ds_med.toFixed(2)} · Δχ² ${Number(r.dchi2_break).toFixed(1)} · χ² ${r.chi2}/4</dd>` : ""}
+  ${r.tev ? `<dt>Fermi + TeV</dt><dd class="mono">E<sub>p,br</sub> ${fmt(r.tev.Eb_med)} (68% ${fmt(r.tev.Eb_p16)}–${fmt(r.tev.Eb_p84)}) GeV · Δs ${r.tev.ds_med.toFixed(2)}</dd>` : ""}
+  ${r.inj ? `<dt>Injection test</dt><dd>${esc(CLS[r.inj.cls])}${r.inj.ic90 ? ` · IC 443-like break excluded for ${r.inj.ic90[0]}–${r.inj.ic90[1]} GeV` : r.inj.w44_90 ? ` · W 44-like break excluded for ${r.inj.w44_90[0]}–${r.inj.w44_90[1]} GeV` : ""} (observed slope ${r.inj.s_obs.toFixed(2)})</dd>` : ""}
+  <dt>Age</dt><dd>${r.age ? `${r.age.t} kyr${r.age.lo ? ` (${r.age.lo}–${r.age.hi})` : ""} · ${esc(r.age.src)}` : "not collected"}</dd>
+  <dt>OH maser</dt><dd>${esc(ev.maser || "–")}</dd><dt>Cloud contact</dt><dd>${esc(ev.mc || "–")}</dd><dt>Pion bump</dt><dd>${esc(ev.pion || "–")}</dd>
+  <dt>Confusion</dt><dd>${esc(ev.confusion || r.psr_pwn || "–")}</dd><dt>Evidence from</dt><dd>${esc(ev.source)}${r.verify_evidence ? ' · <b style="color:var(--warn)">verify</b>' : ""}</dd>
+  ${ev.note ? `<dt>Note</dt><dd>${esc(ev.note)}</dd>` : ""}<dt>In sample via</dt><dd>${esc(r.why)}</dd></dl>
+  ${r.check.length ? `<div><b style="font-size:.85rem">Check</b><ul style="margin:4px 0 0;padding-left:18px;font-size:.85rem;color:var(--fg2)">${r.check.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}`;
+  document.getElementById("sedbox").replaceChildren(sed(r));
+  table();
+  if (scroll) box.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+}
+
+function defs() {
+  const T = [["H", "Hadronic sample: strong cloud contact (OH 1720 MHz maser, broadened molecular lines, or a morphological match plus a shock tracer; Jiang+2010, Zhou+2023). Used for the break → diffusion analysis. A detected pion bump (W 44, IC 443, W 49B, W 51C) is a flag, not a separate class."],
+    ["U", "Uncertain, fixable: contact only probable, or a pulsar/PWN/Galactic-centre overlap. Each has one concrete check that can move it into the hadronic sample (see its reason)."],
+    ["X", "Excluded: no cloud-contact evidence, or a young remnant whose feature is an acceleration cutoff. Not used for transport."]];
+  document.getElementById("defs").innerHTML = T.map(([t, d]) => `<div><span class="tierpill" style="background:${col(t)}">${t}</span><span>${d}</span></div>`).join("");
+}
+
+fetch("data.json").then(r => r.json()).then(d => {
+  D = d; summary(); forest(); plots(); heat(); checks(); defs(); table();
+  ["fstatus", "ftier"].forEach(id => document.getElementById(id).addEventListener("change", table));
+  document.getElementById("ftpl").addEventListener("change", heat);
+  ["showtev", "showother"].forEach(id => document.getElementById(id).addEventListener("change", plots));
+  select((D.rows.find(r => r.name === "W 44") || D.rows[0]).green);
+}).catch(e => { document.getElementById("forest").textContent = "Could not load data.json: " + e; });
+</script>
