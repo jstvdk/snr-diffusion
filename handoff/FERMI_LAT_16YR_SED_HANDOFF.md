@@ -35,6 +35,8 @@ The project constrains cosmic-ray diffusion around hadronic SNRs from **breaks**
    - changing the target list;
    - discovering that a [fixed] choice cannot work.
 
+   **While the user is away (§11) you cannot wait for an answer.** Append the question to `QUESTIONS.md` (with UTC time, context and your recommended option), do not act on it, and continue with every part of the work that does not depend on it. Never take a forbidden action because nobody replied.
+
 ## 3. What the user gives you (copy these next to this file)
 
 | File | What | sha256 |
@@ -228,3 +230,65 @@ Write a short `out/REPORT.md` (one page) covering:
 - the total CPU time.
 
 Then stop. The main agent will do the break fitting.
+
+---
+
+## 11. Unattended operation (the user is away for about a week)
+
+The user will be away from the machine for roughly a week and can only look in from a phone (Claude Remote Control; no SSH). Everything below exists to make the run survive crashes, reboots, a dead Claude session and a full disk. **The long computation must not depend on this Claude session being alive.** Your session is for setup, validation and rescue. The batch is a system service.
+
+### 11.1 Phases
+
+| Phase | Who | What |
+|---|---|---|
+| A. Setup | you, with the user present | environment, downloads, manifest, preflight checks (§11.2), scripts (§11.3) |
+| B. Validation | you, with the user present if possible | priority 1 (W 44, IC 443) and the §7 pass criteria |
+| C. Batch | the systemd service | priority 2 and 3, no human, no Claude |
+| D. Wrap-up | you | collect results, `REPORT.md`, tarball, sha256 |
+
+Do not start phase C until the user has said the validation result is accepted. If the user has already left and the validation passes the §7 criteria cleanly, record it in `DECISIONS.md` as `PROPOSED: validation passed, batch started` and start the batch only if `AUTO_START_AFTER_VALIDATION=1` is set in `config/run.env` by the user. Otherwise wait and write the request to `QUESTIONS.md` and send the alert.
+
+### 11.2 Preflight checks (phase A; write the results to `PROGRESS.md`)
+
+1. **Disk.** `df -h` on the data and output partitions. Require ≥ 1 TB free after the photon download. Set `MIN_FREE_GB` (default 200) in `config/run.env`.
+2. **RAM and cores.** Measure peak RSS of one target (use the IC 443 validation run) and set `N_WORKERS = min(cores/2, floor((RAM_GB − 8) / peak_rss_GB))`. Record the numbers and the formula.
+3. **Sleep.** Check whether sleep, suspend, hibernate, screen lock or auto-logout can act. Fixing it needs root: **ask the user** (it is a system change). The command is `sudo systemctl mask sleep.target suspend.target hibernate.target hybrid-sleep.target`.
+4. **Network.** Test outbound HTTPS to the FSSC/HEASARC hosts and to `api.anthropic.com`.
+5. **Linger.** Check `loginctl show-user $USER -p Linger`. If `no`, ask the user to run `loginctl enable-linger $USER` (or do it if that needs no root).
+6. **Clock and time zone.** Log `timedatectl`. All logs use UTC.
+7. **Scheduled maintenance.** Ask the user whether the machine reboots for patching. The service in §11.3 handles a reboot, but record the answer.
+8. **Remote Control.** Check that `claude remote-control` or `/remote-control` is accepted on this machine (it may refuse headless Linux, Docker or SSH). Record the result. If refused, tell the user immediately.
+
+### 11.3 Scripts to write (all in `scripts/`, all logged in `PROGRESS.md`)
+
+- **`run_all.sh`.** Reads `targets.csv` in priority order and runs each target in its own process with `nice -n 10` and a timeout (`TARGET_TIMEOUT_H`, default 12). Skip a target if `out/<green_name>/DONE` exists. On failure or timeout write `out/<green_name>/FAILED` (with the reason and the last 50 log lines) and continue. One bad target never stops the others. It uses a lock file (`flock`) so two copies cannot run at once.
+- **Validation gate.** Before priority 2 the script checks `out/VALIDATION_OK`. That file is written only by the validation script when the §7 criteria are met and by the user's go-ahead. If `out/VALIDATION_FAILED` exists, stop and alert.
+- **Resumable downloads.** `wget -c` or `aria2c -c` with retries and a manifest verification step (size, checksum if provided, FITS open test). `run_all.sh` re-verifies the manifest at start and re-downloads only bad files.
+- **Disk guard.** Before each target, require `MIN_FREE_GB` free. If below, pause (sleep and re-check every 10 min), alert once, and resume when space returns.
+- **Cleanup.** After a target's `DONE`, delete that target's intermediates (counts cubes, exposure maps, model cubes) under `work/<green_name>/` only. Keep what §8 lists. Never delete anything in `data/`, and never delete anything outside `work/<green_name>/`. Any other deletion over 1 GB goes to `QUESTIONS.md`.
+- **`watch_status.sh`.** Every 15 minutes write `out/STATUS.md` (overwrite): UTC time, targets done / running / failed / pending, each running target and its elapsed time, load average, free disk, free RAM, last log line of each running target, and whether `VALIDATION_OK` exists. It is the one-glance health check from a phone.
+- **Stall detection.** If no target's `log.txt` has changed for `STALL_H` hours (default 6) while targets are pending, write `out/ALERT_STALL`.
+- **Alerts (`scripts/alert.sh`).** Reads `ALERT_METHOD` from `config/run.env`: `none` (the default; alerts exist only as `out/ALERTS.md`), `mail` (local `mail` or `sendmail` to `ALERT_EMAIL`), or `ntfy` (an external service; the message is sent over the internet, so the alert text must be generic: no target names, no project details, only "state, count, time"). Alert on: `VALIDATION_FAILED`, stall, disk low, more than 5 consecutive failed targets, service restarted, and completion. Always append to `out/ALERTS.md` as well.
+- **systemd user units** (`~/.config/systemd/user/`): `fermi-batch.service` runs `run_all.sh` with `Restart=on-failure`, `RestartSec=300`, `StartLimitIntervalSec=0`; `fermi-watch.service` and `fermi-watch.timer` run `watch_status.sh` every 15 min. Enable both. They must start after a reboot with no login (needs linger, §11.2). Record `systemctl --user status` output in `PROGRESS.md`. If systemd user services are unavailable, use `cron` `@reboot` plus a `*/15` watchdog, and record why.
+- **Backups of the logs.** Every 6 hours `rsync -a` the provenance files (`PROGRESS.md`, `DECISIONS.md`, `QUESTIONS.md`, `data_manifest.txt`, `env/`, every `log.txt`, `STATUS.md`, `summary.csv` so far) to `BACKUP_DIR` (a second disk or another directory chosen by the user; ask if unset).
+- **`config/run.env`.** One place for `N_WORKERS`, `TARGET_TIMEOUT_H`, `MIN_FREE_GB`, `STALL_H`, `ALERT_METHOD`, `ALERT_EMAIL`, `BACKUP_DIR`, `AUTO_START_AFTER_VALIDATION`. The scripts re-read it at the start of every target, so the user can change it from a phone without restarting.
+
+### 11.4 Failure handling table
+
+| Failure | Required behaviour |
+|---|---|
+| Reboot or power loss | The service restarts and skips `DONE` targets. Half-finished targets restart from scratch (delete only their own `work/<green_name>/`). |
+| Download corruption | Re-verify, re-download only the bad file, log it. |
+| OOM kill or fermipy crash | `FAILED` marker, continue. After the first pass, retry each failed target once with `N_WORKERS` reduced and the reason logged. |
+| Fit does not converge | Do not tune. Record `ok_with_warnings` or `failed` with the reason and move on. |
+| Disk fills | Disk guard pauses, alerts, resumes. |
+| This Claude session ends or hits a usage limit | No effect on phase C. |
+| An approval prompt would block you | Do not wait. Write it to `QUESTIONS.md` and continue elsewhere. |
+| Archive has no new complete week | Keep the end time fixed (§4.3). Do not re-download during the run. |
+
+### 11.5 Rules that matter more while unattended
+
+- Keep the §2 provenance rules. In particular, never overwrite an existing log, and append every restart to `PROGRESS.md` with its reason.
+- Do not "fix" a problem in a way that changes a **[fixed]** analysis choice. A failed target is better than an inconsistent one. Record it and let the user decide.
+- Never touch anything outside the output directory, the data directory and `~/.config/systemd/user/`. No system packages, no `sudo`, no deleting over 1 GB.
+- Keep the Claude session quiet: it does not need to poll. Check `STATUS.md` when the user connects.
